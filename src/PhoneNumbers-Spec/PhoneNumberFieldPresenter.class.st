@@ -167,6 +167,7 @@ PhoneNumberFieldPresenter >> problemText [
 PhoneNumberFieldPresenter >> readNumber [
 
 	| valid |
+	valid := nil.
 	problem := nil.
 	candidate := self text trimBoth ifEmpty: [ nil ] ifNotEmpty: [ :text |
 			             plan numberFrom: text region: region ifUnreadable: [ :error |
