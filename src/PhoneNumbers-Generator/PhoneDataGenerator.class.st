@@ -65,6 +65,14 @@ PhoneDataGenerator >> compile: aSelector value: aString in: aClass [
 	aClass compile: source classified: self class protocolName
 ]
 
+{ #category : 'generating' }
+PhoneDataGenerator >> compress: aString [
+
+	^ ZnBase64Encoder new
+		  breakLinesAt: 120;
+		  encode: aString utf8Encoded zipped
+]
+
 { #category : 'reading' }
 PhoneDataGenerator >> countryCodesOf: someTerritories [
 
@@ -109,7 +117,8 @@ PhoneDataGenerator >> generateAll [
 	"Write every data class that is in the image."
 
 	self dataClasses do: [ :each | each updateWith: self ].
-	PhoneNumberPlan reset
+	PhoneNumberPlan reset.
+	PhoneLookup reset
 ]
 
 { #category : 'generating' }
@@ -119,6 +128,15 @@ PhoneDataGenerator >> generateAlternateFormatsInto: aDataClass [
 		generate: ((self territoriesIn: 'PhoneNumberAlternateFormats.xml') collect: [ :each |
 				 (each attributeAt: 'countryCode') -> (PhoneTerritoryWriter textOf: each) ])
 		into: aDataClass
+]
+
+{ #category : 'generating' }
+PhoneDataGenerator >> generateNamesFrom: aFolderName into: aDataClass [
+	"The folder has a folder for each language, with a file for each country code."
+
+	| names |
+	names := (resources resolve: aFolderName) directories flatCollect: [ :folder | self namesIn: folder ] as: Array.
+	self generate: (names sort: [ :a :b | a key <= b key ]) into: aDataClass
 ]
 
 { #category : 'generating' }
@@ -137,6 +155,16 @@ PhoneDataGenerator >> generateTerritories: aFileName into: aDataClass [
 	territories := self territoriesIn: aFileName.
 	self generate: (territories collect: [ :each | (self keyOf: each) -> (PhoneTerritoryWriter textOf: each) ]) into: aDataClass.
 	self compile: 'countryCodes' value: (self countryCodesOf: territories) in: aDataClass
+]
+
+{ #category : 'generating' }
+PhoneDataGenerator >> generateTimeZonesFrom: aFileName into: aDataClass [
+
+	self
+		generate: ((PhonePrefixWriter new
+				  readLines: (resources resolve: aFileName) contents;
+				  yourself) textsByCountryCode: PhoneNumberPlan default countryCodes)
+		into: aDataClass
 ]
 
 { #category : 'reading' }
@@ -160,6 +188,17 @@ PhoneDataGenerator >> linesOf: someWords [
 					  index \\ 20 = 0
 						  ifTrue: [ stream lf ]
 						  ifFalse: [ stream space ] ] ]
+]
+
+{ #category : 'generating' }
+PhoneDataGenerator >> namesIn: aFolder [
+
+	^ aFolder files select: [ :file | file extension = 'txt' ] thenCollect: [ :file |
+			  ('_' join: {
+					   aFolder basename.
+					   file basenameWithoutExtension }) -> (self compress: (PhonePrefixWriter new
+					    readLines: file contents;
+					    text)) ]
 ]
 
 { #category : 'initialization' }

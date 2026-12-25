@@ -1,9 +1,9 @@
 "
-I hold rules as texts, one method for each territory. My subclasses are made by the generator, from the files of libphonenumber.
+I hold texts of the data, one method for each key. My subclasses are made by the generator, from the files of libphonenumber.
 
-I read the text of a territory when it is first asked, and keep the result.
+I read a text when it is first asked, and keep the result.
 
-territories: a dictionary from a key to the `PhoneTerritory` read from its text.
+entries: a dictionary from a key to what was read from its text, such as a `PhoneTerritory`.
 mutex: it protects the dictionary when several processes use me.
 keySet: the set of my keys.
 "
@@ -11,9 +11,9 @@ Class {
 	#name : 'PhoneData',
 	#superclass : 'Object',
 	#instVars : [
-		'territories',
 		'mutex',
-		'keySet'
+		'keySet',
+		'entries'
 	],
 	#category : 'PhoneNumbers-Rules',
 	#package : 'PhoneNumbers',
@@ -43,10 +43,10 @@ PhoneData class >> version [
 
 { #category : 'accessing' }
 PhoneData >> at: aKey [
-	"Answer the rules with this key, or nil. The key is a region such as FR, or a country code such as 800 for a service that belongs to no region."
+	"Answer what my text with this key says, or nil. The key of a territory is a region such as FR, or a country code such as 800 for a service that belongs to no region."
 
 	(self keys includes: aKey) ifFalse: [ ^ nil ].
-	^ mutex critical: [ territories at: aKey ifAbsentPut: [ PhoneTerritoryReader read: (self textAt: aKey) ] ]
+	^ mutex critical: [ entries at: aKey ifAbsentPut: [ self read: (self textAt: aKey) ] ]
 ]
 
 { #category : 'accessing' }
@@ -56,12 +56,21 @@ PhoneData >> countryCodes [
 	^ ''
 ]
 
+{ #category : 'updating' }
+PhoneData >> forgetTexts [
+	"Forget what I have read. A new version of the data can have other keys."
+
+	mutex critical: [
+			entries := Dictionary new.
+			keySet := nil ]
+]
+
 { #category : 'initialization' }
 PhoneData >> initialize [
 
 	super initialize.
 	mutex := Mutex new.
-	territories := Dictionary new
+	entries := Dictionary new
 ]
 
 { #category : 'accessing' }
@@ -81,7 +90,13 @@ PhoneData >> keys [
 PhoneData >> putTerritory: aTerritory at: aKey [
 	"Use other rules than those of the data, for example in a test."
 
-	^ mutex critical: [ territories at: aKey put: aTerritory ]
+	^ mutex critical: [ entries at: aKey put: aTerritory ]
+]
+
+{ #category : 'private' }
+PhoneData >> read: aText [
+
+	^ PhoneTerritoryReader read: aText
 ]
 
 { #category : 'accessing' }

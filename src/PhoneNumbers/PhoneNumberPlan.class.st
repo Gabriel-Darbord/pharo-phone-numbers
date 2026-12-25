@@ -211,6 +211,15 @@ PhoneNumberPlan >> mainRegionForCountryCode: anInteger [
 	^ (self regionsForCountryCode: anInteger) ifEmpty: [ nil ] ifNotEmpty: [ :codes | codes first ]
 ]
 
+{ #category : 'testing' }
+PhoneNumberPlan >> mobileTokenFor: aCountryCode [
+	"Answer the digit that stands before the area code of a mobile number, or an empty text. Only Argentina has one: 9. The data does not say it."
+
+	^ aCountryCode = 54
+		  ifTrue: [ '9' ]
+		  ifFalse: [ '' ]
+]
+
 { #category : 'accessing' }
 PhoneNumberPlan >> nonGeographicalCountryCodes [
 	"Answer the country codes of the services of the whole world, such as 800."

@@ -19,6 +19,7 @@ public final class Reference {
     Typing.write(folder.resolve("typed.tsv"), seed, count / 100);
     LongTexts.write(folder.resolve("texts.tsv"), seed, count / 400);
     ShortNumbers.write(folder.resolve("short.tsv"), seed);
+    Names.write(folder.resolve("names.tsv"), seed, count / 2);
   }
 
   private Reference() {}

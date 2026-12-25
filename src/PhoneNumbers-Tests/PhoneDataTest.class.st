@@ -25,10 +25,7 @@ PhoneDataTest >> assertPatternsOf: aTerritory [
 PhoneDataTest >> testAllDataHasOneVersion [
 
 	self
-		assert: ({
-				 PhoneTerritoryData.
-				 PhoneShortNumberData.
-				 PhoneAlternateFormatData } collect: [ :each | each version ] as: Set) size
+		assert: ((PhoneData allSubclasses reject: [ :each | each isAbstract ]) collect: [ :each | each version ] as: Set) size
 		equals: 1
 ]
 
@@ -40,6 +37,20 @@ PhoneDataTest >> testCountryCodesGoWithTheirTerritories [
 	plan countryCodes do: [ :code |
 		(plan territoriesForCountryCode: code) do: [ :territory | self assert: territory countryCode equals: code ] ].
 	plan regions do: [ :region | self assert: (plan territoryAt: region) region equals: region ]
+]
+
+{ #category : 'tests' }
+PhoneDataTest >> testEveryPrefixCanBeRead [
+
+	{
+		PhonePlaceData new.
+		PhoneCarrierData new.
+		PhoneTimeZoneData new } do: [ :data |
+			self denyEmpty: data keys.
+			data keys do: [ :key |
+					| code |
+					code := (key splitOn: $_) last.
+					(data at: key) prefixesDo: [ :prefix :value | self assert: (prefix printString beginsWith: code) description: key ] ] ]
 ]
 
 { #category : 'tests' }
@@ -72,6 +83,16 @@ PhoneDataTest >> testMainRegionComesFirst [
 	self assert: (PhoneNumberPlan default mainRegionForCountryCode: 44) equals: 'GB'.
 	self assert: (PhoneNumberPlan default mainRegionForCountryCode: 800) equals: '001'.
 	self assert: (PhoneNumberPlan default mainRegionForCountryCode: 999) equals: nil
+]
+
+{ #category : 'tests' }
+PhoneDataTest >> testTimeZonesHaveAForm [
+
+	| data |
+	data := PhoneTimeZoneData new.
+	data keys do: [ :key |
+			(data at: key) prefixesDo: [ :prefix :value |
+				(value splitOn: $&) do: [ :zone | self assert: (zone includes: $/) description: zone ] ] ]
 ]
 
 { #category : 'tests' }
