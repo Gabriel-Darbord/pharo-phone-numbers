@@ -115,9 +115,11 @@ PhoneNumberSyntax class >> extensionTemplateForReading: aBoolean [
 
 { #category : 'patterns' }
 PhoneNumberSyntax class >> filledTemplate: aString [
-	"In a template, {plus} stands for the plus signs and {punctuation} for the punctuation."
+	"In a template, {plus} stands for the plus signs, {punctuation} for the punctuation, and {lead} for the signs that a number in a text can start with."
 
-	^ (aString copyReplaceAll: '{plus}' with: self plusSigns) copyReplaceAll: '{punctuation}' with: self punctuation
+	^ ((aString copyReplaceAll: '{lead}' with: '[(\[\uFF08\uFF3B{plus}]') copyReplaceAll: '{plus}' with: self plusSigns)
+		  copyReplaceAll: '{punctuation}'
+		  with: self punctuation
 ]
 
 { #category : 'patterns' }
@@ -337,6 +339,13 @@ PhoneNumberSyntax class >> withKeysForLettersIn: aString [
 	^ aString collect: [ :each | (self keyFor: each) ifNil: [ each ] ]
 ]
 
+{ #category : 'normalizing' }
+PhoneNumberSyntax class >> withPlainDigits: aString [
+	"Answer the text with ASCII digits in the place of those of other scripts."
+
+	^ aString collect: [ :each | (self digitFor: each) ifNil: [ each ] ]
+]
+
 { #category : 'reading' }
 PhoneNumberSyntax class >> withoutPlus: aString [
 
@@ -347,4 +356,10 @@ PhoneNumberSyntax class >> withoutPlus: aString [
 PhoneNumberSyntax class >> withoutSecondNumber: aString [
 
 	^ (self secondNumberPattern search: aString) ifNil: [ aString ] ifNotNil: [ :match | aString copyFrom: 1 to: match start - 1 ]
+]
+
+{ #category : 'reading' }
+PhoneNumberSyntax class >> withoutSignsAtEnd: aString [
+
+	^ aString first: (aString findLast: [ :each | self canEndNumber: each ])
 ]

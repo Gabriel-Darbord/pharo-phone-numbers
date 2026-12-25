@@ -391,12 +391,18 @@ PhoneTerritory >> region: aString [
 
 { #category : 'reading' }
 PhoneTerritory >> splitNationalPrefixOf: aNumber do: aBlock [
-	"Give the national number without its national prefix and the carrier code that stood in it, or nil, to the block.
-	The prefix stays when the number is one of mine with it and not without it."
+	"Give the national number without its national prefix and the carrier code that stood in it, or nil, to the block."
+
+	^ self splitNationalPrefixOf: aNumber do: aBlock ifNone: [ aBlock value: aNumber value: nil ]
+]
+
+{ #category : 'reading' }
+PhoneTerritory >> splitNationalPrefixOf: aNumber do: aBlock ifNone: anotherBlock [
+	"The prefix stays when the number is one of mine with it and not without it."
 
 	| match lastGroup isReplaced rest groupCount |
 	match := (aNumber isEmpty or: [ self nationalPrefixForParsing isNil ]) ifFalse: [ nationalPrefixForParsing matchStart: aNumber ].
-	match ifNil: [ ^ aBlock value: aNumber value: nil ].
+	match ifNil: [ ^ anotherBlock value ].
 	groupCount := match groupCount.
 	lastGroup := groupCount = 0
 		             ifTrue: [ match contents ]
@@ -405,11 +411,17 @@ PhoneTerritory >> splitNationalPrefixOf: aNumber do: aBlock [
 	rest := isReplaced
 		        ifTrue: [ nationalPrefixForParsing replaceFirstIn: aNumber with: nationalPrefixTransformRule ]
 		        ifFalse: [ aNumber copyFrom: match stop to: aNumber size ].
-	((self general matches: aNumber) and: [ (self general matches: rest) not ]) ifTrue: [ ^ aBlock value: aNumber value: nil ].
+	((self general matches: aNumber) and: [ (self general matches: rest) not ]) ifTrue: [ ^ anotherBlock value ].
 	^ aBlock value: rest value: ((lastGroup isNotNil and: [
 				    groupCount > (isReplaced
 					     ifTrue: [ 1 ]
 					     ifFalse: [ 0 ]) ]) ifTrue: [ match group: 1 ])
+]
+
+{ #category : 'testing' }
+PhoneTerritory >> startsWithNationalPrefix: someDigits [
+
+	^ self splitNationalPrefixOf: someDigits do: [ :rest :carrierCode | true ] ifNone: [ false ]
 ]
 
 { #category : 'judging' }

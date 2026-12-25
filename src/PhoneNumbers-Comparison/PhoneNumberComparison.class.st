@@ -72,19 +72,22 @@ PhoneNumberComparison >> answersFor: aText region: aRegion from: anotherRegion o
 ]
 
 { #category : 'comparing' }
+PhoneNumberComparison >> check: aRecord expected: expected actual: actual [
+
+	count := count + 1.
+	(expected = actual or: [ differences size >= 50 ]) ifFalse: [
+		differences add: (self describe: aRecord expected: expected actual: actual) ]
+]
+
+{ #category : 'comparing' }
 PhoneNumberComparison >> compare: aRecord [
 	"The first fields are the kind of the example, the text, its region, another region and another text. The others are the answers."
 
-	| expected actual |
-	count := count + 1.
-	expected := aRecord allButFirst: 5.
-	actual := self
-		          answersFor: (aRecord at: 2)
-		          region: (aRecord at: 3)
-		          from: (aRecord at: 4)
-		          other: (aRecord at: 5).
-	(expected = actual or: [ differences size >= 50 ]) ifFalse: [
-		differences add: (self describe: aRecord expected: expected actual: actual) ]
+	self check: (aRecord first: 5) expected: (aRecord allButFirst: 5) actual: (self
+			 answersFor: (aRecord at: 2)
+			 region: (aRecord at: 3)
+			 from: (aRecord at: 4)
+			 other: (aRecord at: 5))
 ]
 
 { #category : 'comparing' }
@@ -103,23 +106,29 @@ PhoneNumberComparison >> count [
 PhoneNumberComparison >> describe: aRecord expected: expected actual: actual [
 
 	^ String streamContents: [ :stream |
-			  stream print: (aRecord copyFrom: 1 to: 5).
-			  expected size = actual size ifFalse: [
-					  ^ stream
-						    nextPutAll: ' expected: ';
-						    print: (expected first: 2);
-						    nextPutAll: ' actual: ';
-						    print: (actual first: 2);
-						    contents ].
-			  self class fieldNames doWithIndex: [ :name :index |
-					  (index <= expected size and: [ (expected at: index) ~= (actual at: index) ]) ifTrue: [
-							  stream
-								  space;
-								  nextPutAll: name;
-								  nextPutAll: ' expected: ';
-								  print: (expected at: index);
-								  nextPutAll: ' actual: ';
-								  print: (actual at: index) ] ] ]
+			  stream print: aRecord.
+			  expected size = actual size
+				  ifTrue: [ self describeFieldsOf: expected actual: actual on: stream ]
+				  ifFalse: [
+						  stream
+							  nextPutAll: ' expected: ';
+							  print: expected;
+							  nextPutAll: ' actual: ';
+							  print: actual ] ]
+]
+
+{ #category : 'private' }
+PhoneNumberComparison >> describeFieldsOf: expected actual: actual on: aStream [
+
+	expected doWithIndex: [ :each :index |
+			each = (actual at: index) ifFalse: [
+					aStream
+						space;
+						nextPutAll: (self fieldNameAt: index);
+						nextPutAll: ' expected: ';
+						print: each;
+						nextPutAll: ' actual: ';
+						print: (actual at: index) ] ]
 ]
 
 { #category : 'accessing' }
@@ -146,6 +155,12 @@ PhoneNumberComparison >> factsAbout: aNumber region: aRegion [
 		  aNumber canBeDialledFromAbroad.
 		  (aNumber areaCode ifNil: [ '' ]) size.
 		  (aNumber destinationCode ifNil: [ '' ]) size } collect: [ :each | each ifNil: [ '' ] ifNotNil: [ each asString ] ]
+]
+
+{ #category : 'accessing' }
+PhoneNumberComparison >> fieldNameAt: anInteger [
+
+	^ self class fieldNames at: anInteger
 ]
 
 { #category : 'private' }

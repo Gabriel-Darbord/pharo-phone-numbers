@@ -34,6 +34,13 @@ Class {
 	#tag : 'Rules'
 }
 
+{ #category : 'accessing' }
+PhoneFormat class >> blank [
+	"Answer the character that stands for a digit to come: a space as wide as a dot, which no format uses."
+
+	^ Character value: 16r2008
+]
+
 { #category : 'instance creation' }
 PhoneFormat class >> pattern: aPatternString template: aTemplate [
 
@@ -59,6 +66,16 @@ PhoneFormat >> beInternational [
 	nationalPrefixRule := ''.
 	carrierRule := ''.
 	isNationalPrefixOptional := false
+]
+
+{ #category : 'typing' }
+PhoneFormat >> blankFormFor: aSize [
+	"Answer my text for the longest number I take, with a blank in the place of each digit, or nil when the longest number has fewer digits than this size."
+
+	| digits |
+	digits := (pattern search: '999999999999999') contents.
+	digits size < aSize ifTrue: [ ^ nil ].
+	^ (self write: digits) copyReplaceAll: '9' with: (String with: self class blank)
 ]
 
 { #category : 'accessing' }
@@ -113,6 +130,14 @@ PhoneFormat >> isNationalPrefixOptional: aBoolean [
 	isNationalPrefixOptional := aBoolean
 ]
 
+{ #category : 'typing' }
+PhoneFormat >> isTypable [
+	"Answer whether my digits come in the order in which one types them, with nothing but punctuation between them."
+
+	^ (PhoneNumberSyntax patternFor: #typable in: [ '[{punctuation}]*\$1[{punctuation}]*(?:\$\d[{punctuation}]*)*' ]) matches:
+		  template
+]
+
 { #category : 'accessing' }
 PhoneFormat >> leadingDigits [
 
@@ -123,6 +148,13 @@ PhoneFormat >> leadingDigits [
 PhoneFormat >> leadingDigits: someStrings [
 
 	leadingDigits := someStrings collect: [ :each | PhonePattern on: each ] as: Array
+]
+
+{ #category : 'typing' }
+PhoneFormat >> mayStartWith: someDigits [
+	"Answer whether a number that starts with these digits can still become one of mine. The data gives a pattern for the first three digits, then one for each digit more."
+
+	^ leadingDigits isEmpty or: [ (leadingDigits at: (someDigits size - 2 min: leadingDigits size)) matchesStart: someDigits ]
 ]
 
 { #category : 'accessing' }
@@ -181,11 +213,30 @@ PhoneFormat >> rulePlacesOnlyTheFirstGroup [
 	^ nationalPrefixRule isEmpty or: [ #( '$1' '($1' '$1)' '($1)' ) includes: nationalPrefixRule ]
 ]
 
+{ #category : 'typing' }
+PhoneFormat >> separatesNationalPrefix [
+	"Answer whether something stands between the national prefix and the number."
+
+	^ nationalPrefixRule includesAnyOf: '- '
+]
+
 { #category : 'testing' }
 PhoneFormat >> suits: aNationalNumber [
 	"Answer whether this national number is written in my form."
 
 	^ (leadingDigits isEmpty or: [ leadingDigits last matchesStart: aNationalNumber ]) and: [ pattern matches: aNationalNumber ]
+]
+
+{ #category : 'typing' }
+PhoneFormat >> suitsNumberWithNationalPrefix [
+
+	^ self rulePlacesOnlyTheFirstGroup not or: [ isNationalPrefixOptional or: [ carrierRule isNotEmpty ] ]
+]
+
+{ #category : 'typing' }
+PhoneFormat >> suitsNumberWithoutNationalPrefix [
+
+	^ self rulePlacesOnlyTheFirstGroup or: [ isNationalPrefixOptional ]
 ]
 
 { #category : 'accessing' }

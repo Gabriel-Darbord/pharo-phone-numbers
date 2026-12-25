@@ -23,7 +23,7 @@ Class {
 PhoneReferenceFile class >> folder [
 	"Answer where the files are, or nil when nobody made them."
 
-	^ (Smalltalk os environment at: 'PHONE_NUMBERS_COMPARISON' ifAbsent: [ ^ nil ]) asFileReference
+	^ (OSEnvironment current at: 'PHONE_NUMBERS_COMPARISON' ifAbsent: [ ^ nil ]) asFileReference
 ]
 
 { #category : 'instance creation' }
@@ -41,10 +41,7 @@ PhoneReferenceFile class >> on: aFileReference [
 { #category : 'private' }
 PhoneReferenceFile >> fieldsIn: aLine [
 
-	| fields |
-	fields := OrderedCollection new.
-	(aLine splitOn: Character tab) do: [ :each | fields add: (self unescaped: each) ].
-	^ fields asArray
+	^ (aLine splitOn: Character tab) asArray collect: [ :each | self unescaped: each ]
 ]
 
 { #category : 'enumerating' }

@@ -53,6 +53,13 @@ PhoneNumber class >> countryCode: anInteger nationalNumber: aString [
 		  yourself
 ]
 
+{ #category : 'searching' }
+PhoneNumber class >> findAllIn: aString region: aRegion [
+	"Answer a `PhoneNumberMatch` for each valid number in a long text. `PhoneNumberFinder` can be more strict, or less."
+
+	^ (PhoneNumberFinder on: aString region: aRegion) matches
+]
+
 { #category : 'instance creation' }
 PhoneNumber class >> fromString: aString [
 	"Read a number that starts with a country code, such as +33 6 12 34 56 78."
@@ -257,6 +264,16 @@ PhoneNumber >> internationalWith: someFormats [
 	^ self writer internationalWith: someFormats
 ]
 
+{ #category : 'short numbers' }
+PhoneNumber >> isCarrierSpecificShortNumber [
+	"Answer whether the first region that uses me as a short number says that I work only with some carriers."
+
+	| candidates |
+	candidates := self shortNumbers.
+	candidates size = 1 ifTrue: [ ^ candidates first isCarrierSpecific ].
+	^ candidates detect: [ :each | each isValid ] ifFound: [ :each | each isCarrierSpecific ] ifNone: [ false ]
+]
+
 { #category : 'judging' }
 PhoneNumber >> isGeographical [
 	"Answer whether my first digits say where I am."
@@ -279,6 +296,13 @@ PhoneNumber >> isPossibleAs: aType [
 	^ #( #possible #possibleLocalOnly ) includes: (self possibilityAs: aType)
 ]
 
+{ #category : 'short numbers' }
+PhoneNumber >> isPossibleShortNumber [
+	"Answer whether I can be a short number in one of the regions with my country code."
+
+	^ self shortNumbers anySatisfy: [ :each | each isPossible ]
+]
+
 { #category : 'judging' }
 PhoneNumber >> isValid [
 	"Answer whether I am in a range of numbers that my region gives to people. It does not say that somebody has me."
@@ -292,6 +316,13 @@ PhoneNumber >> isValidForRegion: aRegion [
 
 	^ ((plan regionsForCountryCode: countryCode) includes: aRegion) and: [
 		  (plan territoryAt: aRegion countryCode: countryCode) includes: nationalNumber ]
+]
+
+{ #category : 'short numbers' }
+PhoneNumber >> isValidShortNumber [
+	"Answer whether one of the regions with my country code uses me as a short number."
+
+	^ self shortNumbers anySatisfy: [ :each | each isValid ]
 ]
 
 { #category : 'judging' }
@@ -402,6 +433,22 @@ PhoneNumber >> rfc3966With: someFormats [
 	^ self writer rfc3966With: someFormats
 ]
 
+{ #category : 'short numbers' }
+PhoneNumber >> shortNumberCost [
+	"Answer the worst case of the regions with my country code: #premiumRate when one of them says so, else #unknown when one does not know, else #standardRate, else #tollFree."
+
+	| costs |
+	costs := self shortNumbers collect: [ :each | each cost ].
+	^ #( premiumRate unknown standardRate tollFree ) detect: [ :each | costs includes: each ] ifNone: [ #unknown ]
+]
+
+{ #category : 'short numbers' }
+PhoneNumber >> shortNumbers [
+	"Answer a `PhoneShortNumber` for each region with my country code."
+
+	^ (plan regionsForCountryCode: countryCode) collect: [ :each | PhoneShortNumber of: self region: each ]
+]
+
 { #category : 'accessing' }
 PhoneNumber >> significantDigits [
 	"Answer my national number without its leading zeros."
@@ -481,6 +528,17 @@ PhoneNumber >> withoutExtraDigits [
 		shorter possibility = #tooShort or: [ shorter nationalNumber allSatisfy: [ :each | each = $0 ] ] ] whileFalse: [
 		shorter isValid ifTrue: [ ^ shorter ] ].
 	^ nil
+]
+
+{ #category : 'converting' }
+PhoneNumber >> withoutTypedText [
+	"Answer the same number without what I remember of the way in which it was typed."
+
+	^ self copy
+		  text: nil;
+		  countryCodeOrigin: nil;
+		  carrierCode: nil;
+		  yourself
 ]
 
 { #category : 'writing' }
