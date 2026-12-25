@@ -1,0 +1,13 @@
+SmalltalkCISpec {
+  #loading : [
+    SCIMetacelloLoadSpec {
+      #baseline : 'PhoneNumbers',
+      #directory : 'src',
+      #load : [ 'Comparison' ],
+      #platforms : [ #pharo ]
+    }
+  ],
+  #testing : {
+    #classes : [ #PhoneExampleComparisonTest ]
+  }
+}
