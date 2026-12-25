@@ -4,8 +4,9 @@ I search the long texts of the file texts.tsv with each of the four checks, and 
 Class {
 	#name : 'PhoneTextComparison',
 	#superclass : 'PhoneNumberComparison',
-	#category : 'PhoneNumbers-Comparison',
-	#package : 'PhoneNumbers-Comparison'
+	#category : 'PhoneNumbers-Comparison-Records',
+	#package : 'PhoneNumbers-Comparison',
+	#tag : 'Records'
 }
 
 { #category : 'accessing' }

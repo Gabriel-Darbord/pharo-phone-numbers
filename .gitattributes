@@ -1,2 +1,6 @@
 # The generator writes these files.
 src/**/*Data.class.st linguist-generated
+# These three are the classes that read them, written by hand.
+src/PhoneNumbers/PhoneData.class.st -linguist-generated
+src/PhoneNumbers/PhonePrefixData.class.st -linguist-generated
+src/PhoneNumbers/PhoneTranslatedPrefixData.class.st -linguist-generated

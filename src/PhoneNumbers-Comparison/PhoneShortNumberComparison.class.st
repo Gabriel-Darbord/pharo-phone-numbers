@@ -4,8 +4,9 @@ I judge the short numbers of the file short.tsv and compare the answers with tho
 Class {
 	#name : 'PhoneShortNumberComparison',
 	#superclass : 'PhoneNumberComparison',
-	#category : 'PhoneNumbers-Comparison',
-	#package : 'PhoneNumbers-Comparison'
+	#category : 'PhoneNumbers-Comparison-Records',
+	#package : 'PhoneNumbers-Comparison',
+	#tag : 'Records'
 }
 
 { #category : 'private' }

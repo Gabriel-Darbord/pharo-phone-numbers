@@ -48,6 +48,17 @@ PhoneNumberTest >> testExamplesReadTheirOwnForms [
 ]
 
 { #category : 'tests' }
+PhoneNumberTest >> testLeadingZeroMakesAnotherNumber [
+	"The tests of the Java class for one number are about its own fields. These two cases have a meaning here."
+
+	| number |
+	number := PhoneNumber countryCode: 1 nationalNumber: '6502530000'.
+	self assert: number equals: (PhoneNumber countryCode: 1 nationalNumber: '6502530000').
+	self assert: number hash equals: (PhoneNumber countryCode: 1 nationalNumber: '6502530000') hash.
+	self deny: number equals: (PhoneNumber countryCode: 1 nationalNumber: '06502530000')
+]
+
+{ #category : 'tests' }
 PhoneNumberTest >> testLongTextIsRefusedAtOnce [
 
 	| error time |

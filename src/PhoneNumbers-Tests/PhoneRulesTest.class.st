@@ -1,5 +1,5 @@
 "
-I hold tests of `PhoneNumberUtilTest`.
+I hold tests of `PhoneNumberUtilTest`, and those of `GeoEntityUtilityTest`, which ask the default plan as in Java.
 "
 Class {
 	#name : 'PhoneRulesTest',
@@ -243,6 +243,38 @@ PhoneRulesTest >> testGetSupportedTypesForRegion [
 	self assertCollection: usa includesAll: #( #fixedLine #mobile ).
 	self deny: (usa includes: #fixedLineOrMobile).
 	self assert: (self plan territoryAt: 'ZZ') equals: nil
+]
+
+{ #category : 'tests' }
+PhoneRulesTest >> testIsGeoEntityShouldReturnFalseForInternationalSharedCostServiceCallingCode [
+
+	self assert: (PhoneNumberPlan default isNonGeographical: 808)
+]
+
+{ #category : 'tests' }
+PhoneRulesTest >> testIsGeoEntityShouldReturnFalseForNonExistingCountryCallingCode [
+
+	self deny: (PhoneNumberPlan default includesCountryCode: 111111111).
+	self deny: (PhoneNumberPlan default isNonGeographical: 111111111)
+]
+
+{ #category : 'tests' }
+PhoneRulesTest >> testIsGeoEntityShouldReturnFalseForWorldRegionCode [
+
+	self deny: (PhoneNumberPlan default includesRegion: '001')
+]
+
+{ #category : 'tests' }
+PhoneRulesTest >> testIsGeoEntityShouldReturnTrueForCountryCallingCode [
+
+	self assert: (PhoneNumberPlan default includesCountryCode: 41).
+	self deny: (PhoneNumberPlan default isNonGeographical: 41)
+]
+
+{ #category : 'tests' }
+PhoneRulesTest >> testIsGeoEntityShouldReturnTrueForCountryRegionCode [
+
+	self assert: (PhoneNumberPlan default includesRegion: 'DE')
 ]
 
 { #category : 'tests' }

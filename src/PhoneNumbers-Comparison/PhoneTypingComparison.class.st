@@ -4,8 +4,9 @@ I type the texts of the file typed.tsv one character after the other, and compar
 Class {
 	#name : 'PhoneTypingComparison',
 	#superclass : 'PhoneNumberComparison',
-	#category : 'PhoneNumbers-Comparison',
-	#package : 'PhoneNumbers-Comparison'
+	#category : 'PhoneNumbers-Comparison-Records',
+	#package : 'PhoneNumbers-Comparison',
+	#tag : 'Records'
 }
 
 { #category : 'comparing' }

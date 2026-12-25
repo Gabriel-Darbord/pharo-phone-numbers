@@ -15,8 +15,9 @@ Class {
 	#instVars : [
 		'file'
 	],
-	#category : 'PhoneNumbers-Comparison',
-	#package : 'PhoneNumbers-Comparison'
+	#category : 'PhoneNumbers-Comparison-Records',
+	#package : 'PhoneNumbers-Comparison',
+	#tag : 'Records'
 }
 
 { #category : 'accessing' }
