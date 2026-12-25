@@ -207,3 +207,42 @@ PhoneFormat >> withNationalPrefixRule: aString [
 		  nationalPrefixRule: aString;
 		  yourself
 ]
+
+{ #category : 'writing' }
+PhoneFormat >> write: aNationalNumber [
+	"Answer the number as it stands after a country code."
+
+	^ pattern replaceAllIn: aNationalNumber with: template
+]
+
+{ #category : 'writing' }
+PhoneFormat >> write: aNationalNumber firstGroup: aRule [
+	"The rule stands in the place of the first group of the template. This is not always $1: in Argentina, the first group in the text can be the second one of the number."
+
+	| start |
+	start := template indexOf: $$.
+	(aRule isEmpty or: [ start = 0 ]) ifTrue: [ ^ self write: aNationalNumber ].
+	^ pattern
+		  replaceAllIn: aNationalNumber
+		  with:
+		  (template
+			   copyReplaceFrom: start
+			   to: start + 1
+			   with: (aRule copyReplaceAll: '$1' with: (template copyFrom: start to: start + 1)))
+]
+
+{ #category : 'writing' }
+PhoneFormat >> writeNational: aNationalNumber [
+	"Answer the number as one dials it in its country, with the national prefix."
+
+	^ self write: aNationalNumber firstGroup: nationalPrefixRule
+]
+
+{ #category : 'writing' }
+PhoneFormat >> writeNational: aNationalNumber carrierCode: aString [
+	"Answer the same with the code of a carrier, where the country has them."
+
+	^ (aString isEmptyOrNil or: [ carrierRule isEmpty ])
+		  ifTrue: [ self writeNational: aNationalNumber ]
+		  ifFalse: [ self write: aNationalNumber firstGroup: (carrierRule copyReplaceAll: '$CC' with: aString) ]
+]

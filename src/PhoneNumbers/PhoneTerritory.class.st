@@ -45,6 +45,13 @@ Class {
 }
 
 { #category : 'accessing' }
+PhoneTerritory class >> exampleTypes [
+	"Answer the types in the order in which an example is searched for a service of the whole world."
+
+	^ #( #mobile #tollFree #sharedCost #voip #voicemail #uan #premiumRate )
+]
+
+{ #category : 'accessing' }
 PhoneTerritory class >> nonGeographicalRegion [
 	"Answer the code of the whole world, for services such as +800 that no country owns."
 
@@ -77,6 +84,13 @@ PhoneTerritory >> addRange: aRange [
 	^ ranges at: aRange type put: aRange
 ]
 
+{ #category : 'judging' }
+PhoneTerritory >> claims: aNationalNumber [
+	"Answer whether this number is one of mine, and not of another region with the same country code. The first digits are enough where the data gives them."
+
+	^ leadingDigits ifNil: [ self includes: aNationalNumber ] ifNotNil: [ leadingDigits matchesStart: aNationalNumber ]
+]
+
 { #category : 'accessing' }
 PhoneTerritory >> countryCode [
 
@@ -87,6 +101,13 @@ PhoneTerritory >> countryCode [
 PhoneTerritory >> countryCode: anInteger [
 
 	countryCode := anInteger
+]
+
+{ #category : 'accessing' }
+PhoneTerritory >> exampleOf: aType [
+	"Answer the national number that the data gives as an example of this type, or nil. An example of a fixed line stands for #fixedLineOrMobile."
+
+	^ (self rangesOf: aType) ifEmpty: [ nil ] ifNotEmpty: [ :some | some first example ]
 ]
 
 { #category : 'judging' }
@@ -250,6 +271,14 @@ PhoneTerritory >> nationalPrefixTransformRule: aString [
 	nationalPrefixTransformRule := aString
 ]
 
+{ #category : 'accessing' }
+PhoneTerritory >> onlyInternationalPrefix [
+	"Answer the digits of the international prefix, or nil when it depends on the carrier."
+
+	internationalPrefix ifNil: [ ^ nil ].
+	^ (PhoneNumberSyntax singlePrefixPattern matches: internationalPrefix source) ifTrue: [ internationalPrefix source ]
+]
+
 { #category : 'judging' }
 PhoneTerritory >> possibilityOf: aNationalNumber [
 
@@ -294,6 +323,13 @@ PhoneTerritory >> preferredInternationalPrefix [
 PhoneTerritory >> preferredInternationalPrefix: aString [
 
 	preferredInternationalPrefix := aString
+]
+
+{ #category : 'accessing' }
+PhoneTerritory >> prefixToDialAbroad [
+	"Answer what one dials here before the number of another country, or nil when there are several ways and none is preferred."
+
+	^ preferredInternationalPrefix ifNil: [ self onlyInternationalPrefix ]
 ]
 
 { #category : 'printing' }
@@ -351,6 +387,29 @@ PhoneTerritory >> region [
 PhoneTerritory >> region: aString [
 
 	region := aString
+]
+
+{ #category : 'reading' }
+PhoneTerritory >> splitNationalPrefixOf: aNumber do: aBlock [
+	"Give the national number without its national prefix and the carrier code that stood in it, or nil, to the block.
+	The prefix stays when the number is one of mine with it and not without it."
+
+	| match lastGroup isReplaced rest groupCount |
+	match := (aNumber isEmpty or: [ self nationalPrefixForParsing isNil ]) ifFalse: [ nationalPrefixForParsing matchStart: aNumber ].
+	match ifNil: [ ^ aBlock value: aNumber value: nil ].
+	groupCount := match groupCount.
+	lastGroup := groupCount = 0
+		             ifTrue: [ match contents ]
+		             ifFalse: [ match group: groupCount ].
+	isReplaced := nationalPrefixTransformRule isNotNil and: [ lastGroup isNotNil ].
+	rest := isReplaced
+		        ifTrue: [ nationalPrefixForParsing replaceFirstIn: aNumber with: nationalPrefixTransformRule ]
+		        ifFalse: [ aNumber copyFrom: match stop to: aNumber size ].
+	((self general matches: aNumber) and: [ (self general matches: rest) not ]) ifTrue: [ ^ aBlock value: aNumber value: nil ].
+	^ aBlock value: rest value: ((lastGroup isNotNil and: [
+				    groupCount > (isReplaced
+					     ifTrue: [ 1 ]
+					     ifFalse: [ 0 ]) ]) ifTrue: [ match group: 1 ])
 ]
 
 { #category : 'judging' }

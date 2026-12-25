@@ -37,7 +37,7 @@ PhoneDataGeneratorTest >> testFormats [
 	self assert: second nationalPrefixRule equals: '$1'.
 	self deny: second isNationalPrefixOptional.
 	self assert: second carrierRule equals: '8$CC $1'.
-	self assert: (territory internationalFormats collect: [ :each | each template ]) asArray equals: #( '$1 $2' '$1/$2' ).
+	self assert: (territory internationalFormats collect: [ :each | each template ] as: Array) equals: #( '$1 $2' '$1/$2' ).
 	self assert: third nationalPrefixRule equals: '8 ($1)'.
 	self assert: territory internationalFormats last nationalPrefixRule equals: ''
 ]

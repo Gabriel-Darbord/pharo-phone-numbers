@@ -87,7 +87,11 @@ PhonePatternTest >> testNoPatternTakesExponentialTime [
 PhonePatternTest >> testPatternsThatCannotBeRead [
 
 	#( '(12' '12)' '[12' '1{2' '1{a}' '(?=1)' '\q' '\p{Xx}' ) do: [ :each |
-		self should: [ (PhonePattern on: each) matches: '1' ] raise: Error description: each ]
+			self
+				should: [ (PhonePattern on: each) matches: '1' ]
+				raise: Error
+				whoseDescriptionIncludes: 'Cannot read the pattern'
+				description: each ]
 ]
 
 { #category : 'tests' }

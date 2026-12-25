@@ -48,7 +48,7 @@ PhoneNumberPlan class >> default [
 				             alternateFormats: PhoneAlternateFormatData new ]
 ]
 
-{ #category : 'accessing' }
+{ #category : 'class initialization' }
 PhoneNumberPlan class >> reset [
 	"Forget the rules read so far. They are read again from the data when they are needed."
 
@@ -68,6 +68,49 @@ PhoneNumberPlan >> alternateFormatsFor: aCountryCode [
 	^ (alternateFormats at: aCountryCode printString) ifNil: [ #(  ) ] ifNotNil: [ :territory | territory formats ]
 ]
 
+{ #category : 'comparing' }
+PhoneNumberPlan >> compare: aString with: anotherString [
+	"Say how surely two texts are the same number. See PhoneNumber>>#compareWith:."
+
+	(self numberWithCountryCodeIn: aString ifUnreadable: [ ^ #notANumber ]) ifNotNil: [ :number |
+		^ self compareNumber: number with: anotherString ].
+	(self numberWithCountryCodeIn: anotherString ifUnreadable: [ ^ #notANumber ]) ifNotNil: [ :number |
+		^ self compareNumber: number with: aString ].
+	^ self compareWithoutCountryCode: aString with: anotherString
+]
+
+{ #category : 'comparing' }
+PhoneNumberPlan >> compareNumber: aNumber with: aString [
+	"Say how surely this text is this number. A text without a country code is read as a number of the same country."
+
+	| region |
+	(self numberWithCountryCodeIn: aString ifUnreadable: [ ^ #notANumber ]) ifNotNil: [ :number | ^ aNumber compareWith: number ].
+	region := self mainRegionForCountryCode: aNumber countryCode.
+	region ifNil: [ ^ self compareNumber: aNumber withoutCountryCode: aString ].
+	^ (aNumber compareWith: (self numberFrom: aString region: region ifUnreadable: [ ^ #notANumber ])) in: [ :result |
+			  result = #exact
+				  ifTrue: [ #nationalNumber ]
+				  ifFalse: [ result ] ]
+]
+
+{ #category : 'private' }
+PhoneNumberPlan >> compareNumber: aNumber withoutCountryCode: aString [
+
+	^ [ aNumber compareWith: ((PhoneNumberReader on: self region: nil) readWithoutCountryCode: aString) ]
+		  on: PhoneNumberError
+		  do: [ :error | error return: #notANumber ]
+]
+
+{ #category : 'private' }
+PhoneNumberPlan >> compareWithoutCountryCode: aString with: anotherString [
+
+	| reader |
+	reader := PhoneNumberReader on: self region: nil.
+	^ [ (reader readWithoutCountryCode: aString) compareWith: (reader readWithoutCountryCode: anotherString) ]
+		  on: PhoneNumberError
+		  do: [ :error | error return: #notANumber ]
+]
+
 { #category : 'accessing' }
 PhoneNumberPlan >> countryCodeOf: aRegion [
 	"Answer the country code of a region, or nil."
@@ -82,6 +125,55 @@ PhoneNumberPlan >> countryCodes [
 	^ regionsByCode keys asArray sort
 ]
 
+{ #category : 'examples' }
+PhoneNumberPlan >> exampleFor: aRegion [
+	"Answer a valid number of a fixed line in this region, or nil."
+
+	^ self exampleFor: aRegion type: #fixedLine
+]
+
+{ #category : 'examples' }
+PhoneNumberPlan >> exampleFor: aRegion type: aType [
+	"Answer a valid number of this type in this region, or nil. It is made to be shown: nobody has it."
+
+	^ (self territoryAt: aRegion) ifNotNil: [ :territory | self exampleIn: territory type: aType ]
+]
+
+{ #category : 'examples' }
+PhoneNumberPlan >> exampleForCountryCode: anInteger [
+	"Answer a valid number with this country code, or nil. It is for the services of the whole world, such as 800, that have no region."
+
+	| territory |
+	territory := (self territoryForCountryCode: anInteger) ifNil: [ ^ nil ].
+	^ PhoneTerritory exampleTypes
+		  detect: [ :type | (territory exampleOf: type) isNotNil ]
+		  ifFound: [ :type | self exampleIn: territory type: type ]
+		  ifNone: [ nil ]
+]
+
+{ #category : 'examples' }
+PhoneNumberPlan >> exampleIn: aTerritory type: aType [
+
+	^ (aTerritory exampleOf: aType) ifNotNil: [ :digits | self numberWithCountryCode: aTerritory countryCode nationalNumber: digits ]
+]
+
+{ #category : 'examples' }
+PhoneNumberPlan >> exampleOfType: aType [
+	"Answer a valid number of this type in some region, or nil."
+
+	self regions do: [ :region | (self exampleFor: region type: aType) ifNotNil: [ :number | ^ number ] ].
+	self nonGeographicalCountryCodes do: [ :code |
+		(self exampleIn: (self territoryForCountryCode: code) type: aType) ifNotNil: [ :number | ^ number ] ].
+	^ nil
+]
+
+{ #category : 'testing' }
+PhoneNumberPlan >> hasGeographicalMobiles: aCountryCode [
+	"Mobile numbers have an area code in Mexico, Argentina, Brazil, Indonesia and China. The data does not say it."
+
+	^ #( 52 54 55 62 86 ) includes: aCountryCode
+]
+
 { #category : 'testing' }
 PhoneNumberPlan >> includesCountryCode: anInteger [
 
@@ -92,6 +184,18 @@ PhoneNumberPlan >> includesCountryCode: anInteger [
 PhoneNumberPlan >> includesRegion: aRegion [
 
 	^ regions includes: aRegion
+]
+
+{ #category : 'examples' }
+PhoneNumberPlan >> invalidExampleFor: aRegion [
+	"Answer a number that this region does not have, but that looks like one, or nil. It is a fixed line without its last digits."
+
+	| number |
+	number := (self exampleFor: aRegion) ifNil: [ ^ nil ].
+	[ number nationalNumber size > PhoneNumberSyntax minimumSize ] whileTrue: [
+			number := number withNationalNumber: number nationalNumber allButLast.
+			number isValid ifFalse: [ ^ number ] ].
+	^ nil
 ]
 
 { #category : 'testing' }
@@ -112,6 +216,35 @@ PhoneNumberPlan >> nonGeographicalCountryCodes [
 	"Answer the country codes of the services of the whole world, such as 800."
 
 	^ self countryCodes select: [ :each | self isNonGeographical: each ]
+]
+
+{ #category : 'reading' }
+PhoneNumberPlan >> numberFrom: aString region: aRegion [
+
+	^ (PhoneNumberReader on: self region: aRegion) read: aString
+]
+
+{ #category : 'reading' }
+PhoneNumberPlan >> numberFrom: aString region: aRegion ifUnreadable: aBlock [
+
+	^ [ self numberFrom: aString region: aRegion ]
+		  on: PhoneNumberError
+		  do: [ :error | error return: (aBlock cull: error) ]
+]
+
+{ #category : 'examples' }
+PhoneNumberPlan >> numberWithCountryCode: anInteger nationalNumber: aString [
+
+	^ (PhoneNumber countryCode: anInteger nationalNumber: aString)
+		  plan: self;
+		  yourself
+]
+
+{ #category : 'private' }
+PhoneNumberPlan >> numberWithCountryCodeIn: aString ifUnreadable: aBlock [
+	"Answer the number, or nil when only its country code is missing."
+
+	^ self numberFrom: aString region: nil ifUnreadable: [ :error | error reason = #invalidCountryCode ifFalse: [ aBlock value ] ]
 ]
 
 { #category : 'initialization' }

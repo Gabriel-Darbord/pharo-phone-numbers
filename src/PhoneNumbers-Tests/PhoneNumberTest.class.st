@@ -1,0 +1,115 @@
+"
+I test phone numbers as objects, with the rules of the real data. The numbers come from the examples of the data: nobody has them.
+"
+Class {
+	#name : 'PhoneNumberTest',
+	#superclass : 'TestCase',
+	#category : 'PhoneNumbers-Tests-Numbers',
+	#package : 'PhoneNumbers-Tests',
+	#tag : 'Numbers'
+}
+
+{ #category : 'tests' }
+PhoneNumberTest >> testDifferentNumbersAreNotEqual [
+
+	| number |
+	number := PhoneNumber fromString: '+39 02 1234 5678'.
+	self deny: number equals: (PhoneNumber countryCode: 39 nationalNumber: '212345678').
+	self deny: number equals: (PhoneNumber countryCode: 41 nationalNumber: '0212345678').
+	self deny: number equals: (number withExtension: '12').
+	self deny: number equals: '+390212345678'
+]
+
+{ #category : 'tests' }
+PhoneNumberTest >> testErrorSaysWhy [
+
+	| error |
+	error := PhoneNumber fromString: 'call me' region: 'FR' ifUnreadable: [ :signal | signal ].
+	self assert: error reason equals: #notANumber.
+	self assert: error text equals: 'call me'.
+	#( notANumber invalidCountryCode tooShortAfterPrefix tooShort tooLong ) do: [ :reason |
+		self denyEmpty: (PhoneNumberError explanationOf: reason) ].
+	self should: [ PhoneNumber fromString: '06 12 34 56 78' ] raise: PhoneNumberError
+]
+
+{ #category : 'tests' }
+PhoneNumberTest >> testExamplesReadTheirOwnForms [
+	"Every form of an example is read as the same number."
+
+	| plan |
+	plan := PhoneNumberPlan default.
+	plan regions do: [ :region |
+			(plan exampleFor: region type: #mobile) ifNotNil: [ :number |
+					{
+						number e164.
+						number international.
+						number rfc3966 } do: [ :form | self assert: (PhoneNumber fromString: form) equals: number ].
+					self assert: (PhoneNumber fromString: number national region: region) equals: number ] ]
+]
+
+{ #category : 'tests' }
+PhoneNumberTest >> testLongTextIsRefusedAtOnce [
+
+	| error time |
+	time := [ error := PhoneNumber fromString: (String new: 10000000 withAll: $1) region: 'FR' ifUnreadable: [ :signal | signal ] ]
+		        timeToRun.
+	self assert: error reason equals: #tooLong.
+	self assert: time < 1 second
+]
+
+{ #category : 'tests' }
+PhoneNumberTest >> testNoTextTakesExponentialTime [
+	"The longest texts that are read, made to go wrong at their last character."
+
+	| time |
+	time := [
+		        #( '1' '1-' '- ' 'x1' '1 x' ' ,' '(1)' '1.;' 'ext' '+' ) do: [ :piece |
+				        | text |
+				        text := (String streamContents: [ :stream | 240 timesRepeat: [ stream nextPutAll: piece ] ]) first: 240.
+				        #( '!' 'z1#' ) do: [ :end | PhoneNumber fromString: text , end region: 'US' ifUnreadable: [ ] ] ] ] timeToRun.
+	self assert: time < 5 seconds
+]
+
+{ #category : 'tests' }
+PhoneNumberTest >> testPrintString [
+
+	self
+		assert: (PhoneNumber fromString: '0612345678 ext. 12' region: 'FR') printString
+		equals: 'PhoneNumber(+33 6 12 34 56 78 ext. 12)'.
+	self assert: PhoneNumber new printString equals: 'PhoneNumber(empty)'
+]
+
+{ #category : 'tests' }
+PhoneNumberTest >> testThreeWaysToTypeOneNumber [
+
+	| numbers |
+	numbers := #( '06 12 34 56 78' '+33 (0)6 12 34 56 78' '0033612345678' ) collect: [ :text |
+		           PhoneNumber fromString: text region: 'FR' ].
+	numbers do: [ :each |
+			self assert: each equals: numbers first.
+			self assert: each hash equals: numbers first hash.
+			self assert: each e164 equals: '+33612345678'.
+			self assert: each national equals: '06 12 34 56 78'.
+			self assert: each international equals: '+33 6 12 34 56 78'.
+			self assert: each type equals: #mobile ]
+]
+
+{ #category : 'tests' }
+PhoneNumberTest >> testValidity [
+
+	self assert: (PhoneNumber fromString: '+33 6 12 34 56 78') validity equals: #valid.
+	self assert: (PhoneNumber fromString: '+33 6 12 34 56') validity equals: #tooShort.
+	self assert: (PhoneNumber fromString: '+33 6 12 34 56 78 90') validity equals: #tooLong.
+	self assert: (PhoneNumber fromString: '+1 201 055 0123') validity equals: #unknownRange
+]
+
+{ #category : 'tests' }
+PhoneNumberTest >> testWhatWasTypedDoesNotCount [
+
+	| set |
+	set := Set new.
+	set
+		add: (PhoneNumber fromString: '+1 201-555-0123');
+		add: (PhoneNumber fromString: '(201) 555 0123' region: 'US').
+	self assert: set size equals: 1
+]
