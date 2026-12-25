@@ -1,0 +1,12 @@
+The code of this repository is under the MIT License: see LICENSE.
+
+The rules for the phone numbers come from libphonenumber,
+https://github.com/google/libphonenumber
+Copyright (C) The Libphonenumber Authors
+They are under the Apache License, Version 2.0: see LICENSE-libphonenumber.
+
+The generator of this repository changes their form: it reads the XML and text
+files of the directory `resources`, and writes them as the text of Pharo
+methods. These methods are in the classes whose name ends with `Data`, under
+the protocol `generated data`. The method `version` of each class names the
+release of libphonenumber.
