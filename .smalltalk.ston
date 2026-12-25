@@ -3,7 +3,7 @@ SmalltalkCISpec {
     SCIMetacelloLoadSpec {
       #baseline : 'PhoneNumbers',
       #directory : 'src',
-      #load : [ 'Tests' ],
+      #load : [ 'Tests', 'Comparison' ],
       #platforms : [ #pharo ]
     }
   ],

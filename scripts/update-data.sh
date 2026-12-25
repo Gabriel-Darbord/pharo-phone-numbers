@@ -15,14 +15,14 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
-curl --fail --silent --show-error --location --output "$work/release.tar.gz" \
+curl --fail --silent --show-error --location --retry 8 --output "$work/release.tar.gz" \
 	"https://github.com/google/libphonenumber/archive/refs/tags/v$version.tar.gz"
 mkdir "$work/release"
 tar -xzf "$work/release.tar.gz" -C "$work/release" --strip-components 1
 
 if [ -z "${PHARO:-}" ]; then
 	mkdir "$work/pharo"
-	(cd "$work/pharo" && curl --fail --silent --show-error --location https://get.pharo.org/64/140+vm | bash)
+	(cd "$work/pharo" && curl --fail --silent --show-error --location --retry 8 https://get.pharo.org/64/140+vm | bash)
 	PHARO="$work/pharo/pharo $work/pharo/Pharo.image"
 fi
 

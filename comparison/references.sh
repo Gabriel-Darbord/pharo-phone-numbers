@@ -15,10 +15,11 @@ here=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$folder/java/jars"
 folder=$(cd "$folder" && pwd)
 
+# Maven Central sometimes refuses a request for a while: curl waits longer each time.
 while read -r _ jar; do
 	name=${jar%.jar}
 	artifact=${name%-*}
-	[ -f "$folder/java/jars/$jar" ] || curl --fail --silent --show-error --location \
+	[ -f "$folder/java/jars/$jar" ] || curl --fail --silent --show-error --location --retry 8 \
 		--output "$folder/java/jars/$jar" \
 		"https://repo1.maven.org/maven2/com/googlecode/libphonenumber/$artifact/${name##*-}/$jar"
 done < "$here/jars.sha256"
