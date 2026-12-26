@@ -112,6 +112,19 @@ PhoneNumberFieldFormatter >> pastedNumberIn: aString [
 	^ number
 ]
 
+{ #category : 'testing' }
+PhoneNumberFieldFormatter >> prefersNationalFormOf: aNumber [
+
+	^ aNumber countryCodeOrigin = #region or: [ aNumber countryCodeOrigin isNil and: [ aNumber region = region ] ]
+]
+
+{ #category : 'testing' }
+PhoneNumberFieldFormatter >> readsNationalFormOf: aNumber [
+	"Answer whether the national form, typed in my region, is this number again."
+
+	^ aNumber = (plan numberFrom: aNumber national region: region ifUnreadable: [ ^ false ])
+]
+
 { #category : 'initialization' }
 PhoneNumberFieldFormatter >> region: aRegion [
 
@@ -120,9 +133,9 @@ PhoneNumberFieldFormatter >> region: aRegion [
 
 { #category : 'changing' }
 PhoneNumberFieldFormatter >> show: aNumber [
-	"Write the number in the national form, or in the international one when it was typed with a country code or belongs to another region."
+	"Write the number in the national form when it was typed without a country code, or when it belongs to my region. The field reads its text in my region, so write the international form where the national one would be another number there."
 
-	text := (aNumber countryCodeOrigin = #region or: [ aNumber countryCodeOrigin isNil and: [ aNumber region = region ] ])
+	text := ((self prefersNationalFormOf: aNumber) and: [ self readsNationalFormOf: aNumber ])
 		        ifTrue: [ aNumber national ]
 		        ifFalse: [ aNumber international ].
 	cursor := text size

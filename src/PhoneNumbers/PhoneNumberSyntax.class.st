@@ -184,6 +184,13 @@ PhoneNumberSyntax class >> keyFor: aCharacter [
 ]
 
 { #category : 'accessing' }
+PhoneNumberSyntax class >> maximumLeadingZeros [
+	"No number has so many. The library of libphonenumber writes no more."
+
+	^ 10
+]
+
+{ #category : 'accessing' }
 PhoneNumberSyntax class >> maximumSize [
 	"The standard says 15 digits, but longer numbers have been seen in Germany."
 
@@ -344,6 +351,16 @@ PhoneNumberSyntax class >> withPlainDigits: aString [
 	"Answer the text with ASCII digits in the place of those of other scripts."
 
 	^ aString collect: [ :each | (self digitFor: each) ifNil: [ each ] ]
+]
+
+{ #category : 'normalizing' }
+PhoneNumberSyntax class >> withoutExtraZeros: aString [
+	"Take zeros away from the start when there are too many. The last digit is never one of them: it is the number itself when all are zeros."
+
+	| zeros |
+	zeros := (aString findFirst: [ :each | each ~= $0 ]) - 1.
+	zeros < 0 ifTrue: [ zeros := aString size - 1 ].
+	^ aString allButFirst: (zeros - self maximumLeadingZeros max: 0)
 ]
 
 { #category : 'reading' }

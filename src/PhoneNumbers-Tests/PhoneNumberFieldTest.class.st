@@ -246,6 +246,45 @@ PhoneNumberFieldTest >> testSetNumber [
 ]
 
 { #category : 'tests' }
+PhoneNumberFieldTest >> testSetNumberKeepsTheNumber [
+	"Whatever its region and that of the field, the field has the number that it was given."
+
+	| plan |
+	plan := PhoneNumberPlan default.
+	plan regions do: [ :region |
+			(plan exampleFor: region type: #mobile) ifNotNil: [ :example |
+					| number |
+					number := PhoneNumber fromString: example national region: region.
+					{
+						region.
+						'US'.
+						'IT'.
+						'BR'.
+						nil } do: [ :each |
+							field region: each.
+							{
+								example.
+								number.
+								(number withExtension: '12') } do: [ :given |
+									field number: given.
+									self assert: field number equals: given ] ] ] ]
+]
+
+{ #category : 'tests' }
+PhoneNumberFieldTest >> testSetNumberOfAnotherRegion [
+	"The number was typed in its own country without a country code. The field reads its text in another one."
+
+	| number |
+	number := PhoneNumber fromString: '06 12 34 56 78' region: 'FR'.
+	field
+		region: 'IT';
+		number: number.
+	self assert: field text equals: '+33 6 12 34 56 78'.
+	self assert: field number equals: number.
+	self assert: field check
+]
+
+{ #category : 'tests' }
 PhoneNumberFieldTest >> testTypingAtTheEnd [
 
 	self

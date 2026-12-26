@@ -187,9 +187,10 @@ PhoneNumber >> countryCodeOrigin: aSymbol [
 
 { #category : 'judging' }
 PhoneNumber >> destinationCode [
-	"Answer the first digits, that say to which place or which network the number goes, or nil when it is written in one group."
+	"Answer the first digits, that say to which place or which network the number goes, or nil when it is written in one group. A number of only zeros goes nowhere."
 
 	| groups |
+	self significantDigits = '0' ifTrue: [ ^ nil ].
 	groups := (self withExtension: nil) writer digitGroups.
 	groups size < 2 ifTrue: [ ^ nil ].
 	"In Argentina a 9 stands before the area code of a mobile number."

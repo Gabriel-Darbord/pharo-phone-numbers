@@ -11,11 +11,18 @@ import java.util.TreeSet;
 final class Numbers {
   private static final PhoneNumberUtil UTIL = Texts.UTIL;
 
+  /** The random texts rarely have so many zeros: only zeros, and more than the ten that the library writes. */
+  private static final String[] ZEROS = {"0000000000", "00000000000", "00000000001", "000000000001", "0000000000000097"};
+
   static void writeExamples(Path file) throws IOException {
     try (Lines lines = new Lines(file)) {
       for (String region : new TreeSet<>(UTIL.getSupportedRegions())) {
         for (PhoneNumberType type : PhoneNumberType.values()) {
           writeExample(lines, region, type, UTIL.getExampleNumberForType(region, type));
+        }
+        for (String zeros : ZEROS) {
+          lines.add("zeros");
+          writeText(lines, zeros, region, "US", "0");
         }
       }
       for (int code : new TreeSet<>(UTIL.getSupportedGlobalNetworkCallingCodes())) {
@@ -76,7 +83,8 @@ final class Numbers {
         .add(UTIL.isNumberGeographical(number))
         .add(UTIL.canBeInternationallyDialled(number))
         .add(UTIL.getLengthOfGeographicalAreaCode(number))
-        // For a number such as 000 the library counts digits in the text that was typed: leave it out.
+        // For a number such as 000 the library counts digits in the text that was typed. Pharo has no
+        // destination code there: docs/testing.md lists this difference.
         .add(number.getNationalNumber() == 0 ? 0 : UTIL.getLengthOfNationalDestinationCode(number))
         .add(UTIL.format(number, PhoneNumberFormat.E164))
         .add(UTIL.format(number, PhoneNumberFormat.INTERNATIONAL))

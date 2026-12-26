@@ -69,6 +69,15 @@ PhoneNumberTest >> testLongTextIsRefusedAtOnce [
 ]
 
 { #category : 'tests' }
+PhoneNumberTest >> testManyLeadingZeros [
+	"As in Java, no more than ten zeros stand before the rest of a number."
+
+	self assert: (PhoneNumber fromString: '00000000001' region: 'IT') e164 equals: '+3900000000001'.
+	self assert: (PhoneNumber fromString: '000000000001' region: 'IT') e164 equals: '+3900000000001'.
+	self assert: (PhoneNumber fromString: '000000000000' region: 'IT') nationalNumber equals: '00000000000'
+]
+
+{ #category : 'tests' }
 PhoneNumberTest >> testNoTextTakesExponentialTime [
 	"The longest texts that are read, made to go wrong at their last character."
 
@@ -79,6 +88,12 @@ PhoneNumberTest >> testNoTextTakesExponentialTime [
 				        text := (String streamContents: [ :stream | 240 timesRepeat: [ stream nextPutAll: piece ] ]) first: 240.
 				        #( '!' 'z1#' ) do: [ :end | PhoneNumber fromString: text , end region: 'US' ifUnreadable: [ ] ] ] ] timeToRun.
 	self assert: time < 5 seconds
+]
+
+{ #category : 'tests' }
+PhoneNumberTest >> testOnlyZerosHaveNoDestinationCode [
+
+	self assert: (PhoneNumber fromString: '0000000000' region: 'CI') destinationCode equals: nil
 ]
 
 { #category : 'tests' }

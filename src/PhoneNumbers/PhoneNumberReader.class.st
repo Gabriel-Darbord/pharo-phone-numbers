@@ -173,7 +173,8 @@ PhoneNumberReader >> readNationalNumber: aString [
 	number nationalNumber: aString.
 	territory ifNotNil: [ self readNationalPrefix: aString in: territory ].
 	number nationalNumber size < PhoneNumberSyntax minimumSize ifTrue: [ self fail: #tooShort ].
-	number nationalNumber size > PhoneNumberSyntax maximumSize ifTrue: [ self fail: #tooLong ]
+	number nationalNumber size > PhoneNumberSyntax maximumSize ifTrue: [ self fail: #tooLong ].
+	number nationalNumber: (PhoneNumberSyntax withoutExtraZeros: number nationalNumber)
 ]
 
 { #category : 'reading - national number' }

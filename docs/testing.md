@@ -40,7 +40,7 @@ are not in the repository. Without them these tests are skipped. Load the group
 
 | File | What it holds |
 | --- | --- |
-| `examples.tsv` | The example number of each territory and type, in several texts. |
+| `examples.tsv` | The example number of each territory and type, and numbers with many zeros in each region. |
 | `random.tsv` | 200,000 random texts. |
 | `typed.tsv` | 2,000 random texts, typed one character after the other, with a cursor. |
 | `texts.tsv` | 500 long texts with numbers in them, searched with each of the four checks. |
@@ -80,6 +80,12 @@ Coast, and a wrong region for `+1` and for `+44`.
   not compared.
 - **Digits outside the first plane of Unicode**, such as the mathematical ones,
   are digits here. Java drops them.
+- **Numbers of only zeros**, such as `000000`, have no destination code here.
+  Java counts the groups of digits in the text that was typed. The reference
+  file says 0 for them, and not what Java answers.
+- **More than ten zeros at the start.** Both libraries write only ten of them.
+  Java still remembers how many were typed, so it says that a number with ten
+  zeros and one with eleven are not exactly the same. Here they are equal.
 - **A wide plus** (`U+FF0B`) while one types is a plus here. Java loses it.
 
 Some answers look strange, and are the same in both libraries. In
@@ -125,7 +131,7 @@ These are about Java, or about how the Java library is made inside:
 | `PhonenumberTest`: `testEqualWithItalianLeadingZeroSetToDefault`, `testNonEqualWithPreferredDomesticCarrierCodeSetToDefault`, `testEqualWithPreferredDomesticCarrierCodeSetToDefault` | A field of the Java class that is set to its default value. There is no such field here. |
 | `PhonenumberTest`: `testNonEqualWithDifferingRawInput` | Decided otherwise: here two numbers are equal although they were typed in two ways. |
 | `PhoneNumberUtilTest`: `testIsNumberMatchAcceptsProtoDefaultsAsMatch`, `testIsNumberMatchMatchesDiffLeadingZerosIfItalianLeadingZeroFalse` | Java counts the leading zeros in a field beside the number. Here they are in the national number. |
-| `ShortNumberInfoTest`: `testOutOfRangeNumberOfLeadingZeros` | The same field, with a wrong count. |
+| `ShortNumberInfoTest`: `testOutOfRangeNumberOfLeadingZeros` | The same field, with a count that is negative or very large. The limit of ten zeros has its own test here, `testManyLeadingZeros` of `PhoneNumberTest`. |
 | `PhoneNumberUtilTest`: `testGetMetadataForRegionForMissingMetadata`, `testGetMetadataForNonGeographicalRegionForMissingMetadata` | A file of the Java library is missing. Here the data is in methods. |
 | `PhoneNumberUtilTest`: `testGetMetadataForNonGeographicalRegionForGeoRegion_shouldBeNull` | Java has one method for regions and another one for the services of the world. Here `territoryForCountryCode:` answers for both. |
 | `PhoneNumberMatcherTest`: `testRemovalNotSupported` | The Java iterator. The parts of three other tests about `hasNext()` and `next()` are left out too. |
