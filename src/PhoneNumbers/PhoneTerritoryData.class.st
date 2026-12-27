@@ -1,0 +1,11533 @@
+"
+I hold the rules for the phone numbers of each territory.
+
+`PhoneDataGenerator` writes my methods from the file `PhoneNumberMetadata.xml` of [libphonenumber](https://github.com/google/libphonenumber). `version` says from which release. This data is Copyright (C) The Libphonenumber Authors, under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), and not under the licence of the code of this project.
+
+```smalltalk
+PhoneTerritoryData new textAt: 'FR'
+```
+"
+Class {
+	#name : 'PhoneTerritoryData',
+	#superclass : 'PhoneData',
+	#category : 'PhoneNumbers-Data',
+	#package : 'PhoneNumbers',
+	#tag : 'Data'
+}
+
+{ #category : 'updating' }
+PhoneTerritoryData class >> updateWith: aGenerator [
+
+	aGenerator generateTerritories: 'PhoneNumberMetadata.xml' into: self
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData class >> version [
+	"PhoneDataGenerator writes this method."
+
+	^ '9.0.46'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> countryCodes [
+	"PhoneDataGenerator writes this method."
+
+	^ '1 US AG AI AS BB BM BS CA DM DO GD GU JM KN KY LC MP MS PR SX TC TT VC VG VI
+7 RU KZ
+20 EG
+27 ZA
+30 GR
+31 NL
+32 BE
+33 FR
+34 ES
+36 HU
+39 IT VA
+40 RO
+41 CH
+43 AT
+44 GB GG IM JE
+45 DK
+46 SE
+47 NO SJ
+48 PL
+49 DE
+51 PE
+52 MX
+53 CU
+54 AR
+55 BR
+56 CL
+57 CO
+58 VE
+60 MY
+61 AU CC CX
+62 ID
+63 PH
+64 NZ
+65 SG
+66 TH
+81 JP
+82 KR
+84 VN
+86 CN
+90 TR
+91 IN
+92 PK
+93 AF
+94 LK
+95 MM
+98 IR
+211 SS
+212 MA EH
+213 DZ
+216 TN
+218 LY
+220 GM
+221 SN
+222 MR
+223 ML
+224 GN
+225 CI
+226 BF
+227 NE
+228 TG
+229 BJ
+230 MU
+231 LR
+232 SL
+233 GH
+234 NG
+235 TD
+236 CF
+237 CM
+238 CV
+239 ST
+240 GQ
+241 GA
+242 CG
+243 CD
+244 AO
+245 GW
+246 IO
+247 AC
+248 SC
+249 SD
+250 RW
+251 ET
+252 SO
+253 DJ
+254 KE
+255 TZ
+256 UG
+257 BI
+258 MZ
+260 ZM
+261 MG
+262 RE YT
+263 ZW
+264 NA
+265 MW
+266 LS
+267 BW
+268 SZ
+269 KM
+290 SH TA
+291 ER
+297 AW
+298 FO
+299 GL
+350 GI
+351 PT
+352 LU
+353 IE
+354 IS
+355 AL
+356 MT
+357 CY
+358 FI AX
+359 BG
+370 LT
+371 LV
+372 EE
+373 MD
+374 AM
+375 BY
+376 AD
+377 MC
+378 SM
+380 UA
+381 RS
+382 ME
+383 XK
+385 HR
+386 SI
+387 BA
+389 MK
+420 CZ
+421 SK
+423 LI
+500 FK
+501 BZ
+502 GT
+503 SV
+504 HN
+505 NI
+506 CR
+507 PA
+508 PM
+509 HT
+590 GP BL MF
+591 BO
+592 GY
+593 EC
+594 GF
+595 PY
+596 MQ
+597 SR
+598 UY
+599 CW BQ
+670 TL
+672 NF
+673 BN
+674 NR
+675 PG
+676 TO
+677 SB
+678 VU
+679 FJ
+680 PW
+681 WF
+682 CK
+683 NU
+685 WS
+686 KI
+687 NC
+688 TV
+689 PF
+690 TK
+691 FM
+692 MH
+800 001
+808 001
+850 KP
+852 HK
+853 MO
+855 KH
+856 LA
+870 001
+878 001
+880 BD
+881 001
+882 001
+883 001
+886 TW
+888 001
+960 MV
+961 LB
+962 JO
+963 SY
+964 IQ
+965 KW
+966 SA
+967 YE
+968 OM
+970 PS
+971 AE
+972 IL
+973 BH
+974 QA
+975 BT
+976 MN
+977 NP
+979 001
+992 TJ
+993 TM
+994 AZ
+995 GE
+996 KG
+998 UZ
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> keyList [
+	"PhoneDataGenerator writes this method."
+
+	^ 'AC AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE
+BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CC CD CF
+CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO
+DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG
+GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL
+IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW
+KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH
+MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF
+NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PR PS PT
+PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM
+SN SO SR SS ST SV SX SY SZ TA TC TD TG TH TJ TK TL TM TN TO
+TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK
+YE YT ZA ZM ZW 800 808 870 878 881 882 883 888 979 '
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> text800 [
+	"PhoneDataGenerator writes this method."
+
+	^ 'region 001
+countryCode 800
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits \d
+range general
+ lengths 8
+ pattern (?:00|[1-9]\d)\d{6}
+range tollFree
+ example 12345678
+ pattern (?:00|[1-9]\d)\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> text808 [
+	"PhoneDataGenerator writes this method."
+
+	^ 'region 001
+countryCode 808
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits [1-9]
+range general
+ lengths 8
+ pattern [1-9]\d{7}
+range sharedCost
+ example 12345678
+ pattern [1-9]\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> text870 [
+	"PhoneDataGenerator writes this method."
+
+	^ 'region 001
+countryCode 870
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [235-7]
+range general
+ lengths 9 12
+ pattern 7\d{11}|[235-7]\d{8}
+range mobile
+ example 301234567
+ pattern (?:[356]|774[45])\d{8}|7[6-8]\d{7}
+range voip
+ lengths 9
+ example 201234567
+ pattern 2\d{8}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> text878 [
+	"PhoneDataGenerator writes this method."
+
+	^ 'region 001
+countryCode 878
+format (\d{2})(\d{5})(\d{5})
+ template $1 $2 $3
+ leadingDigits 1
+range general
+ lengths 12
+ pattern 10\d{10}
+range voip
+ example 101234567890
+ pattern 10\d{10}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> text881 [
+	"PhoneDataGenerator writes this method."
+
+	^ 'region 001
+countryCode 881
+format (\d)(\d{3})(\d{5})
+ template $1 $2 $3
+ leadingDigits [0-37-9]
+format (\d)(\d{3})(\d{5,6})
+ template $1 $2 $3
+ leadingDigits 6
+range general
+ lengths 9 10
+ pattern 6\d{9}|[0-36-9]\d{8}
+range mobile
+ example 612345678
+ pattern 6\d{9}|[0-36-9]\d{8}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> text882 [
+	"PhoneDataGenerator writes this method."
+
+	^ 'region 001
+countryCode 882
+format (\d{2})(\d{5})
+ template $1 $2
+ leadingDigits 16|342
+format (\d{2})(\d{6})
+ template $1 $2
+ leadingDigits 49
+format (\d{2})(\d{2})(\d{4})
+ template $1 $2 $3
+ leadingDigits 1[36]|9
+format (\d{2})(\d{4})(\d{3})
+ template $1 $2 $3
+ leadingDigits 3[23]
+format (\d{2})(\d{3,4})(\d{4})
+ template $1 $2 $3
+ leadingDigits 16
+format (\d{2})(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits 10|23|3(?:[15]|4[57])|4|5[12]
+format (\d{3})(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits 34
+format (\d{2})(\d{4,5})(\d{5})
+ template $1 $2 $3
+ leadingDigits [1-35]
+range general
+ lengths 7 8 9 10 11 12
+ pattern [13]\d{6}(?:\d{2,5})?|[19]\d{7}|(?:[25]\d\d|4)\d{7}(?:\d{2})?
+range mobile
+ lengths 7 8 9 10 12
+ example 3421234
+ pattern 342\d{4}|(?:337|49)\d{6}|(?:3(?:2|47|7\d{3})|5(?:0\d{3}|2[0-2]))\d{7}
+range voip
+ example 390123456789
+ pattern 1(?:3(?:0[0347]|[13][0139]|2[035]|4[013568]|6[0459]|7[06]|8[15-8]|9[0689])\d{4}|6\d{5,10})|(?:345\d|9[89])\d{6}|(?:10|2(?:3|85\d)|3(?:[15]|[69]\d\d)|4[15-8]|51)\d{8}
+range voicemail
+ lengths 11
+ example 34851234567
+ pattern 348[57]\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> text883 [
+	"PhoneDataGenerator writes this method."
+
+	^ 'region 001
+countryCode 883
+format (\d{3})(\d{3})(\d{2,8})
+ template $1 $2 $3
+ leadingDigits [14]|2[24-689]|3[02-689]|51[24-9]
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 510
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 21
+format (\d{4})(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits 51[13]
+format (\d{3})(\d{3})(\d{3})(\d{3})
+ template $1 $2 $3 $4
+ leadingDigits [235]
+range general
+ lengths 8 9 10 11 12
+ pattern (?:[1-4]\d|51)\d{6,10}
+range voip
+ example 510012345
+ pattern (?:2(?:00\d\d|10)|(?:370[1-9]|51\d0)\d)\d{7}|51(?:00\d{5}|[24-9]0\d{4,7})|(?:1[0-79]|2[24-689]|3[02-689]|4[0-4])0\d{5,9}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> text888 [
+	"PhoneDataGenerator writes this method."
+
+	^ 'region 001
+countryCode 888
+format (\d{3})(\d{3})(\d{5})
+ template $1 $2 $3
+range general
+ lengths 11
+ pattern \d{11}
+range uan
+ example 12345678901
+ pattern \d{11}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> text979 [
+	"PhoneDataGenerator writes this method."
+
+	^ 'region 001
+countryCode 979
+format (\d)(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits [1359]
+range general
+ lengths 9
+ localLengths 8
+ pattern [1359]\d{8}
+range premiumRate
+ localLengths 8
+ example 123456789
+ pattern [1359]\d{8}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textAC [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Ascension Island
+region AC
+countryCode 247
+internationalPrefix 00
+range general
+ lengths 5 6
+ pattern (?:[01589]\d|[2-467])\d{4}
+range fixedLine
+ lengths 5
+ example 62889
+ pattern 6\d{4}
+range mobile
+ lengths 5
+ example 40123
+ pattern [2-47]\d{4}
+range uan
+ lengths 6
+ example 542011
+ pattern (?:0[1-9]|[1589]\d)\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textAD [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Andorra
+region AD
+countryCode 376
+internationalPrefix 00
+format (\d{3})(\d{3})
+ template $1 $2
+ leadingDigits [135-9]
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits 1
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 6
+range general
+ lengths 6 8 9
+ pattern (?:1|6\d)\d{7}|[135-9]\d{5}
+range noInternationalDialling
+ lengths 8
+ pattern 1800\d{4}
+range fixedLine
+ lengths 6
+ example 712345
+ pattern [78]\d{5}
+range mobile
+ lengths 6 9
+ example 312345
+ pattern 690\d{6}|[356]\d{5}
+range tollFree
+ lengths 8
+ example 18001234
+ pattern 180[02]\d{4}
+range premiumRate
+ lengths 6
+ example 912345
+ pattern [19]\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textAE [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name United Arab Emirates
+region AE
+countryCode 971
+internationalPrefix 00
+nationalPrefix 0
+format (\d{3})(\d{2,9})
+ template $1 $2
+ leadingDigits 60|8
+format (\d)(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [236]|[479][2-8]
+ nationalPrefixRule 0$1
+format (\d{3})(\d)(\d{5})
+ template $1 $2 $3
+ leadingDigits [479]
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 5
+ nationalPrefixRule 0$1
+range general
+ lengths 5 6 7 8 9 10 11 12
+ pattern (?:[4-7]\d|9[0-689])\d{7}|800\d{2,9}|[2-4679]\d{7}
+range fixedLine
+ lengths 8
+ localLengths 7
+ example 22345678
+ pattern [2-4679][2-8]\d{6}
+range mobile
+ lengths 9
+ example 501234567
+ pattern 5[02-68]\d{7}
+range tollFree
+ example 800123456
+ pattern 400\d{6}|800\d{2,9}
+range premiumRate
+ lengths 9
+ example 900234567
+ pattern 900[02]\d{5}
+range sharedCost
+ lengths 9
+ example 700012345
+ pattern 700[05]\d{5}
+range uan
+ lengths 9
+ example 600212345
+ pattern 600[25]\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textAF [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Afghanistan
+region AF
+countryCode 93
+internationalPrefix 00
+nationalPrefix 0
+format (\d{3})(\d{4})
+ template $1 $2
+ internationalTemplate NA
+ leadingDigits [1-9]
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [2-7]
+ nationalPrefixRule 0$1
+range general
+ lengths 9
+ localLengths 7
+ pattern [2-7]\d{8}
+range fixedLine
+ localLengths 7
+ example 234567890
+ pattern (?:[25][0-8]|[34][0-4]|6[0-5])[2-9]\d{6}
+range mobile
+ localLengths 7
+ example 701234567
+ pattern 7\d{8}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textAG [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Antigua & Barbuda
+region AG
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+nationalPrefixForParsing ([457]\d{6})$|1
+nationalPrefixTransformRule 268$1
+leadingDigits 268
+mobilePortable
+range general
+ lengths 10
+ localLengths 7
+ pattern (?:268|[58]\d\d|900)\d{7}
+range fixedLine
+ localLengths 7
+ example 2684601234
+ pattern 268(?:4(?:6[0-38]|84)|56[0-2])\d{4}
+range mobile
+ localLengths 7
+ example 2684641234
+ pattern 268(?:464|7(?:1[3-9]|[28]\d|3[0246]|64|7[0-689]))\d{4}
+range pager
+ localLengths 7
+ example 2684061234
+ pattern 26840[69]\d{4}
+range tollFree
+ example 8002123456
+ pattern 8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002123456
+ pattern 900[2-9]\d{6}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+range voip
+ localLengths 7
+ example 2684801234
+ pattern 26848[01]\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textAI [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Anguilla
+region AI
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+nationalPrefixForParsing ([2457]\d{6})$|1
+nationalPrefixTransformRule 264$1
+leadingDigits 264
+mobilePortable
+range general
+ lengths 10
+ localLengths 7
+ pattern (?:264|[58]\d\d|900)\d{7}
+range fixedLine
+ localLengths 7
+ example 2644612345
+ pattern 264(?:292|4(?:6[12]|9[78]))\d{4}
+range mobile
+ localLengths 7
+ example 2642351234
+ pattern 264(?:235|4(?:69|7[67])|5(?:3[6-9]|8[1-4])|7(?:29|72))\d{4}
+range pager
+ localLengths 7
+ example 2647241234
+ pattern 264724\d{4}
+range tollFree
+ example 8002123456
+ pattern 8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002123456
+ pattern 900[2-9]\d{6}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textAL [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Albania
+region AL
+countryCode 355
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{3})(\d{3,4})
+ template $1 $2
+ leadingDigits 80|9
+ nationalPrefixRule 0$1
+format (\d)(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 4[2-6]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [2358][2-5]|4
+ nationalPrefixRule 0$1
+format (\d{3})(\d{5})
+ template $1 $2
+ leadingDigits [23578]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 6
+ nationalPrefixRule 0$1
+range general
+ lengths 6 7 8 9
+ localLengths 5
+ pattern (?:700\d\d|900)\d{3}|8\d{5,7}|(?:[2-5]|6\d)\d{7}
+range fixedLine
+ lengths 8
+ localLengths 5 6 7
+ example 22345678
+ pattern 4505[0-2]\d{3}|(?:[2358][16-9]\d[2-9]|4410)\d{4}|(?:[2358][2-5][2-9]|4(?:[2-57-9][2-9]|6\d))\d{5}
+range mobile
+ lengths 9
+ example 672123456
+ pattern 6(?:[78][2-9]|9\d)\d{6}
+range tollFree
+ lengths 7
+ example 8001234
+ pattern 800\d{4}
+range premiumRate
+ lengths 6
+ example 900123
+ pattern 900[1-9]\d\d
+range sharedCost
+ lengths 6
+ example 808123
+ pattern 808[1-9]\d\d
+range personalNumber
+ lengths 8
+ example 70021234
+ pattern 700[2-9]\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textAM [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Armenia
+region AM
+countryCode 374
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{3})(\d{2})(\d{3})
+ template $1 $2 $3
+ leadingDigits [89]0
+ nationalPrefixRule 0 $1
+format (\d{3})(\d{5})
+ template $1 $2
+ leadingDigits 2|3[12]
+ nationalPrefixRule (0$1)
+format (\d{2})(\d{6})
+ template $1 $2
+ leadingDigits 1|47
+ nationalPrefixRule (0$1)
+format (\d{2})(\d{6})
+ template $1 $2
+ leadingDigits [3-9]
+ nationalPrefixRule 0$1
+range general
+ lengths 8
+ localLengths 5 6
+ pattern (?:[1-489]\d|55|60|77)\d{6}
+range fixedLine
+ localLengths 5 6
+ example 10123456
+ pattern (?:(?:1[0-25]|47)\d|2(?:2[2-46]|3[1-8]|4[2-69]|5[2-7]|6[1-9]|8[1-7])|3[12]2)\d{5}
+range mobile
+ example 77123456
+ pattern (?:33|4[1349]|55|77|88|9[13-9])\d{6}
+range tollFree
+ example 80012345
+ pattern 800\d{5}
+range premiumRate
+ example 90012345
+ pattern 90[016]\d{5}
+range sharedCost
+ example 80112345
+ pattern 80[1-4]\d{5}
+range voip
+ example 60271234
+ pattern 60(?:2[78]|3[5-9]|4[02-9]|5[0-46-9]|[6-8]\d|9[0-2])\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textAO [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Angola
+region AO
+countryCode 244
+internationalPrefix 00
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [29]
+range general
+ lengths 9
+ pattern [29]\d{8}
+range fixedLine
+ example 222123456
+ pattern 2\d(?:[0134][25-9]|[25-9]\d)\d{5}
+range mobile
+ example 923123456
+ pattern 9[1-79]\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textAR [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Argentina
+region AR
+countryCode 54
+internationalPrefix 00
+nationalPrefix 0
+nationalPrefixForParsing 0?(?:(11|2(?:2(?:02?|[13]|2[13-79]|4[1-6]|5[2457]|6[124-8]|7[1-4]|8[13-6]|9[1267])|3(?:02?|1[467]|2[03-6]|3[13-8]|[49][2-6]|5[2-8]|[67])|4(?:7[3-578]|9)|6(?:[0136]|2[24-6]|4[6-8]?|5[15-8])|80|9(?:0[1-3]|[19]|2\d|3[1-6]|4[02568]?|5[2-4]|6[2-46]|72?|8[23]?))|3(?:3(?:2[79]|6|8[2578])|4(?:0[0-24-9]|[12]|3[5-8]?|4[24-7]|5[4-68]?|6[02-9]|7[126]|8[2379]?|9[1-36-8])|5(?:1|2[1245]|3[237]?|4[1-46-9]|6[2-4]|7[1-6]|8[2-5]?)|6[24]|7(?:[069]|1[1568]|2[15]|3[145]|4[13]|5[14-8]|7[2-57]|8[126])|8(?:[01]|2[15-7]|3[2578]?|4[13-6]|5[4-8]?|6[1-357-9]|7[36-8]?|8[5-8]?|9[124])))15)?
+nationalPrefixTransformRule 9$1
+mobilePortable
+format (\d{3})
+ template $1
+ internationalTemplate NA
+ leadingDigits 0|1(?:0[0-35-7]|1[02-5]|2[015]|3[47]|4[478])|911
+format (\d{2})(\d{4})
+ template $1-$2
+ internationalTemplate NA
+ leadingDigits [1-9]
+format (\d{3})(\d{4})
+ template $1-$2
+ internationalTemplate NA
+ leadingDigits [2-9]
+format (\d{4})(\d{4})
+ template $1-$2
+ internationalTemplate NA
+ leadingDigits [1-8]
+format (\d{4})(\d{2})(\d{4})
+ template $1 $2-$3
+ leadingDigits 2(?:2[024-9]|3[0-59]|47|6[245]|9[02-8])|3(?:3[28]|4[03-9]|5[2-46-8]|7[1-578]|8[2-9])
+ leadingDigits 2(?:[23]02|6(?:[25]|4[6-8])|9(?:[02356]|4[02568]|72|8[23]))|3(?:3[28]|4(?:[04679]|3[5-8]|5[4-68]|8[2379])|5(?:[2467]|3[237]|8[2-5])|7[1-578]|8(?:[2469]|3[2578]|5[4-8]|7[36-8]|8[5-8]))|2(?:2[24-9]|3[1-59]|47)
+ leadingDigits 2(?:[23]02|6(?:[25]|4(?:64|[78]))|9(?:[02356]|4(?:[0268]|5[2-6])|72|8[23]))|3(?:3[28]|4(?:[04679]|3[78]|5(?:4[46]|8)|8[2379])|5(?:[2467]|3[237]|8[23])|7[1-578]|8(?:[2469]|3[278]|5[56][46]|86[3-6]))|2(?:2[24-9]|3[1-59]|47)|38(?:[58][78]|7[378])|3(?:4[35][56]|58[45]|8(?:[38]5|54|76))[4-6]
+ leadingDigits 2(?:[23]02|6(?:[25]|4(?:64|[78]))|9(?:[02356]|4(?:[0268]|5[2-6])|72|8[23]))|3(?:3[28]|4(?:[04679]|3(?:5(?:4[0-25689]|[56])|[78])|58|8[2379])|5(?:[2467]|3[237]|8(?:[23]|4(?:[45]|60)|5(?:4[0-39]|5|64)))|7[1-578]|8(?:[2469]|3[278]|54(?:4|5[13-7]|6[89])|86[3-6]))|2(?:2[24-9]|3[1-59]|47)|38(?:[58][78]|7[378])|3(?:454|85[56])[46]|3(?:4(?:36|5[56])|8(?:[38]5|76))[4-6]
+ nationalPrefixRule 0$1
+ nationalPrefixOptional
+format (\d{2})(\d{4})(\d{4})
+ template $1 $2-$3
+ leadingDigits 1
+ nationalPrefixRule 0$1
+ nationalPrefixOptional
+format (\d{3})(\d{3})(\d{4})
+ template $1-$2-$3
+ leadingDigits [68]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2-$3
+ leadingDigits [23]
+ nationalPrefixRule 0$1
+ nationalPrefixOptional
+format (\d)(\d{4})(\d{2})(\d{4})
+ template $2 15-$3-$4
+ internationalTemplate $1 $2 $3-$4
+ leadingDigits 9(?:2[2-469]|3[3-578])
+ leadingDigits 9(?:2(?:2[024-9]|3[0-59]|47|6[245]|9[02-8])|3(?:3[28]|4[03-9]|5[2-46-8]|7[1-578]|8[2-9]))
+ leadingDigits 9(?:2(?:[23]02|6(?:[25]|4[6-8])|9(?:[02356]|4[02568]|72|8[23]))|3(?:3[28]|4(?:[04679]|3[5-8]|5[4-68]|8[2379])|5(?:[2467]|3[237]|8[2-5])|7[1-578]|8(?:[2469]|3[2578]|5[4-8]|7[36-8]|8[5-8])))|92(?:2[24-9]|3[1-59]|47)
+ leadingDigits 9(?:2(?:[23]02|6(?:[25]|4(?:64|[78]))|9(?:[02356]|4(?:[0268]|5[2-6])|72|8[23]))|3(?:3[28]|4(?:[04679]|3[78]|5(?:4[46]|8)|8[2379])|5(?:[2467]|3[237]|8[23])|7[1-578]|8(?:[2469]|3[278]|5(?:[56][46]|[78])|7[378]|8(?:6[3-6]|[78]))))|92(?:2[24-9]|3[1-59]|47)|93(?:4[35][56]|58[45]|8(?:[38]5|54|76))[4-6]
+ leadingDigits 9(?:2(?:[23]02|6(?:[25]|4(?:64|[78]))|9(?:[02356]|4(?:[0268]|5[2-6])|72|8[23]))|3(?:3[28]|4(?:[04679]|3(?:5(?:4[0-25689]|[56])|[78])|5(?:4[46]|8)|8[2379])|5(?:[2467]|3[237]|8(?:[23]|4(?:[45]|60)|5(?:4[0-39]|5|64)))|7[1-578]|8(?:[2469]|3[278]|5(?:4(?:4|5[13-7]|6[89])|[56][46]|[78])|7[378]|8(?:6[3-6]|[78]))))|92(?:2[24-9]|3[1-59]|47)|93(?:4(?:36|5[56])|8(?:[38]5|76))[4-6]
+ nationalPrefixRule 0$1
+format (\d)(\d{2})(\d{4})(\d{4})
+ template $2 15-$3-$4
+ internationalTemplate $1 $2 $3-$4
+ leadingDigits 91
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{5})
+ template $1-$2-$3
+ leadingDigits 8
+ nationalPrefixRule 0$1
+format (\d)(\d{3})(\d{3})(\d{4})
+ template $2 15-$3-$4
+ internationalTemplate $1 $2 $3-$4
+ leadingDigits 9
+ nationalPrefixRule 0$1
+range general
+ lengths 10 11
+ localLengths 6 7 8
+ pattern (?:11|[89]\d\d)\d{8}|[2368]\d{9}
+range noInternationalDialling
+ lengths 10
+ pattern 810\d{7}
+range fixedLine
+ lengths 10
+ localLengths 6 7 8
+ example 1123456789
+ pattern (?:2972[245]|3(?:7(?:1[15]|81)|8(?:21|4[16]|69|9[12]))[46])\d{5}|(?:2(?:2(?:2[59]|44|52)|3(?:26|44)|47[35]|9(?:02|2[26]|34|46))|3327)[45]\d{5}|(?:2(?:657|9(?:54|66))|3(?:48[27]|7(?:55|77)|8(?:65|78)))[2-8]\d{5}|(?:2(?:284|3(?:02|23)|477|622|920)|3(?:4(?:46|89|92)|541))[2-7]\d{5}|(?:(?:11[0-8]|670)\d|2(?:2(?:0[45]|1[2-6]|3[3-6])|3(?:[06]4|7[45])|494|6(?:04|1[2-8]|[36][45]|4[3-6])|80[45]|9(?:[17][4-6]|[48][45]|9[3-6]))|3(?:364|4(?:1[2-8]|[25][4-6]|3[3-6]|84)|5(?:1[2-9]|[38][4-6])|6(?:2[45]|44)|7[069][45]|8(?:0[45]|1[2-7]|3[4-6]|5[3-6]|7[2-6]|8[3-68])))\d{6}|(?:2(?:2(?:62|81)|320|9(?:42|83))|3(?:329|4(?:62|7[16])|5(?:43|64)|7(?:18|5[17])))[2-6]\d{5}|2(?:2(?:21|4[23]|6[145]|7[1-4]|8[356]|9[267])|3(?:16|3[13-8]|43|5[346-8]|9[3-5])|6(?:2[46]|4[78]|5[1568])|9(?:03|2[1457-9]|3[1356]|4[08]|[56][23]|82))4\d{5}|(?:2(?:257|3(?:24|46|92)|9(?:01|23|64))|3(?:4(?:42|64)|5(?:25|37|4[47]|71)|7(?:35|72)|825))[3-6]\d{5}|(?:2(?:2(?:02|2[3467]|4[156]|5[45]|6[6-8]|91)|3(?:1[47]|25|[45][25]|96)|47[48]|625|932)|3(?:38[2578]|4(?:0[0-24-9]|3[78]|4[457]|58|6[035-9]|72|83|9[136-8])|5(?:2[124]|[368][23]|4[2689]|7[2-6])|7(?:16|2[15]|3[14]|4[13]|5[468]|7[3-5]|8[26])|8(?:2[67]|3[278]|4[3-5]|5[78]|6[1-378]|[78]7|94)))[4-6]\d{5}
+range mobile
+ localLengths 6 7 8
+ example 91123456789
+ pattern 9(?:2972[245]|3(?:7(?:1[15]|81)|8(?:21|4[16]|69|9[12]))[46])\d{5}|9(?:2(?:2(?:2[59]|44|52)|3(?:26|44)|47[35]|9(?:02|2[26]|34|46))|3327)[45]\d{5}|9(?:2(?:657|9(?:54|66))|3(?:48[27]|7(?:55|77)|8(?:65|78)))[2-8]\d{5}|9(?:2(?:284|3(?:02|23)|477|622|920)|3(?:4(?:46|89|92)|541))[2-7]\d{5}|(?:675\d|9(?:11[0-8]\d|2(?:2(?:0[45]|1[2-6]|3[3-6])|3(?:[06]4|7[45])|494|6(?:04|1[2-8]|[36][45]|4[3-6])|80[45]|9(?:[17][4-6]|[48][45]|9[3-6]))|3(?:364|4(?:1[2-8]|[25][4-6]|3[3-6]|84)|5(?:1[2-9]|[38][4-6])|6(?:2[45]|44)|7[069][45]|8(?:0[45]|1[2-7]|3[4-6]|5[3-6]|7[2-6]|8[3-68]))))\d{6}|9(?:2(?:2(?:62|81)|320|9(?:42|83))|3(?:329|4(?:62|7[16])|5(?:43|64)|7(?:18|5[17])))[2-6]\d{5}|92(?:2(?:21|4[23]|6[145]|7[1-4]|8[356]|9[267])|3(?:16|3[13-8]|43|5[346-8]|9[3-5])|6(?:2[46]|4[78]|5[1568])|9(?:03|2[1457-9]|3[1356]|4[08]|[56][23]|82))4\d{5}|9(?:2(?:257|3(?:24|46|92)|9(?:01|23|64))|3(?:4(?:42|64)|5(?:25|37|4[47]|71)|7(?:35|72)|825))[3-6]\d{5}|9(?:2(?:2(?:02|2[3467]|4[156]|5[45]|6[6-8]|91)|3(?:1[47]|25|[45][25]|96)|47[48]|625|932)|3(?:38[2578]|4(?:0[0-24-9]|3[78]|4[457]|58|6[035-9]|72|83|9[136-8])|5(?:2[124]|[368][23]|4[2689]|7[2-6])|7(?:16|2[15]|3[14]|4[13]|5[468]|7[3-5]|8[26])|8(?:2[67]|3[278]|4[3-5]|5[78]|6[1-378]|[78]7|94)))[4-6]\d{5}
+range tollFree
+ example 8001234567
+ pattern 800\d{7,8}
+range premiumRate
+ lengths 10
+ example 6001234567
+ pattern 60[04579]\d{7}
+range uan
+ lengths 10
+ example 8101234567
+ pattern 810\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textAS [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name American Samoa
+region AS
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+nationalPrefixForParsing ([267]\d{6})$|1
+nationalPrefixTransformRule 684$1
+leadingDigits 684
+range general
+ lengths 10
+ localLengths 7
+ pattern (?:[58]\d\d|684|900)\d{7}
+range fixedLine
+ localLengths 7
+ example 6846221234
+ pattern 684(?:274|6(?:22|33|44|55|77|88|9[19]))\d{4}
+range mobile
+ localLengths 7
+ example 6847331234
+ pattern 684(?:2(?:48|5[2468]|7[246])|7(?:3[13]|70|82))\d{4}
+range tollFree
+ example 8002123456
+ pattern 8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002123456
+ pattern 900[2-9]\d{6}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textAT [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Austria
+region AT
+countryCode 43
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{4})
+ template $1
+ internationalTemplate NA
+ leadingDigits 14
+format (\d)(\d{3,12})
+ template $1 $2
+ leadingDigits 1(?:11|[2-9])
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2})
+ template $1 $2
+ leadingDigits 517
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3,5})
+ template $1 $2
+ leadingDigits 5[079]
+ nationalPrefixRule 0$1
+format (\d{6})
+ template $1
+ internationalTemplate NA
+ leadingDigits [18]
+format (\d{3})(\d{3,10})
+ template $1 $2
+ leadingDigits (?:31|4)6|51|6(?:48|5[0-3579]|[6-9])|7(?:20|32|8)|[89]
+ leadingDigits (?:31|4)6|51|6(?:485|5[0-3579]|[6-9])|7(?:20|32|8)|[89]
+ nationalPrefixRule 0$1
+format (\d{4})(\d{3,9})
+ template $1 $2
+ leadingDigits [2-467]|5[2-6]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits 5
+ nationalPrefixRule 0$1
+format (\d{2})(\d{4})(\d{4,7})
+ template $1 $2 $3
+ leadingDigits 5
+ nationalPrefixRule 0$1
+range general
+ lengths 4 5 6 7 8 9 10 11 12 13
+ localLengths 3
+ pattern 1\d{3,12}|2\d{6,12}|43(?:2\d{4,5}|[3467]\d{4}|5[02-9]\d{3,9}|8\d{4,6}|9\d{4,7})|5\d{4,12}|8\d{7,12}|9\d{8,12}|(?:[367]\d|4[0-24-9])\d{4,11}
+range fixedLine
+ localLengths 3
+ example 1234567890
+ pattern 1(?:11\d|[2-9]\d{3,11})|(?:316|463)\d{3,10}|648[34]\d{3,9}|(?:51|66|73)2\d{3,10}|(?:2(?:1[467]|2[13-8]|5[2357]|6[1-46-8]|7[1-8]|8[124-7]|9[1458])|3(?:1[1-578]|3[23568]|4[5-7]|5[1378]|6[1-38]|8[3-68])|4(?:2[1-8]|35|7[1368]|8[2457])|5(?:2[1-8]|3[357]|4[147]|5[12578]|6[37])|6(?:13|2[1-47]|4[135-7]|5[468])|7(?:2[1-8]|35|4[13478]|5[68]|6[16-8]|7[1-6]|9[45]))\d{4,10}
+range mobile
+ lengths 7 8 9 10 11 12 13
+ example 664123456
+ pattern 6(?:485|(?:5[0-3579]|6[013-9]|[7-9]\d)\d)\d{3,9}
+range tollFree
+ lengths 9 10 11 12 13
+ example 800123456
+ pattern 800\d{6,10}
+range premiumRate
+ lengths 9 10 11 12 13
+ example 900123456
+ pattern (?:8[69][2-68]|9(?:0[01]|3[019]))\d{6,10}
+range sharedCost
+ lengths 8 9 10 11 12 13
+ example 810123456
+ pattern 8(?:10|2[018])\d{6,10}|828\d{5}
+range voip
+ lengths 5 6 7 8 9 10 11 12 13
+ example 780123456
+ pattern 5(?:0[1-9]|17|[79]\d)\d{2,10}|7[28]0\d{6,10}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textAU [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Australia
+region AU
+countryCode 61
+internationalPrefix 001[14-689]|14(?:1[14]|34|4[17]|[56]6|7[47]|88)0011
+preferredInternationalPrefix 0011
+nationalPrefix 0
+nationalPrefixForParsing (183[12])|0
+mobilePortable
+format (\d{2})(\d{3,4})
+ template $1 $2
+ leadingDigits 16
+ nationalPrefixRule 0$1
+format (\d{2})(\d{2})(\d{2})
+ template $1 $2 $3
+ internationalTemplate NA
+ leadingDigits 13
+format (\d{3})(\d{3})
+ template $1 $2
+ internationalTemplate NA
+ leadingDigits 19
+format (\d{3})(\d{4})
+ template $1 $2
+ internationalTemplate NA
+ leadingDigits 180
+ leadingDigits 1802
+format (\d{4})(\d{3,4})
+ template $1 $2
+ internationalTemplate NA
+ leadingDigits 19
+format (\d{2})(\d{3})(\d{2,4})
+ template $1 $2 $3
+ leadingDigits 16
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 14|4
+ nationalPrefixRule 0$1
+format (\d)(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits [2378]
+ nationalPrefixRule (0$1)
+ carrierRule $CC ($1)
+format (\d{4})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 1(?:30|[89])
+format (\d{4})(\d{4})(\d{4})
+ template $1 $2 $3
+ internationalTemplate NA
+ leadingDigits 130
+range general
+ lengths 5 6 7 8 9 10 12
+ pattern 1(?:[0-79]\d{7}(?:\d(?:\d{2})?)?|8[0-24-9]\d{7})|[2-478]\d{8}|1\d{4,7}
+range noInternationalDialling
+ lengths 6 7 8 10 12
+ pattern 1(?:3(?:00\d{5}|45[0-4])|802)\d{3}|1[38]00\d{6}|13\d{4}
+range fixedLine
+ lengths 9
+ localLengths 8
+ example 212345678
+ pattern (?:(?:241|349)0\d\d|8(?:51(?:0(?:0[03-9]|[12479]\d|3[2-9]|5[0-8]|6[1-9]|8[0-7])|1(?:[0235689]\d|1[0-69]|4[0-589]|7[0-47-9])|2(?:0[0-79]|[18][13579]|2[14-9]|3[0-46-9]|[4-6]\d|7[89]|9[0-4])|[34]\d\d)|91(?:(?:[0-58]\d|6[0135-9])\d|7(?:0[0-24-9]|[1-9]\d)|9(?:[0-46-9]\d|5[0-79]))))\d{3}|(?:2(?:[0-26-9]\d|3[0-8]|4[02-9]|5[0135-9])|3(?:[0-3589]\d|4[0-578]|6[1-9]|7[0-35-9])|7(?:[013-57-9]\d|2[0-8])|8(?:55|6[0-8]|[78]\d|9[02-9]))\d{6}
+range mobile
+ lengths 9
+ example 412345678
+ pattern 4(?:79[01]|83[0-36-9]|9(?:5[0-3]|6[0-4]))\d{5}|4(?:[0-36]\d|4[047-9]|[58][0-24-9]|7[02-8]|9[0-47-9])\d{6}
+range pager
+ lengths 5 6 7 8 9
+ example 1631234
+ pattern 163\d{2,6}
+range tollFree
+ lengths 7 10
+ example 1800123456
+ pattern 180(?:0\d{3}|2)\d{3}
+range premiumRate
+ lengths 10
+ example 1900123456
+ pattern 190[0-26]\d{6}
+range sharedCost
+ lengths 6 8 10 12
+ example 1300123456
+ pattern 13(?:00\d{6}(?:\d{2})?|45[0-4]\d{3})|13\d{4}
+range voip
+ lengths 9
+ example 147101234
+ pattern 14(?:5(?:1[0458]|[23][458])|71\d)\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textAW [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Aruba
+region AW
+countryCode 297
+internationalPrefix 00
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits [25-9]
+range general
+ lengths 7
+ pattern (?:[25-79]\d\d|800)\d{4}
+range fixedLine
+ example 5212345
+ pattern 5(?:2\d|8[1-9])\d{4}
+range mobile
+ example 5601234
+ pattern (?:290|5[69]\d|6(?:[03]0|22|4[0-2]|[69]\d)|7(?:[34]\d|7[07])|9(?:6[45]|9[4-8]))\d{4}
+range tollFree
+ example 8001234
+ pattern 800\d{4}
+range premiumRate
+ example 9001234
+ pattern 900\d{4}
+range voip
+ example 5011234
+ pattern (?:28\d|501)\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textAX [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Åland Islands
+region AX
+countryCode 358
+internationalPrefix 00|99(?:[01469]|5(?:[14]1|3[23]|5[59]|77|88|9[09]))
+preferredInternationalPrefix 00
+nationalPrefix 0
+leadingDigits 18
+range general
+ lengths 5 6 7 8 9 10 11 12
+ pattern 2\d{4,9}|35\d{4,5}|(?:60\d\d|800)\d{4,6}|7\d{5,11}|(?:[14]\d|3[0-46-9]|50)\d{4,8}
+range fixedLine
+ lengths 6 7 8 9
+ example 181234567
+ pattern 18[1-8]\d{3,6}
+range mobile
+ lengths 6 7 8 9 10
+ example 412345678
+ pattern (?:4[0-8]|50)\d{4,8}
+range tollFree
+ lengths 7 8 9
+ example 800123456
+ pattern 800\d{4,6}
+range premiumRate
+ lengths 8 9
+ example 600123456
+ pattern [67]00\d{5,6}
+range uan
+ example 10112345
+ pattern 20\d{4,8}|60[12]\d{5,6}|7(?:099\d{4,5}|5[03-9]\d{3,7})|20[2-59]\d\d|(?:606|7(?:0[78]|1|3\d))\d{7}|(?:10|29|3[09]|70[1-5]\d)\d{4,8}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textAZ [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Azerbaijan
+region AZ
+countryCode 994
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{3})(\d{2})(\d{2})
+ template $1 $2 $3
+ internationalTemplate NA
+ leadingDigits [1-9]
+format (\d{3})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 90
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 1[28]|2|365|46
+ leadingDigits 1[28]|2|365[45]|46
+ leadingDigits 1[28]|2|365(?:4|5[02])|46
+ nationalPrefixRule (0$1)
+format (\d{2})(\d{3})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [13-9]
+ nationalPrefixRule 0$1
+range general
+ lengths 9
+ localLengths 7
+ pattern 365\d{6}|(?:[124579]\d|60|88)\d{7}
+range fixedLine
+ localLengths 7
+ example 123123456
+ pattern (?:2[12]428|3655[02])\d{4}|(?:2(?:22[0-79]|63[0-28])|3654)\d{5}|(?:(?:1[28]|46)\d|2(?:[014-6]2|[23]3))\d{6}
+range mobile
+ example 401234567
+ pattern 36554\d{4}|(?:[16]0|4[04]|5[015]|7[07]|99)\d{7}
+range tollFree
+ example 881234567
+ pattern 88\d{7}
+range premiumRate
+ example 900200123
+ pattern 900200\d{3}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textBA [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Bosnia & Herzegovina
+region BA
+countryCode 387
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{3})(\d{3})
+ template $1-$2
+ internationalTemplate NA
+ leadingDigits [2-9]
+format (\d{2})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 6[1-3]|[7-9]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3})
+ template $1 $2-$3
+ leadingDigits [3-5]|6[56]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{2})(\d{2})(\d{3})
+ template $1 $2 $3 $4
+ leadingDigits 6
+ nationalPrefixRule 0$1
+range general
+ lengths 8 9
+ localLengths 6
+ pattern 6\d{8}|(?:[35689]\d|49|70)\d{6}
+range fixedLine
+ lengths 8
+ localLengths 6
+ example 30212345
+ pattern (?:3(?:[05-79][2-9]|1[4579]|[23][24-9]|4[2-4689]|8[2457-9])|49[2-579]|5(?:0[2-49]|[13][2-9]|[268][2-4679]|4[4689]|5[2-79]|7[2-69]|9[2-4689]))\d{5}
+range mobile
+ example 61123456
+ pattern 6040\d{5}|6(?:03|[1-356]|44|7\d)\d{6}
+range tollFree
+ lengths 8
+ example 80123456
+ pattern 8[08]\d{6}
+range premiumRate
+ lengths 8
+ example 90123456
+ pattern 9[0246]\d{6}
+range sharedCost
+ lengths 8
+ example 82123456
+ pattern 8[12]\d{6}
+range uan
+ lengths 8
+ example 70341234
+ pattern 703[235]0\d{3}|70(?:2[0-5]|3[0146]|[56]0)\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textBB [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Barbados
+region BB
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+nationalPrefixForParsing ([2-9]\d{6})$|1
+nationalPrefixTransformRule 246$1
+leadingDigits 246
+mobilePortable
+range general
+ lengths 10
+ localLengths 7
+ pattern (?:246|[58]\d\d|900)\d{7}
+range fixedLine
+ localLengths 7
+ example 2464123456
+ pattern 246521[0369]\d{3}|246(?:2(?:2[78]|7[0-4])|4(?:1[024-6]|2\d|3[2-9])|5(?:20|[34]\d|54|7[1-3])|6(?:2\d|38)|7[35]7|9(?:1[89]|63))\d{4}
+range mobile
+ localLengths 7
+ example 2462501234
+ pattern 246(?:(?:2(?:[3568]\d|4[0-57-9])|3(?:5[2-9]|6[0-6])|4(?:46|5\d)|69[5-7]|8(?:[2-5]\d|83))\d|52(?:1[147]|20))\d{3}
+range tollFree
+ example 8002123456
+ pattern 8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ localLengths 7
+ example 9002123456
+ pattern (?:246976|900[2-9]\d\d)\d{4}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+range voip
+ localLengths 7
+ example 2463101234
+ pattern 24631\d{5}
+range uan
+ localLengths 7
+ example 2464301234
+ pattern 246(?:292|367|4(?:1[7-9]|3[01]|4[47-9]|67)|7(?:1[2-9]|2\d|3[016]|53))\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textBD [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Bangladesh
+region BD
+countryCode 880
+internationalPrefix 00
+nationalPrefix 0
+format (\d{2})(\d{4,6})
+ template $1-$2
+ leadingDigits 31[5-8]|[459]1
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3,7})
+ template $1-$2
+ leadingDigits 3(?:[67]|8[013-9])|4(?:6[168]|7|[89][18])|5(?:6[128]|9)|6(?:[15]|28)|7[2-589]|8(?:0[014-9]|[12])|9[358]|(?:3[2-5]|4[235]|5[2-578]|6[0389]|76|8[3-7]|9[24])1|(?:44|66)[01346-9]
+ nationalPrefixRule 0$1
+format (\d{4})(\d{3,6})
+ template $1-$2
+ leadingDigits [13-9]|2[23]
+ nationalPrefixRule 0$1
+format (\d)(\d{7,8})
+ template $1-$2
+ leadingDigits 2
+ nationalPrefixRule 0$1
+range general
+ lengths 6 7 8 9 10
+ pattern [1-469]\d{9}|8[0-79]\d{7,8}|[2-79]\d{8}|[2-9]\d{7}|[3-9]\d{6}|[57-9]\d{5}
+range fixedLine
+ example 27111234
+ pattern (?:4(?:31\d\d|423)|5222)\d{3}(?:\d{2})?|8332[6-9]\d\d|(?:3(?:03[56]|224)|4(?:22[25]|653))\d{3,4}|(?:3(?:42[47]|529|823)|4(?:027|525|65(?:28|8))|562|6257|7(?:1(?:5[3-5]|6[12]|7[156]|89)|22[589]56|32|42675|52(?:[25689](?:56|8)|[347]8)|71(?:6[1267]|75|89)|92374)|82(?:2[59]|32)56|9(?:03[23]56|23(?:256|373)|31|5(?:1|2[4589]56)))\d{3}|(?:3(?:02[348]|22[35]|324|422)|4(?:22[67]|32[236-9]|6(?:2[46]|5[57])|953)|5526|6(?:024|6655)|81)\d{4,5}|(?:2(?:7(?:1[0-267]|2[0-289]|3[0-29]|4[01]|5[1-3]|6[013]|7[0178]|91)|8(?:0[125]|1[1-6]|2[0157-9]|3[1-69]|41|6[1-35]|7[1-5]|8[1-8]|9[0-6])|9(?:0[0-2]|1[0-4]|2[568]|3[3-6]|5[5-7]|6[0136-9]|7[0-7]|8[014-9]))|3(?:0(?:2[025-79]|3[2-4])|181|22[12]|32[2356]|824)|4(?:02[09]|22[348]|32[045]|523|6(?:27|54))|666(?:22|53)|7(?:22[57-9]|42[56]|82[35])8|8(?:0[124-9]|2(?:181|2[02-4679]8)|4[12]|[5-7]2)|9(?:[04]2|2(?:2|328)|81))\d{4}|(?:2(?:[23]\d|[45])\d\d|3(?:1(?:2[5-7]|[5-7])|425|822)|4(?:033|1\d|[257]1|332|4(?:2[246]|5[25])|6(?:2[35]|56|62)|8(?:23|54)|92[2-5])|5(?:02[03489]|22[457]|32[35-79]|42[46]|6(?:[18]|53)|724|826)|6(?:023|2(?:2[2-5]|5[3-5]|8)|32[3478]|42[34]|52[47]|6(?:[18]|6(?:2[34]|5[24]))|[78]2[2-5]|92[2-6])|7(?:02|21\d|[3-589]1|6[12]|72[24])|8(?:217|3[12]|[5-7]1)|9[24]1)\d{5}|(?:(?:3[2-8]|5[2-57-9]|6[03-589])1|4[4689][18])\d{5}|[59]1\d{5}
+range mobile
+ lengths 10
+ example 1812345678
+ pattern (?:1[13-9]|64)\d{8}|(?:3[78]|44|66)[02-9]\d{7}
+range tollFree
+ lengths 10
+ example 8001234567
+ pattern 80[03]\d{7}
+range voip
+ lengths 10
+ example 9604123456
+ pattern 96(?:0[1-69]|1[0-479]|2[278]|3[13-9]|4[0-47-9]|54|6[69]|7[78]|88)\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textBE [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Belgium
+region BE
+countryCode 32
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{3})(\d{2})(\d{3})
+ template $1 $2 $3
+ leadingDigits (?:80|9)0
+ nationalPrefixRule 0$1
+format (\d)(\d{3})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [239]|4[23]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [15-8]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 4
+ nationalPrefixRule 0$1
+range general
+ lengths 8 9
+ pattern 4\d{8}|[1-9]\d{7}
+range fixedLine
+ lengths 8
+ example 12345678
+ pattern 80[2-8]\d{5}|(?:1[0-69]|[23][2-8]|4[23]|5\d|6[013-57-9]|71|8[1-79]|9[2-4])\d{6}
+range mobile
+ lengths 9
+ example 450001234
+ pattern 4[5-9]\d{7}
+range tollFree
+ lengths 8
+ example 80012345
+ pattern 800[1-9]\d{4}
+range premiumRate
+ lengths 8
+ example 90012345
+ pattern (?:70(?:2[0-57]|3[04-7]|44|6[04-69]|7[0579])|90\d\d)\d{4}
+range sharedCost
+ lengths 8
+ example 78791234
+ pattern 7879\d{4}
+range uan
+ lengths 8
+ example 78102345
+ pattern 78(?:0[578]|1[014-8]|2[25]|3[15-8]|48|5[05]|60|7[06-8]|9\d)\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textBF [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Burkina Faso
+region BF
+countryCode 226
+internationalPrefix 00
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [024-7]
+range general
+ lengths 8
+ pattern [024-7]\d{7}
+range fixedLine
+ example 20491234
+ pattern 2[045]\d{6}
+range mobile
+ example 70123456
+ pattern (?:0[1-7]|4[4-6]|5[0-8]|[67]\d)\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textBG [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Bulgaria
+region BG
+countryCode 359
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{6})
+ template $1
+ internationalTemplate NA
+ leadingDigits 1
+format (\d)(\d)(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 2
+ nationalPrefixRule 0$1
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits 43[1-6]|70[1-9]
+ nationalPrefixRule 0$1
+format (\d)(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits 2
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{2,3})
+ template $1 $2 $3
+ leadingDigits [356]|4[124-7]|7[1-9]|8[1-6]|9[1-7]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2})(\d{3})
+ template $1 $2 $3
+ leadingDigits (?:70|8)0
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{2})
+ template $1 $2 $3
+ leadingDigits 43[1-7]|7
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits [48]|9[08]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 9
+ nationalPrefixRule 0$1
+range general
+ lengths 6 7 8 9 12
+ localLengths 4 5
+ pattern 00800\d{7}|[2-7]\d{6,7}|[89]\d{6,8}|2\d{5}
+range fixedLine
+ lengths 6 7 8
+ localLengths 4 5
+ example 2123456
+ pattern 2\d{5,7}|(?:43[1-6]|70[1-9])\d{4,5}|(?:[36]\d|4[124-7]|[57][1-9]|8[1-6]|9[1-7])\d{5,6}
+range mobile
+ lengths 8 9
+ example 43012345
+ pattern (?:43[07-9]|99[69]\d)\d{5}|(?:8[7-9]|98)\d{7}
+range tollFree
+ lengths 8 12
+ example 80012345
+ pattern (?:00800\d\d|800)\d{5}
+range premiumRate
+ lengths 8
+ example 90123456
+ pattern 90\d{6}
+range sharedCost
+ lengths 8
+ example 70012345
+ pattern 700\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textBH [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Bahrain
+region BH
+countryCode 973
+internationalPrefix 00
+mobilePortable
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits [13679]|8[02-4679]
+range general
+ lengths 8
+ pattern [136-9]\d{7}
+range fixedLine
+ example 17001234
+ pattern (?:1(?:3[1356]|6[0156]|7\d)\d|6(?:1[16]\d|500|6(?:0\d|3[12]|44|55|7[7-9]|88)|9[69][69])|7(?:[07]\d\d|1(?:11|78)))\d{4}
+range mobile
+ example 36001234
+ pattern (?:3(?:[0-79]\d|8[0-57-9])\d|6(?:3(?:00|33|6[16])|441|6(?:3[03-9]|[69]\d|7[0-689])))\d{4}
+range tollFree
+ example 80123456
+ pattern 8[02369]\d{6}
+range premiumRate
+ example 90123456
+ pattern (?:87|9[0-8])\d{6}
+range sharedCost
+ example 84123456
+ pattern 84\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textBI [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Burundi
+region BI
+countryCode 257
+internationalPrefix 00
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [2367]
+range general
+ lengths 8
+ pattern (?:[267]\d|31)\d{6}
+range fixedLine
+ example 22201234
+ pattern (?:22|31)\d{6}
+range mobile
+ example 79561234
+ pattern (?:29|6[1-9]|7[125-9])\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textBJ [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Benin
+region BJ
+countryCode 229
+internationalPrefix 00
+mobilePortable
+format (\d{2})(\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4 $5
+ leadingDigits 0
+range general
+ lengths 10
+ pattern 01\d{8}
+range fixedLine
+ example 0120211234
+ pattern 012\d{7}
+range mobile
+ example 0195123456
+ pattern 01(?:2[5-9]|[4-69]\d)\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textBL [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name St. Barthélemy
+region BL
+countryCode 590
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+range general
+ lengths 9
+ pattern 7090\d{5}|(?:[56]9|[89]\d)\d{7}
+range fixedLine
+ example 590271234
+ pattern (?:59(?:0(?:[0-589]\d|6[0-689]|7[07-9])|87\d)|80[6-9]\d\d)\d{4}
+range mobile
+ example 690001234
+ pattern (?:69(?:0\d\d|1(?:2[2-9]|3[0-5]))|7090[0-4])\d{4}
+range tollFree
+ example 800012345
+ pattern 80[0-5]\d{6}
+range premiumRate
+ example 810123456
+ pattern 8[129]\d{7}
+range voip
+ example 976012345
+ pattern 9(?:(?:39[5-7]|76[018])\d|475[0-6])\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textBM [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Bermuda
+region BM
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+nationalPrefixForParsing ([2-9]\d{6})$|1
+nationalPrefixTransformRule 441$1
+leadingDigits 441
+mobilePortable
+range general
+ lengths 10
+ localLengths 7
+ pattern (?:441|[58]\d\d|900)\d{7}
+range fixedLine
+ localLengths 7
+ example 4414123456
+ pattern 441(?:[46]\d\d|5(?:4\d|60|89))\d{4}
+range mobile
+ localLengths 7
+ example 4413701234
+ pattern 441(?:[2378]\d|5[0-39]|9[02])\d{5}
+range tollFree
+ example 8002123456
+ pattern 8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002123456
+ pattern 900[2-9]\d{6}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textBN [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Brunei
+region BN
+countryCode 673
+internationalPrefix 00
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits [2-578]
+range general
+ lengths 7
+ pattern [2-578]\d{6}
+range fixedLine
+ example 2345678
+ pattern 22[0-7]\d{4}|(?:2[013-9]|[34]\d|5[0-25-9])\d{5}
+range mobile
+ example 7123456
+ pattern (?:22[89]|[78]\d\d)\d{4}
+range voip
+ example 5345678
+ pattern 5[34]\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textBO [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Bolivia
+region BO
+countryCode 591
+internationalPrefix 00(?:1\d)?
+nationalPrefix 0
+nationalPrefixForParsing 0(1\d)?
+format (\d)(\d{7})
+ template $1 $2
+ leadingDigits [23]|4[46]|50
+ carrierRule 0$CC $1
+format (\d{8})
+ template $1
+ leadingDigits [5-7]
+ carrierRule 0$CC $1
+format (\d{3})(\d{2})(\d{4})
+ template $1 $2 $3
+ leadingDigits 8
+ carrierRule 0$CC $1
+range general
+ lengths 8 9
+ localLengths 7
+ pattern (?:[2-7]\d\d|8001)\d{5}
+range noInternationalDialling
+ lengths 9
+ pattern 8001[07]\d{4}
+range fixedLine
+ lengths 8
+ localLengths 7
+ example 22123456
+ pattern (?:2(?:2\d\d|5(?:11|[258]\d|9[67])|6(?:12|2\d|9[34])|8(?:2[34]|39|62))|3(?:3\d\d|4(?:6\d|8[24])|8(?:25|42|5[257]|86|9[25])|9(?:[27]\d|3[2-4]|4[248]|5[24]|6[2-6]))|4(?:4\d\d|6(?:11|[24689]\d|72)))\d{4}
+range mobile
+ lengths 8
+ example 71234567
+ pattern (?:57|[67]\d)\d{6}
+range tollFree
+ lengths 9
+ example 800171234
+ pattern 8001[07]\d{4}
+range voip
+ lengths 8
+ localLengths 7
+ example 50123456
+ pattern 50\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textBQ [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Caribbean Netherlands
+region BQ
+countryCode 599
+internationalPrefix 00
+leadingDigits [347]
+range general
+ lengths 7
+ pattern (?:[34]1|7\d)\d{5}
+range fixedLine
+ example 7151234
+ pattern (?:318[023]|41(?:6[023]|70)|7(?:1[578]|2[05]|50)\d)\d{3}
+range mobile
+ example 3181234
+ pattern (?:31(?:8[14-8]|9[14578])|416[14-9]|7(?:0[01]|7[07]|8\d|9[056])\d)\d{3}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textBR [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Brazil
+region BR
+countryCode 55
+internationalPrefix 00(?:1[245]|2[1-35]|31|4[13]|[56]5|99)
+nationalPrefix 0
+nationalPrefixForParsing (?:0|90)(?:(1[245]|2[1-35]|31|4[13]|[56]5|99)(\d{10,11}))?
+nationalPrefixTransformRule $2
+mobilePortable
+format (\d{3,6})
+ template $1
+ internationalTemplate NA
+ leadingDigits 1(?:1[25-8]|2[357-9]|3[02-68]|4[12568]|5|6[0-8]|8[015]|9[0-47-9])|321|610
+format (\d{4})(\d{4})
+ template $1-$2
+ leadingDigits 300|4(?:0[02]|37|86)
+ leadingDigits 300|4(?:0(?:0|20)|370|864)
+format (\d{4})(\d{4})
+ template $1-$2
+ internationalTemplate NA
+ leadingDigits [2-57]
+ leadingDigits [2357]|4(?:[0-24-9]|3(?:[0-689]|7[1-9]))
+format (\d{3})(\d{2,3})(\d{4})
+ template $1 $2 $3
+ leadingDigits (?:[358]|90)0
+ nationalPrefixRule 0$1
+format (\d{5})(\d{4})
+ template $1-$2
+ internationalTemplate NA
+ leadingDigits 9
+format (\d{2})(\d{4})(\d{4})
+ template $1 $2-$3
+ leadingDigits (?:[14689][1-9]|2[12478]|3[1-578]|5[13-5]|7[13-579])[2-57]
+ nationalPrefixRule ($1)
+ carrierRule 0 $CC ($1)
+format (\d{2})(\d{5})(\d{4})
+ template $1 $2-$3
+ leadingDigits [16][1-9]|[2-57-9]
+ nationalPrefixRule ($1)
+ carrierRule 0 $CC ($1)
+range general
+ lengths 8 9 10 11
+ pattern [1-467]\d{9,10}|55[1-46-9]\d{8}|[34]\d{7}|55\d{7,8}|(?:5[0-46-9]|[89]\d)\d{7,9}
+range noInternationalDialling
+ lengths 8 9 10
+ pattern (?:30[03]\d{3}|4(?:0(?:0\d|20)|864))\d{4}|800\d{6,7}|300\d{5}
+range fixedLine
+ lengths 10
+ localLengths 8
+ example 1123456789
+ pattern (?:[14689][1-9]|2[12478]|3[1-578]|5[13-5]|7[13-579])[2-5]\d{7}
+range mobile
+ lengths 10 11
+ localLengths 8 9
+ example 11961234567
+ pattern (?:[14689][1-9]|2[12478]|3[1-578]|5[13-5]|7[13-579])(?:7|9\d)\d{7}
+range tollFree
+ lengths 9 10
+ example 800123456
+ pattern 800\d{6,7}
+range premiumRate
+ lengths 9 10
+ example 500123456
+ pattern [59]00\d{6,7}
+range sharedCost
+ lengths 8 10
+ example 40041234
+ pattern (?:30[03]\d{3}|4(?:0(?:0\d|20)|370|864))\d{4}|300\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textBS [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Bahamas
+region BS
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+nationalPrefixForParsing ([3-8]\d{6})$|1
+nationalPrefixTransformRule 242$1
+leadingDigits 242
+mobilePortable
+range general
+ lengths 10
+ localLengths 7
+ pattern (?:242|[58]\d\d|900)\d{7}
+range fixedLine
+ localLengths 7
+ example 2423456789
+ pattern 242(?:3(?:02|[236][1-9]|4[0-24-9]|5[0-68]|7[347]|8[0-4]|9[2-467])|461|502|6(?:0[1-5]|12|2[013]|[45]0|7[67]|8[78]|9[89])|7(?:02|88))\d{4}
+range mobile
+ localLengths 7
+ example 2423591234
+ pattern 242(?:3(?:5[79]|7[56]|95)|4(?:[23][1-9]|4[1-35-9]|5[1-8]|6[2-8]|7\d|81)|5(?:2[45]|3[35]|44|5[1-46-9]|65|77)|6[34]6|7(?:27|38)|8(?:0[1-9]|1[02-9]|2\d|3[0-4]|[89]9))\d{4}
+range tollFree
+ localLengths 7
+ example 8002123456
+ pattern 242300\d{4}|8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002123456
+ pattern 900[2-9]\d{6}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+range uan
+ example 2422250123
+ pattern 242225\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textBT [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Bhutan
+region BT
+countryCode 975
+internationalPrefix 00
+format (\d{3})(\d{3})
+ template $1 $2
+ internationalTemplate NA
+ leadingDigits [2-7]
+format (\d)(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [2-6]|7[246]|8[2-4]
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 1[67]|[78]
+range general
+ lengths 7 8
+ localLengths 6
+ pattern [178]\d{7}|[2-8]\d{6}
+range fixedLine
+ lengths 7
+ localLengths 6
+ example 2345678
+ pattern (?:2[3-6]|[34][5-7]|5[236]|6[2-46]|7[246]|8[2-4])\d{5}
+range mobile
+ lengths 8
+ example 17123456
+ pattern (?:1[67]|[78]7)\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textBW [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Botswana
+region BW
+countryCode 267
+internationalPrefix 00
+format (\d{2})(\d{5})
+ template $1 $2
+ leadingDigits 90
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits [2-6]
+format (\d{2})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 7
+format (\d{4})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 0
+format (\d{3})(\d{4})(\d{3})
+ template $1 $2 $3
+ leadingDigits 8
+range general
+ lengths 7 8 10
+ pattern 90\d{5}|(?:0800|[2-6]|(?:7|800)\d)\d{6}
+range fixedLine
+ lengths 7
+ example 2401234
+ pattern (?:2(?:1[01]|31|[469]\d|5[0-2]|7[5-7]|89)|3(?:[15-79]\d|2[1-5]|45|8[0-5])|4(?:[38]0|42|51|[679]\d)|5(?:[056][01]|1[23]|2[034]|[347-9]\d)|6(?:0[01]|[258]\d|[34]0|6[03]))\d{4}
+range mobile
+ lengths 8
+ example 71123456
+ pattern 7(?:[1-8]\d{3}|9(?:(?:[03]\d|2[0-7])\d|1(?:0[13-9]|1[0-35-9]|2\d|3[0-8])))\d{3}
+range tollFree
+ lengths 10
+ example 0800012345
+ pattern (?:0800|800\d)\d{6}
+range premiumRate
+ lengths 7
+ example 9012345
+ pattern 90\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textBY [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Belarus
+region BY
+countryCode 375
+internationalPrefix 810
+preferredInternationalPrefix 8~10
+nationalPrefix 8
+nationalPrefixForParsing 0|80?
+mobilePortable
+format (\d{3})(\d{3})
+ template $1 $2
+ leadingDigits 800
+ nationalPrefixRule 8 $1
+format (\d{3})(\d{2})(\d{2,4})
+ template $1 $2 $3
+ leadingDigits 800
+ nationalPrefixRule 8 $1
+format (\d{4})(\d{2})(\d{3})
+ template $1 $2-$3
+ leadingDigits 1(?:5[169]|6[3-5]|7[179])|2(?:1[35]|2[34]|3[3-5])
+ leadingDigits 1(?:5[169]|6(?:3[1-3]|4|5[125])|7(?:1[3-9]|7[0-24-6]|9[2-7]))|2(?:1[35]|2[34]|3[3-5])
+ nationalPrefixRule 8 0$1
+format (\d{3})(\d{2})(\d{2})(\d{2})
+ template $1 $2-$3-$4
+ leadingDigits 1(?:[56]|7[467])|2[1-3]
+ nationalPrefixRule 8 0$1
+format (\d{2})(\d{3})(\d{2})(\d{2})
+ template $1 $2-$3-$4
+ leadingDigits [1-4]
+ nationalPrefixRule 8 0$1
+format (\d{3})(\d{3,4})(\d{4})
+ template $1 $2 $3
+ leadingDigits [89]
+ nationalPrefixRule 8 $1
+range general
+ lengths 6 7 8 9 10 11
+ localLengths 5
+ pattern (?:[12]\d|33|44|902)\d{7}|8(?:0[0-79]\d{5,7}|[1-7]\d{9})|8(?:1[0-489]|[5-79]\d)\d{7}|8[1-79]\d{6,7}|8[0-79]\d{5}|8\d{5}
+range noInternationalDialling
+ pattern 800\d{3,7}|(?:8(?:0[13]|10|20\d)|902)\d{7}
+range fixedLine
+ lengths 9
+ localLengths 5 6 7
+ example 152450911
+ pattern (?:1(?:5(?:1[1-5]|[24]\d|6[2-4]|9[1-7])|6(?:[235]\d|4[1-7])|7\d\d)|2(?:1(?:[246]\d|3[0-35-9]|5[1-9])|2(?:[235]\d|4[0-8])|3(?:[26]\d|3[02-79]|4[024-7]|5[03-7])))\d{5}
+range mobile
+ lengths 9
+ example 294911911
+ pattern (?:2(?:5[5-79]|9[1-9])|(?:33|44)\d)\d{6}
+range tollFree
+ example 8011234567
+ pattern 800\d{3,7}|8(?:0[13]|20\d)\d{7}
+range premiumRate
+ lengths 10
+ example 9021234567
+ pattern (?:810|902)\d{7}
+range voip
+ lengths 9
+ example 249123456
+ pattern 249\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textBZ [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Belize
+region BZ
+countryCode 501
+internationalPrefix 00
+format (\d{3})(\d{4})
+ template $1-$2
+ leadingDigits [2-8]
+format (\d)(\d{3})(\d{4})(\d{3})
+ template $1-$2-$3-$4
+ leadingDigits 0
+range general
+ lengths 7 11
+ pattern (?:0800\d|[2-8])\d{6}
+range fixedLine
+ lengths 7
+ example 2221234
+ pattern (?:2(?:[02]\d|36|[68]0)|[3-58](?:[02]\d|[68]0)|7(?:[02]\d|32|[68]0))\d{4}
+range mobile
+ lengths 7
+ example 6221234
+ pattern 6[0-35-7]\d{5}
+range tollFree
+ lengths 11
+ example 08001234123
+ pattern 0800\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textCA [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Canada
+region CA
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+mobilePortable
+range general
+ lengths 7 10
+ pattern [2-9]\d{9}|3\d{6}
+range fixedLine
+ lengths 10
+ localLengths 7
+ example 5062345678
+ pattern (?:2(?:04|[23]6|[48]9|5[07]|[67]3)|3(?:06|43|54|6[578]|82)|4(?:03|1[68]|[26]8|3[178]|50|74)|5(?:06|1[49]|48|79|8[147])|6(?:04|[18]3|39|47|72)|7(?:0[59]|42|53|78|8[02])|8(?:[06]7|19|25|7[39])|9(?:0[25]|42))[2-9]\d{6}
+range mobile
+ lengths 10
+ localLengths 7
+ example 5062345678
+ pattern (?:2(?:04|[23]6|[48]9|5[07]|[67]3)|3(?:06|43|54|6[578]|82)|4(?:03|1[68]|[26]8|3[178]|50|74)|5(?:06|1[49]|48|79|8[147])|6(?:04|[18]3|39|47|72)|7(?:0[59]|42|53|78|8[02])|8(?:[06]7|19|25|7[39])|9(?:0[25]|42))[2-9]\d{6}
+range tollFree
+ lengths 10
+ example 8002123456
+ pattern 8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ lengths 10
+ example 9002123456
+ pattern 900[2-9]\d{6}
+range personalNumber
+ lengths 10
+ example 5219023456
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|(?:5(?:2[125-9]|3[23]|44|66|77|88)|6(?:22|33))[2-9]\d{6}
+range voip
+ lengths 10
+ example 6002012345
+ pattern 600[2-9]\d{6}
+range uan
+ lengths 7
+ example 3101234
+ pattern 310\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textCC [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Cocos (Keeling) Islands
+region CC
+countryCode 61
+internationalPrefix 001[14-689]|14(?:1[14]|34|4[17]|[56]6|7[47]|88)0011
+preferredInternationalPrefix 0011
+nationalPrefix 0
+nationalPrefixForParsing ([59]\d{7})$|0
+nationalPrefixTransformRule 8$1
+range general
+ lengths 6 7 8 9 10 12
+ pattern 1(?:[0-79]\d{8}(?:\d{2})?|8[0-24-9]\d{7})|[148]\d{8}|1\d{5,7}
+range fixedLine
+ lengths 9
+ localLengths 8
+ example 891621234
+ pattern 8(?:51(?:0(?:02|31|60|89)|1(?:18|76)|223)|91(?:0(?:1[0-2]|29)|1(?:[28]2|50|79)|2(?:10|64)|3(?:[06]8|22)|4[29]8|62\d|70[23]|959))\d{3}
+range mobile
+ lengths 9
+ example 412345678
+ pattern 4(?:79[01]|83[0-36-9]|9(?:5[0-3]|6[0-4]))\d{5}|4(?:[0-36]\d|4[047-9]|[58][0-24-9]|7[02-8]|9[0-47-9])\d{6}
+range tollFree
+ lengths 7 10
+ example 1800123456
+ pattern 180(?:0\d{3}|2)\d{3}
+range premiumRate
+ lengths 10
+ example 1900123456
+ pattern 190[0-26]\d{6}
+range sharedCost
+ lengths 6 8 10 12
+ example 1300123456
+ pattern 13(?:00\d{6}(?:\d{2})?|45[0-4]\d{3})|13\d{4}
+range voip
+ lengths 9
+ example 147101234
+ pattern 14(?:5(?:1[0458]|[23][458])|71\d)\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textCD [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Congo - Kinshasa
+region CD
+countryCode 243
+internationalPrefix 00
+nationalPrefix 0
+format (\d{2})(\d{2})(\d{3})
+ template $1 $2 $3
+ leadingDigits 88
+ nationalPrefixRule 0$1
+format (\d{2})(\d{5})
+ template $1 $2
+ leadingDigits [1-6]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{2})(\d{4})
+ template $1 $2 $3
+ leadingDigits 2
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 1
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [89]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{2})(\d{3})(\d{3})
+ template $1 $2 $3 $4
+ leadingDigits 5
+ nationalPrefixRule 0$1
+range general
+ lengths 7 8 9 10
+ pattern (?:(?:[189]|5\d)\d|2)\d{7}|[1-68]\d{6}
+range fixedLine
+ example 1234567
+ pattern (?:(?:12|573)\d\d|276)\d{5}|[1-6]\d{6}
+range mobile
+ lengths 7 9
+ example 991234567
+ pattern 88\d{5}|(?:8[0-79]|9[016-9])\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textCF [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Central African Republic
+region CF
+countryCode 236
+internationalPrefix 00
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [26-8]
+range general
+ lengths 8
+ pattern 8776\d{4}|(?:[27]\d|61)\d{6}
+range fixedLine
+ example 21612345
+ pattern (?:2[12]|61)\d{6}
+range mobile
+ example 70012345
+ pattern 7[02-7]\d{6}
+range premiumRate
+ example 87761234
+ pattern 8776\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textCG [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Congo - Brazzaville
+region CG
+countryCode 242
+internationalPrefix 00
+format (\d)(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits 8
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [02]
+range general
+ lengths 9
+ pattern 222\d{6}|(?:0\d|80)\d{7}
+range fixedLine
+ example 222123456
+ pattern 222[1-589]\d{5}
+range mobile
+ example 061234567
+ pattern 026(?:1[0-5]|6[6-9])\d{4}|0(?:[14-6]\d\d|2(?:40|5[5-8]|6[07-9]))\d{5}
+range premiumRate
+ example 800123456
+ pattern 80[0-2]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textCH [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Switzerland
+region CH
+countryCode 41
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 8[047]|90
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [2-79]|81
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2})(\d{3})(\d{2})(\d{2})
+ template $1 $2 $3 $4 $5
+ leadingDigits 8
+ nationalPrefixRule 0$1
+range general
+ lengths 9 12
+ pattern 8\d{11}|[2-9]\d{8}
+range fixedLine
+ lengths 9
+ example 212345678
+ pattern (?:2[12467]|3[1-4]|4[134]|5[256]|6[12]|[7-9]1)\d{7}
+range mobile
+ lengths 9
+ example 781234567
+ pattern (?:6[89]|7[235-9])\d{7}
+range pager
+ lengths 9
+ example 740123456
+ pattern 74[0248]\d{6}
+range tollFree
+ lengths 9
+ example 800123456
+ pattern 800\d{6}
+range premiumRate
+ lengths 9
+ example 900123456
+ pattern 90[016]\d{6}
+range sharedCost
+ lengths 9
+ example 840123456
+ pattern 84[0248]\d{6}
+range personalNumber
+ lengths 9
+ example 878123456
+ pattern 878\d{6}
+range uan
+ lengths 9
+ example 581234567
+ pattern 5[18]\d{7}
+range voicemail
+ lengths 12
+ example 860123456789
+ pattern 860\d{9}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textCI [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Côte d’Ivoire
+region CI
+countryCode 225
+internationalPrefix 00
+format (\d{2})(\d{2})(\d)(\d{5})
+ template $1 $2 $3 $4
+ leadingDigits 2
+format (\d{2})(\d{2})(\d{2})(\d{4})
+ template $1 $2 $3 $4
+ leadingDigits 0
+range general
+ lengths 10
+ pattern [02]\d{9}
+range fixedLine
+ example 2123456789
+ pattern 2(?:[15]\d{3}|7(?:2(?:0[23]|1[2357]|2[245]|3[45]|4[3-5])|3(?:06|1[69]|[2-6]7)))\d{5}
+range mobile
+ example 0123456789
+ pattern 0[157]\d{8}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textCK [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Cook Islands
+region CK
+countryCode 682
+internationalPrefix 00
+format (\d{2})(\d{3})
+ template $1 $2
+ leadingDigits [2-578]
+range general
+ lengths 5
+ pattern [2-578]\d{4}
+range fixedLine
+ example 21234
+ pattern (?:2\d|3[13-7]|4[1-5])\d{3}
+range mobile
+ example 71234
+ pattern [578]\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textCL [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Chile
+region CL
+countryCode 56
+internationalPrefix (?:0|1(?:1[0-69]|2[02-5]|5[13-58]|69|7[0167]|8[018]))0
+mobilePortable
+format (\d{4})
+ template $1
+ internationalTemplate NA
+ leadingDigits 1(?:[03-589]|21)|[29]0|78
+format (\d{5})(\d{4})
+ template $1 $2
+ leadingDigits 219
+ leadingDigits 2196
+ nationalPrefixRule ($1)
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 60|809
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 44
+format (\d)(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits 2[1-36]
+ nationalPrefixRule ($1)
+format (\d)(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits 9(?:10|[2-9])
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 3[2-5]|[47]|5[1-3578]|6[13-57]|8(?:0[1-8]|[1-9])
+ nationalPrefixRule ($1)
+format (\d{3})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits 60|8
+format (\d{4})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 1
+format (\d{3})(\d{3})(\d{2})(\d{3})
+ template $1 $2 $3 $4
+ leadingDigits 60
+range general
+ lengths 9 10 11
+ pattern 12300\d{6}|6\d{9,10}|[2-9]\d{8}
+range noInternationalDialling
+ lengths 10 11
+ pattern 600\d{7,8}
+range fixedLine
+ lengths 9
+ example 600123456
+ pattern 2(?:1982[0-6]|3314[05-9])\d{3}|(?:2(?:1(?:160|962)|3(?:(?:[24]\d|50)\d|3(?:[0346-9]\d|1[0-35-9]|2[1-9]|5[0-24-9])|600)|646[59])|(?:600|80[1-9])\d\d|9(?:(?:10[0-2]|7[1-9]\d)\d|3(?:[0-57-9]\d\d|6(?:0[02-9]|[1-9]\d))|6(?:[0-8]\d\d|9(?:[02-79]\d|1[05-9]))|9(?:[03-9]\d\d|1(?:[0235-9]\d|4[0-24-9])|2(?:[0-79]\d|8[0-46-9]))))\d{4}|(?:22|3[2-5]|[47][1-35]|5[1-3578]|6[13-57]|8[1-9]|9[2458])\d{7}
+range mobile
+ lengths 9
+ example 221234567
+ pattern 2(?:1982[0-6]|3314[05-9])\d{3}|(?:2(?:1(?:160|962)|3(?:(?:[24]\d|50)\d|3(?:[0346-9]\d|1[0-35-9]|2[1-9]|5[0-24-9])|600)|646[59])|80[1-8]\d\d|9(?:(?:10[0-2]|7[1-9]\d)\d|3(?:[0-57-9]\d\d|6(?:0[02-9]|[1-9]\d))|6(?:[0-8]\d\d|9(?:[02-79]\d|1[05-9]))|9(?:[03-9]\d\d|1(?:[0235-9]\d|4[0-24-9])|2(?:[0-79]\d|8[0-46-9]))))\d{4}|(?:22|3[2-5]|[47][1-35]|5[1-3578]|6[13-57]|8[1-9]|9[2458])\d{7}
+range tollFree
+ lengths 9 11
+ example 800123456
+ pattern (?:123|8)00\d{6}
+range sharedCost
+ lengths 10 11
+ example 6001234567
+ pattern 600\d{7,8}
+range voip
+ lengths 9
+ example 441234567
+ pattern 44\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textCM [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Cameroon
+region CM
+countryCode 237
+internationalPrefix 00
+mobilePortable
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 88
+format (\d)(\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4 $5
+ leadingDigits [26]|88
+range general
+ lengths 8 9
+ pattern [26]\d{8}|88\d{6,7}
+range fixedLine
+ lengths 9
+ example 222123456
+ pattern 2(?:22|33)\d{6}
+range mobile
+ lengths 9
+ example 671234567
+ pattern (?:24[23]|6(?:[25-9]\d|4[0-2]))\d{6}
+range tollFree
+ example 88012345
+ pattern 88\d{6,7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textCN [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name China
+region CN
+countryCode 86
+internationalPrefix 00|1(?:[12]\d|79)\d\d00
+preferredInternationalPrefix 00
+nationalPrefix 0
+nationalPrefixForParsing (1(?:[12]\d|79)\d\d)|0
+format (\d{5,6})
+ template $1
+ internationalTemplate NA
+ leadingDigits 1(?:00|2[13])|9[56]
+ leadingDigits 1(?:00|2(?:1|39))|9[56]
+ leadingDigits 1(?:00|2(?:1|395))|9[56]
+format (\d{5,6})
+ template $1
+ internationalTemplate NA
+ leadingDigits [1-9]12
+ leadingDigits [1-9]123
+format (\d{2})(\d{5})
+ template $1 $2
+ leadingDigits 101
+ leadingDigits 1010
+ leadingDigits 10100
+ nationalPrefixRule 0$1
+ carrierRule $CC $1
+format (\d{2})(\d{5,6})
+ template $1 $2
+ leadingDigits (?:10|2[0-57-9])[19]|3(?:[15]|35|49|9[1-68])|4(?:1[125-9]|2[179]|[35][1-9]|6[47-9]|7|8[23])|5(?:[1357]|2[37]|4[36]|6[1-46]|80|9[1-9])|6(?:3[1-35]|6[0238]|9[12])|7(?:01|[1579]|2[248]|3[014-9]|4[3-6]|6[023689])|8(?:1[236-8]|2[5-7]|[37]|5[14-9]|8[36-8]|9[1-8])|9(?:0[1-3689]|1[1-79]|3|4[13]|5[1-5]|9[0-35-9])|[39]7[0-79]
+ leadingDigits 10(?:12|9[56])|2[0-57-9](?:1[02]|9[56])|(?:3(?:[15]\d|35|49|7[0-79]|9[1-68])|4(?:1[125-9]|2[179]|[35][1-9]|6[47-9]|7\d|8[23])|5(?:[1357]\d|2[37]|4[36]|6[1-46]|80|9[1-9])|6(?:3[1-35]|6[0238]|9[12])|7(?:01|[1579]\d|2[248]|3[014-9]|4[3-6]|6[023689])|8(?:1[236-8]|2[5-7]|[37]\d|5[14-9]|8[36-8]|9[1-8])|9(?:0[1-3689]|1[1-79]|3\d|4[13]|5[1-5]|7[0-79]|9[0-35-9]))1
+ leadingDigits 10(?:123|9[56])|2[0-57-9](?:1(?:00|23)|9[56])|(?:3(?:[15]\d|35|49|7[0-79]|9[1-68])|4(?:1[125-9]|2[179]|[35][1-9]|6[47-9]|7\d|8[23])|5(?:[1357]\d|2[37]|4[36]|6[1-46]|80|9[1-9])|6(?:3[1-35]|6[0238]|9[12])|7(?:01|[1579]\d|2[248]|3[014-9]|4[3-6]|6[023689])|8(?:1[236-8]|2[5-7]|[37]\d|5[14-9]|8[36-8]|9[1-8])|9(?:0[1-3689]|1[1-79]|3\d|4[13]|5[1-5]|7[0-79]|9[0-35-9]))12
+ leadingDigits 10(?:123|9[56])|2[0-57-9](?:1(?:00|23)|9[56])|(?:3(?:[15]\d|35|49|7[0-79]|9[1-68])|4(?:1[125-9]|2[179]|[35][1-9]|6[47-9]|7\d|8[23])|5(?:[1357]\d|2[37]|4[36]|6[1-46]|80|9[1-9])|6(?:3[1-35]|6[0238]|9[12])|7(?:01|[1579]\d|2[248]|3[014-9]|4[3-6]|6[023689])|8(?:1[236-8]|2[5-7]|[37]\d|5[14-9]|8[36-8]|9[1-8])|9(?:0[1-3689]|1[1-79]|3\d|4[13]|5[1-5]|7[0-79]|9[0-35-9]))123
+ nationalPrefixRule 0$1
+ carrierRule $CC $1
+format (\d{3})(\d{4})
+ template $1 $2
+ internationalTemplate NA
+ leadingDigits [1-9]
+ leadingDigits 1[1-9]|26|[3-9]|(?:10|2[0-57-9])(?:[0-8]|9[0-47-9])
+ leadingDigits 1[1-9]|26|[3-9]|(?:10|2[0-57-9])(?:[02-8]|1(?:0[1-9]|[13-9]|2[0-24-9])|9[0-47-9])
+ leadingDigits 1[1-9]|26|3(?:[0268]|3[0-46-9]|4[0-8]|78|9[079])|4(?:[049]|1[034]|2[02-68]|[35]0|6[0-356]|8[014-9])|5(?:0|2[0-24-689]|4[0-2457-9]|6[057-9]|8[1-9]|90)|6(?:[0-24578]|3[046-9]|6[14-79]|9[03-9])|7(?:0[02-9]|2[0135-79]|3[23]|4[0-27-9]|6[1457]|8)|8(?:[046]|1[01459]|2[0-489]|5[023]|8[0-2459]|9[09])|9(?:0[0457]|1[08]|[268]|4[024-9]|5[06-9]|78|94)|(?:10|2[0-57-9])(?:[02-8]|1(?:0[1-9]|[13-9]|2[0-24-9])|9[0-47-9])|(?:3(?:[15]\d|35|49|7[0-79]|9[1-68])|4(?:1[125-9]|2[179]|[35][1-9]|6[47-9]|7\d|8[23])|5(?:[1357]\d|2[37]|4[36]|6[1-46]|80|9[1-9])|6(?:3[1-35]|6[0238]|9[12])|7(?:01|[1579]\d|2[248]|3[014-9]|4[3-6]|6[023689])|8(?:1[236-8]|2[5-7]|[37]\d|5[14-9]|8[36-8]|9[1-8])|9(?:0[1-3689]|1[1-79]|3\d|4[13]|5[1-5]|7[0-79]|9[0-35-9]))(?:[02-9]|1(?:[013-9]|2[0-24-9]))
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits 101
+ leadingDigits 1010
+ carrierRule $CC $1
+format (\d{4})(\d{4})
+ template $1 $2
+ internationalTemplate NA
+ leadingDigits 16[08]
+format (\d{8,9})
+ template $1
+ internationalTemplate NA
+ leadingDigits 106
+ leadingDigits 106[23689]
+ leadingDigits 106(?:[268]|[39][0-49])
+format (\d{3})(\d{5,6})
+ template $1 $2
+ leadingDigits 3(?:[15]|35|49|7[0-79]|9[1-68])|4(?:1[125-9]|2[179]|[35][1-9]|6[47-9]|7|8[23])|5(?:[1357]|2[37]|4[36]|6[1-46]|80|9[1-9])|6(?:3[1-35]|6[0238]|9[12])|7(?:01|[1579]|2[248]|3[014-9]|4[3-6]|6[023689])|8(?:1[236-8]|2[5-7]|[37]|5[14-9]|8[36-8]|9[1-8])|9(?:0[1-3689]|1[1-79]|[379]|4[13]|5[1-5])
+ leadingDigits (?:3(?:[15]\d|35|49|7[0-79]|9[1-68])|4(?:1[125-9]|2[179]|[35][1-9]|6[47-9]|7\d|8[23])|5(?:[1357]\d|2[37]|4[36]|6[1-46]|80|9[1-9])|6(?:3[1-35]|6[0238]|9[12])|7(?:01|[1579]\d|2[248]|3[014-9]|4[3-6]|6[023689])|8(?:1[236-8]|2[5-7]|[37]\d|5[14-9]|8[36-8]|9[1-8])|9(?:0[1-3689]|1[1-79]|[379]\d|4[13]|5[1-5]))[19]
+ leadingDigits (?:3(?:[15]\d|35|49|7[0-79]|9[1-68])|4(?:1[125-9]|2[179]|[35][1-9]|6[47-9]|7\d|8[23])|5(?:[1357]\d|2[37]|4[36]|6[1-46]|80|9[1-9])|6(?:3[1-35]|6[0238]|9[12])|7(?:01|[1579]\d|2[248]|3[014-9]|4[3-6]|6[023689])|8(?:1[236-8]|2[5-7]|[37]\d|5[14-9]|8[36-8]|9[1-8])|9(?:0[1-3689]|1[1-79]|[379]\d|4[13]|5[1-5]))(?:10|9[56])
+ leadingDigits (?:3(?:[15]\d|35|49|7[0-79]|9[1-68])|4(?:1[125-9]|2[179]|[35][1-9]|6[47-9]|7\d|8[23])|5(?:[1357]\d|2[37]|4[36]|6[1-46]|80|9[1-9])|6(?:3[1-35]|6[0238]|9[12])|7(?:01|[1579]\d|2[248]|3[014-9]|4[3-6]|6[023689])|8(?:1[236-8]|2[5-7]|[37]\d|5[14-9]|8[36-8]|9[1-8])|9(?:0[1-3689]|1[1-79]|[379]\d|4[13]|5[1-5]))(?:100|9[56])
+ nationalPrefixRule 0$1
+ carrierRule $CC $1
+format (\d{4})(\d{4})
+ template $1 $2
+ internationalTemplate NA
+ leadingDigits [1-9]
+ leadingDigits 1(?:0(?:[02-578]|1[1-9]|6[013-579]|9[0-47-9])|[1-9])|2(?:[0-57-9](?:[0-8]|9[0-47-9])|6)|[3-9]
+ leadingDigits 1(?:0(?:[02-578]|1[1-9]|6(?:[01457]|[39][5-8])|9[0-47-9])|[1-9])|26|3(?:[0268]|3[0-46-9]|4[0-8]|78|9[079])|4(?:[049]|1[034]|2[02-68]|[35]0|6[0-356]|8[014-9])|5(?:0|2[0-24-689]|4[0-2457-9]|6[057-9]|8[1-9]|90)|6(?:[0-24578]|3[046-9]|6[14-79]|9[03-9])|7(?:0[02-9]|2[0135-79]|3[23]|4[0-27-9]|6[1457]|8)|8(?:[046]|1[01459]|2[0-489]|5[023]|8[0-2459]|9[09])|9(?:0[0457]|1[08]|[268]|4[024-9]|5[06-9])|(?:2[0-57-9]|3(?:[15]\d|35|49|7[0-79]|9[1-68])|4(?:1[125-9]|2[179]|[35][1-9]|6[47-9]|7\d|8[23])|5(?:[1357]\d|2[37]|4[36]|6[1-46]|80|9[1-9])|6(?:3[1-35]|6[0238]|9[12])|7(?:01|[1579]\d|2[248]|3[014-9]|4[3-6]|6[023689])|8(?:1[236-8]|2[5-7]|[37]\d|5[14-9]|8[36-8]|9[1-8])|9(?:0[1-3689]|1[1-79]|[379]\d|4[13]|5[1-5]))(?:[0-8]|9[0-47-9])
+ leadingDigits 1(?:0(?:[02-578]|1[1-9]|6(?:[01457]|[39][5-8])|9[0-47-9])|[1-9])|2(?:[0-57-9](?:[0-8]|9[0-47-9])|6)|3(?:[0268]|3[0-46-9]|4[0-8]|78|9[079])|4(?:[049]|1[034]|2[02-68]|[35]0|6[0-356]|8[014-9])|5(?:0|2[0-24-689]|4[0-2457-9]|6[057-9]|8[1-9]|90)|6(?:[0-24578]|3[046-9]|6[14-79]|9[03-9])|7(?:0[02-9]|2[0135-79]|3[23]|4[0-27-9]|6[1457]|8)|8(?:[046]|1[01459]|2[0-489]|5[023]|8[0-2459]|9[09])|9(?:0[0457]|1[08]|[268]|4[024-9]|5[06-9])|(?:3(?:[15]\d|35|49|7[0-79]|9[1-68])|4(?:1[125-9]|2[179]|[35][1-9]|6[47-9]|7\d|8[23])|5(?:[1357]\d|2[37]|4[36]|6[1-46]|80|9[1-9])|6(?:3[1-35]|6[0238]|9[12])|7(?:01|[1579]\d|2[248]|3[014-9]|4[3-6]|6[023689])|8(?:1[236-8]|2[5-7]|[37]\d|5[14-9]|8[36-8]|9[1-8])|9(?:0[1-3689]|1[1-79]|[379]\d|4[13]|5[1-5]))(?:[02-8]|1(?:0[1-9]|[1-9])|9[0-47-9])
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [48]0
+format (\d{2})(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits 10|2(?:[02-57-9]|1[1-9])
+ leadingDigits 10|2(?:[02-57-9]|1[1-9])
+ leadingDigits 10[0-79]|2(?:[02-57-9]|1[1-79])|(?:10|21)8(?:0[1-9]|[1-9])
+ nationalPrefixRule 0$1
+ nationalPrefixOptional
+ carrierRule $CC $1
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 3(?:[3-59]|7[02-6])|4(?:1[25-9]|[26-8]|3[3-9]|5[2-9])|5(?:3[03-9]|[468]|7[028]|9[2-46-9])|6|7(?:[0-247]|3[04-9]|5[0-4689]|6[2368])|8(?:[1-358]|9[1-7])|9(?:[013479]|5[1-5])|(?:31|55|79|87)[02-9]
+ nationalPrefixRule 0$1
+ nationalPrefixOptional
+ carrierRule $CC $1
+format (\d{3})(\d{7,8})
+ template $1 $2
+ leadingDigits 9
+format (\d{3})(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits [3-578]
+ nationalPrefixRule 0$1
+ nationalPrefixOptional
+ carrierRule $CC $1
+format (\d{3})(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits 1[3-9]
+ carrierRule $CC $1
+format (\d{11,12})
+ template $1
+ internationalTemplate NA
+ leadingDigits 106
+format (\d{2})(\d{3})(\d{3})(\d{4})
+ template $1 $2 $3 $4
+ leadingDigits [12]
+ nationalPrefixRule 0$1
+ nationalPrefixOptional
+range general
+ lengths 7 8 9 10 11 12
+ localLengths 5 6
+ pattern (?:(?:1[03-689]|2\d)\d\d|6)\d{8}|1\d{10}|[126]\d{6}(?:\d(?:\d{2})?)?|86\d{5,6}|(?:[3-579]\d|8[0-57-9])\d{5,9}
+range noInternationalDialling
+ lengths 10 11 12
+ pattern (?:(?:10|21)8|[48])00\d{7}|950\d{7,8}
+range fixedLine
+ lengths 7 8 9 10 11
+ localLengths 5 6
+ example 1012345678
+ pattern (?:10(?:[02-79]\d\d|[18](?:0[1-9]|[1-9]\d))|2(?:[02-57-9]\d{3}|1(?:[18](?:0[1-9]|[1-9]\d)|[2-79]\d\d))|9(?:78|94)\d\d)\d{5}|(?:43[35]|754|851)\d{7,8}|(?:10|2[0-57-9])(?:1(?:00|23)\d\d|95\d{3,4})|(?:43[35]|754|851)(?:1(?:00\d|23)\d|95\d{3,4})|9(?:78|94)(?:100\d\d|95\d{3,4})|(?:3(?:11|7[179])|4(?:[15]1|3[12])|5(?:1\d|2[37]|3[12]|51|7[13-79]|9[15])|7(?:[39]1|5[57]|6[09])|8(?:71|98))(?:[02-8]\d{7}|1(?:0(?:0\d\d(?:\d{3})?|[1-9]\d{5})|[13-9]\d{6}|2(?:[0-24-9]\d{5}|3\d(?:\d{4})?))|9(?:[0-46-9]\d{6}|5\d{3}(?:\d(?:\d{2})?)?))|(?:3(?:1[02-9]|35|49|5\d|7[02-6]|9[1-68])|4(?:1[25-9]|2[179]|3[46-9]|5[2-9]|6[47-9]|7\d|8[23])|5(?:3[03-9]|4[36]|5[02-9]|6[1-46]|7[028]|80|9[2-46-9])|6(?:3[1-35]|6[0238]|9[12])|7(?:01|[17]\d|2[248]|3[04-9]|4[3-6]|5[0-3689]|6[2368]|9[02-9])|8(?:1[236-8]|2[5-7]|3\d|5[4-9]|7[02-9]|8[36-8]|9[1-7])|9(?:0[1-3689]|1[1-79]|3\d|4[13]|5[1-5]|7[0-79]|9[0-35-9]))(?:[02-8]\d{6}|1(?:0(?:0\d\d(?:\d{2})?|[1-9]\d{4})|[13-9]\d{5}|2(?:[0-24-9]\d{4}|3\d(?:\d{3})?))|9(?:[0-46-9]\d{5}|5\d{3,5}))
+range mobile
+ lengths 11
+ example 13123456789
+ pattern 1(?:610\d|740[0-5])\d{6}|1(?:[38]\d|4[57]|[59][0-35-9]|6[25-7]|7[0-35-8])\d{8}
+range tollFree
+ lengths 10 12
+ example 8001234567
+ pattern (?:(?:10|21)8|8)00\d{7}
+range premiumRate
+ lengths 8
+ example 16812345
+ pattern 16[08]\d{5}
+range sharedCost
+ lengths 7 8 9 10 11
+ localLengths 5 6
+ example 4001234567
+ pattern 10(?:10\d{4}|96\d{3,4})|400\d{7}|950\d{7,8}|(?:2[0-57-9]|3(?:[15]\d|35|49|7[0-79]|9[1-68])|4(?:1[125-9]|2[179]|[35][1-9]|6[47-9]|7\d|8[23])|5(?:[1357]\d|2[37]|4[36]|6[1-46]|80|9[1-9])|6(?:3[1-35]|6[0238]|9[12])|7(?:01|[1579]\d|2[248]|3[014-9]|4[3-6]|6[023689])|8(?:1[236-8]|2[5-7]|[37]\d|5[14-9]|8[36-8]|9[1-8])|9(?:0[1-3689]|1[1-79]|[379]\d|4[13]|5[1-5]))96\d{3,4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textCO [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Colombia
+region CO
+countryCode 57
+internationalPrefix 00(?:4(?:[14]4|56)|[579])
+nationalPrefix 0
+nationalPrefixForParsing 0([3579]|4(?:[14]4|56))?
+mobilePortable
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits 46
+format (\d{3})(\d{7})
+ template $1 $2
+ leadingDigits 6|90
+ nationalPrefixRule ($1)
+ carrierRule 0$CC $1
+format (\d{3})(\d{7})
+ template $1 $2
+ leadingDigits 3[0-357]|94
+ carrierRule 0$CC $1
+format (\d)(\d{3})(\d{7})
+ template $1-$2-$3
+ internationalTemplate $1 $2 $3
+ leadingDigits 1
+ nationalPrefixRule 0$1
+range general
+ lengths 8 10 11
+ localLengths 4 7
+ pattern (?:46|60\d\d)\d{6}|(?:1\d|[39])\d{9}
+range fixedLine
+ lengths 8 10
+ localLengths 4 7
+ example 6012345678
+ pattern 601055(?:[0-4]\d|50)\d\d|6010(?:[0-4]\d|5[0-4])\d{4}|(?:46|60(?:[18][1-9]|[24-7][2-9]))\d{6}
+range mobile
+ lengths 10
+ example 3211234567
+ pattern 333301[0-5]\d{3}|3333(?:00|2[5-9]|[3-9]\d)\d{4}|(?:3(?:24[1-9]|3(?:00|3[0-24-9]))|9408)\d{6}|3(?:0[0-5]|1\d|2[0-3]|5[01]|70)\d{7}
+range tollFree
+ lengths 11
+ example 18001234567
+ pattern 1800\d{7}
+range premiumRate
+ lengths 10 11
+ example 19001234567
+ pattern (?:19(?:0[01]|4[78])|901)\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textCR [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Costa Rica
+region CR
+countryCode 506
+internationalPrefix 00
+nationalPrefixForParsing (19(?:0[01589]|1[129]|20|5[45]|6[56]|75|88|99))
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits [2-7]|8[3-9]
+ carrierRule $CC $1
+format (\d{3})(\d{3})(\d{4})
+ template $1-$2-$3
+ leadingDigits [89]
+ carrierRule $CC $1
+range general
+ lengths 8 10
+ pattern (?:8\d|90)\d{8}|(?:[24-8]\d{3}|3005)\d{4}
+range fixedLine
+ lengths 8
+ example 22123456
+ pattern 2(?:010|1(?:0[7-9]|[1-9]\d)|[24-7]\d\d)\d{4}
+range mobile
+ lengths 8
+ example 83123456
+ pattern (?:3005\d|6500[01])\d{3}|(?:5[07]|6[0-4]|7[0-3]|8[3-9])\d{6}
+range tollFree
+ lengths 10
+ example 8001234567
+ pattern 800\d{7}
+range premiumRate
+ lengths 10
+ example 9001234567
+ pattern 90[059]\d{7}
+range voip
+ lengths 8
+ example 40001234
+ pattern (?:2(?:00[0-3]|10[0-6])|4\d{3}|5100)\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textCU [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Cuba
+region CU
+countryCode 53
+internationalPrefix 119
+nationalPrefix 0
+format (\d{2})(\d{4,6})
+ template $1 $2
+ leadingDigits 2[1-4]|[34]
+ nationalPrefixRule (0$1)
+format (\d)(\d{6,7})
+ template $1 $2
+ leadingDigits 7
+ nationalPrefixRule (0$1)
+format (\d)(\d{7})
+ template $1 $2
+ leadingDigits [56]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{7})
+ template $1 $2
+ leadingDigits 8
+ nationalPrefixRule 0$1
+range general
+ lengths 6 7 8 10
+ localLengths 4 5
+ pattern (?:[2-7]|8\d\d)\d{7}|[2-47]\d{6}|[34]\d{5}
+range fixedLine
+ localLengths 4 5
+ example 71234567
+ pattern (?:3[23]|4[89])\d{4,6}|(?:31|4[36]|8(?:0[25]|78)\d)\d{6}|(?:2[1-4]|4[1257]|7\d)\d{5,6}
+range mobile
+ lengths 8
+ example 51234567
+ pattern (?:5\d|6[2-4])\d{6}
+range tollFree
+ lengths 10
+ example 8001234567
+ pattern 800\d{7}
+range sharedCost
+ lengths 10
+ example 8071234567
+ pattern 807\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textCV [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Cape Verde
+region CV
+countryCode 238
+internationalPrefix 0
+format (\d{3})(\d{2})(\d{2})
+ template $1 $2 $3
+ leadingDigits [2-589]
+range general
+ lengths 7
+ pattern (?:[2-59]\d\d|800)\d{4}
+range fixedLine
+ example 2211234
+ pattern 2(?:2[1-7]|3[0-8]|4[12]|5[1256]|6\d|7[1-3]|8[1-5])\d{4}
+range mobile
+ example 9911234
+ pattern (?:36|5[1-37-9]|9\d)\d{5}
+range tollFree
+ example 8001234
+ pattern 800\d{4}
+range voip
+ example 3401234
+ pattern (?:3[3-5]|4[356])\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textCW [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Curaçao
+region CW
+countryCode 599
+internationalPrefix 00
+leadingDigits [69]
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits [3467]
+format (\d)(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 9[4-8]
+range general
+ lengths 7 8
+ pattern (?:[34]1|60|(?:7|9\d)\d)\d{5}
+range fixedLine
+ example 94351234
+ pattern 9(?:4(?:3[0-5]|4[14]|6\d)|50\d|7(?:2[014]|3[02-9]|4[4-9]|6[357]|77|8[7-9])|8(?:3[39]|[46]\d|7[01]|8[57-9]))\d{4}
+range mobile
+ example 95181234
+ pattern 953[01]\d{4}|9(?:5[12467]|6[5-9])\d{5}
+range pager
+ lengths 8
+ example 95581234
+ pattern 955\d{5}
+range sharedCost
+ lengths 7
+ example 6001234
+ pattern 60[0-2]\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textCX [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Christmas Island
+region CX
+countryCode 61
+internationalPrefix 001[14-689]|14(?:1[14]|34|4[17]|[56]6|7[47]|88)0011
+preferredInternationalPrefix 0011
+nationalPrefix 0
+nationalPrefixForParsing ([59]\d{7})$|0
+nationalPrefixTransformRule 8$1
+range general
+ lengths 6 7 8 9 10 12
+ pattern 1(?:[0-79]\d{8}(?:\d{2})?|8[0-24-9]\d{7})|[148]\d{8}|1\d{5,7}
+range fixedLine
+ lengths 9
+ localLengths 8
+ example 891641234
+ pattern 8(?:51(?:0(?:01|30|59|88)|1(?:17|46|75)|2(?:22|35))|91(?:00[6-9]|1(?:[28]1|49|78)|2(?:09|63)|3(?:12|26|75)|4(?:56|97)|64\d|7(?:0[01]|1[0-2])|958))\d{3}
+range mobile
+ lengths 9
+ example 412345678
+ pattern 4(?:79[01]|83[0-36-9]|9(?:5[0-3]|6[0-4]))\d{5}|4(?:[0-36]\d|4[047-9]|[58][0-24-9]|7[02-8]|9[0-47-9])\d{6}
+range tollFree
+ lengths 7 10
+ example 1800123456
+ pattern 180(?:0\d{3}|2)\d{3}
+range premiumRate
+ lengths 10
+ example 1900123456
+ pattern 190[0-26]\d{6}
+range sharedCost
+ lengths 6 8 10 12
+ example 1300123456
+ pattern 13(?:00\d{6}(?:\d{2})?|45[0-4]\d{3})|13\d{4}
+range voip
+ lengths 9
+ example 147101234
+ pattern 14(?:5(?:1[0458]|[23][458])|71\d)\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textCY [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Cyprus
+region CY
+countryCode 357
+internationalPrefix 00
+mobilePortable
+format (\d{2})(\d{6})
+ template $1 $2
+ leadingDigits [257-9]
+range general
+ lengths 8
+ pattern (?:[279]\d|[58]0)\d{6}
+range fixedLine
+ example 22345678
+ pattern 2[2-6]\d{6}
+range mobile
+ example 96123456
+ pattern 9(?:10|[4-79]\d)\d{5}
+range tollFree
+ example 80001234
+ pattern 800\d{5}
+range premiumRate
+ example 90012345
+ pattern 90[09]\d{5}
+range sharedCost
+ example 80112345
+ pattern 80[1-9]\d{5}
+range personalNumber
+ example 70012345
+ pattern 700\d{5}
+range uan
+ example 77123456
+ pattern (?:50|77)\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textCZ [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Czechia
+region CZ
+countryCode 420
+internationalPrefix 00
+mobilePortable
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [2-8]|9[015-7]
+format (\d{2})(\d{3})(\d{3})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 96
+format (\d{2})(\d{3})(\d{3})(\d{3})
+ template $1 $2 $3 $4
+ leadingDigits 9
+format (\d{3})(\d{3})(\d{3})(\d{3})
+ template $1 $2 $3 $4
+ leadingDigits 9
+range general
+ lengths 9 10 11 12
+ pattern (?:[2-578]\d|60)\d{7}|9\d{8,11}
+range fixedLine
+ lengths 9
+ example 212345678
+ pattern (?:2\d|3[1257-9]|4[16-9]|5[13-9])\d{7}
+range mobile
+ lengths 9
+ example 601123456
+ pattern 7060\d{5}|(?:60[1-8]|7(?:0[2-5]|19|[2379]\d))\d{6}
+range tollFree
+ lengths 9
+ example 800123456
+ pattern 800\d{6}
+range premiumRate
+ lengths 9
+ example 900123456
+ pattern 9(?:0[05689]|76)\d{6}
+range sharedCost
+ lengths 9
+ example 811234567
+ pattern 8[134]\d{7}
+range personalNumber
+ lengths 9
+ example 700123456
+ pattern 70[01]\d{6}
+range voip
+ lengths 9
+ example 910123456
+ pattern 9[17]0\d{6}
+range uan
+ lengths 9
+ example 972123456
+ pattern 9(?:5\d|7[2-4])\d{6}
+range voicemail
+ example 93123456789
+ pattern 9(?:3\d{9}|6\d{7,10})
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textDE [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Germany
+region DE
+countryCode 49
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{2})(\d{3,13})
+ template $1 $2
+ leadingDigits 3[02]|40|[68]9
+ nationalPrefixRule 0$1
+format (\d{6})
+ template $1
+ internationalTemplate NA
+ leadingDigits 227
+ leadingDigits 2277
+format (\d{3})(\d{3,12})
+ template $1 $2
+ leadingDigits 2(?:0[1-389]|1[124]|2[18]|3[14])|3(?:[35-9][15]|4[015])|906|(?:2[4-9]|4[2-9]|[579][1-9]|[68][1-8])1
+ leadingDigits 2(?:0[1-389]|12[0-8])|3(?:[35-9][15]|4[015])|906|2(?:[13][14]|2[18])|(?:2[4-9]|4[2-9]|[579][1-9]|[68][1-8])1
+ nationalPrefixRule 0$1
+format (\d{4})(\d{2,11})
+ template $1 $2
+ leadingDigits [24-6]|3(?:[3569][02-46-9]|4[2-4679]|7[2-467]|8[2-46-8])|70[2-8]|8(?:0[2-9]|[1-8])|90[7-9]|[79][1-9]
+ leadingDigits [24-6]|3(?:3(?:0[1-467]|2[127-9]|3[124578]|7[1257-9]|8[1256]|9[145])|4(?:2[135]|4[13578]|9[1346])|5(?:0[14]|2[1-3589]|6[1-4]|7[13468]|8[13568])|6(?:2[1-489]|3[124-6]|6[13]|7[12579]|8[1-356]|9[135])|7(?:2[1-7]|4[145]|6[1-5]|7[1-4])|8(?:21|3[1468]|6|7[1467]|8[136])|9(?:0[12479]|2[1358]|4[134679]|6[1-9]|7[136]|8[147]|9[1468]))|70[2-8]|8(?:0[2-9]|[1-8])|90[7-9]|[79][1-9]|3[68]4[1347]|3(?:47|60)[1356]|3(?:3[46]|46|5[49])[1246]|3[4579]3[1357]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits 138
+ nationalPrefixRule 0$1
+format (\d{5})(\d{2,10})
+ template $1 $2
+ leadingDigits 3
+ nationalPrefixRule 0$1
+format (\d{3})(\d{5,11})
+ template $1 $2
+ leadingDigits 181
+ nationalPrefixRule 0$1
+format (\d{3})(\d)(\d{4,10})
+ template $1 $2 $3
+ leadingDigits 1(?:3|80)|9
+ nationalPrefixRule 0$1
+format (\d{3})(\d{7,8})
+ template $1 $2
+ leadingDigits 1[67]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{7,12})
+ template $1 $2
+ leadingDigits 8
+ nationalPrefixRule 0$1
+format (\d{5})(\d{6})
+ template $1 $2
+ leadingDigits 185
+ leadingDigits 1850
+ leadingDigits 18500
+ nationalPrefixRule 0$1
+format (\d{3})(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits 7
+ nationalPrefixRule 0$1
+format (\d{4})(\d{7})
+ template $1 $2
+ leadingDigits 18[68]
+ nationalPrefixRule 0$1
+format (\d{4})(\d{7})
+ template $1 $2
+ leadingDigits 15[1279]
+ nationalPrefixRule 0$1
+format (\d{5})(\d{6})
+ template $1 $2
+ leadingDigits 15[03-68]
+ leadingDigits 15(?:[0568]|3[13]|41)
+ nationalPrefixRule 0$1
+format (\d{3})(\d{8})
+ template $1 $2
+ leadingDigits 18
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2})(\d{7,8})
+ template $1 $2 $3
+ leadingDigits 1(?:6[023]|7)
+ nationalPrefixRule 0$1
+format (\d{4})(\d{2})(\d{7})
+ template $1 $2 $3
+ leadingDigits 15[279]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2})(\d{8})
+ template $1 $2 $3
+ leadingDigits 15
+ nationalPrefixRule 0$1
+range general
+ lengths 4 5 6 7 8 9 10 11 12 13 14 15
+ localLengths 2 3
+ pattern [2579]\d{5,14}|490[579]\d{1,4}|49(?:01|[34]0|69|8\d)\d\d?|49(?:0[468]|37|49|60|7[089]|9\d)\d{1,3}|49(?:0[023]|2[024-9]|3[2-689]|7[1-7])\d{1,8}|(?:1|[368]\d|4[0-8])\d{3,13}|49(?:[15]\d|2[13]|31|[46][1-8])\d{1,9}
+range fixedLine
+ lengths 5 6 7 8 9 10 11 12 13 14 15
+ localLengths 2 3 4
+ example 30123456
+ pattern 32\d{9,11}|49[1-6]\d{10}|322\d{6}|49[0-7]\d{3,9}|(?:[34]0|[68]9)\d{3,13}|(?:2(?:0[1-689]|[1-3569]\d|4[0-8]|7[1-7]|8[0-7])|3(?:[3569]\d|4[0-79]|7[1-7]|8[1-8])|4(?:1[02-9]|[2-48]\d|5[0-6]|6[0-8]|7[0-79])|5(?:0[2-8]|[124-6]\d|[38][0-8]|[79][0-7])|6(?:0[02-9]|[1-358]\d|[47][0-8]|6[1-9])|7(?:0[2-8]|1[1-9]|[27][0-7]|3\d|[4-6][0-8]|8[0-5]|9[013-7])|8(?:0[2-9]|1[0-79]|2\d|3[0-46-9]|4[0-6]|5[013-9]|6[1-8]|7[0-8]|8[0-24-6])|9(?:0[6-9]|[1-4]\d|[589][0-7]|6[0-8]|7[0-467]))\d{3,12}
+range mobile
+ lengths 10 11
+ example 15123456789
+ pattern 1(?:6[023]|7\d)\d{7,8}|15(?:[0-25-9]\d\d|3(?:10|33)|410)\d{6}
+range pager
+ lengths 4 5 6 7 8 9 10 11 12 13 14
+ example 16412345
+ pattern 16(?:4\d{1,10}|[89]\d{1,11})
+range tollFree
+ lengths 10 11 12 13 14 15
+ example 8001234567890
+ pattern 800\d{7,12}
+range premiumRate
+ lengths 10 11
+ example 9001234567
+ pattern (?:137[7-9]|900(?:[135]|9\d))\d{6}
+range sharedCost
+ lengths 7 8 9 10 11 12 13 14
+ example 18012345
+ pattern 180\d{5,11}|13(?:7[1-6]\d\d|8)\d{4}
+range personalNumber
+ lengths 11
+ example 70012345678
+ pattern 700\d{8}
+range uan
+ lengths 8 9 10 11 12 13 14
+ example 18500123456
+ pattern 18(?:1\d{5,11}|[2-9]\d{8})
+range voicemail
+ lengths 12 13
+ example 177991234567
+ pattern 1(?:6(?:013|255|399)|7(?:(?:[015]1|[69]3)3|[2-4]55|[78]99))\d{7,8}|15(?:(?:[03-68]00|113)\d|2\d55|7\d99|9\d33)\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textDJ [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Djibouti
+region DJ
+countryCode 253
+internationalPrefix 00
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [27]
+range general
+ lengths 8
+ pattern (?:2\d|77)\d{6}
+range fixedLine
+ example 21360003
+ pattern 2(?:1[2-5]|7[45])\d{5}
+range mobile
+ example 77831001
+ pattern 77\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textDK [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Denmark
+region DK
+countryCode 45
+internationalPrefix 00
+mobilePortable
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [2-9]
+range general
+ lengths 8
+ pattern [2-9]\d{7}
+range fixedLine
+ example 32123456
+ pattern (?:2(?:[0-59][1-9]|[6-8]\d)|3(?:[0-3][1-9]|4[13]|5[1-58]|6[1347-9]|8[1-8]|9[1-79])|4(?:[0-25][1-9]|[34][2-9]|6[13-579]|7[13579]|8[1-47]|9[127])|5(?:[0-36][1-9]|4[146-9]|5[3-57-9]|7[568]|8[1-358]|9[1-69])|6(?:[0135][1-9]|2[1-68]|4[2-8]|6[1689]|[78]\d|9[15689])|7(?:[0-69][1-9]|7[3-9]|8[147])|8(?:[16-9][1-9]|2[1-58])|9(?:[1-47-9][1-9]|6\d))\d{5}
+range mobile
+ example 34412345
+ pattern (?:2[6-8]|6[78]|96)\d{6}|(?:2[0-59]|3[0-689]|[457]\d|6[0-69]|8[126-9]|9[1-47-9])[1-9]\d{5}
+range tollFree
+ example 80123456
+ pattern 80\d{6}
+range premiumRate
+ example 90123456
+ pattern 90\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textDM [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Dominica
+region DM
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+nationalPrefixForParsing ([2-7]\d{6})$|1
+nationalPrefixTransformRule 767$1
+leadingDigits 767
+mobilePortable
+range general
+ lengths 10
+ localLengths 7
+ pattern (?:[58]\d\d|767|900)\d{7}
+range fixedLine
+ localLengths 7
+ example 7674201234
+ pattern 767(?:2(?:55|66)|4(?:2[01]|4[0-25-9])|50[0-4])\d{4}
+range mobile
+ localLengths 7
+ example 7672251234
+ pattern 767(?:2(?:[2-4689]5|7[5-7])|31[5-7]|61[1-8]|70[1-6])\d{4}
+range tollFree
+ example 8002123456
+ pattern 8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002123456
+ pattern 900[2-9]\d{6}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textDO [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Dominican Republic
+region DO
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+leadingDigits 8001|8[024]9
+mobilePortable
+range general
+ lengths 10
+ localLengths 7
+ pattern (?:[58]\d\d|900)\d{7}
+range fixedLine
+ localLengths 7
+ example 8092345678
+ pattern 8(?:09(?:2(?:0[13-9]|[1-9]\d)|[3-9]\d\d)|29(?:2(?:[0-59]\d|6[04-9]|7[0-27]|8[0237-9])|3(?:[0-35-9]\d|4[7-9])|[45]\d\d|6(?:[0-27-9]\d|[3-5][1-9]|6[0135-8])|7(?:0[013-9]|[1-37]\d|4[1-35689]|5[1-4689]|6[1-57-9]|8[1-79]|9[1-8])|8(?:0[146-9]|1[0-48]|[248]\d|3[1-79]|5[01589]|6[013-68]|7[124-8]|9[0-8])|9(?:[0-24]\d|3[02-46-9]|5[0-79]|60|7[0169]|8[57-9]|9[02-9]))|49[2-9]\d\d)\d{4}
+range mobile
+ localLengths 7
+ example 8092345678
+ pattern 8092(?:0[13-9]|[1-9]\d)\d{4}|8(?:09[3-9]|[24]9[2-9])\d{6}
+range tollFree
+ example 8002123456
+ pattern 80(?:014\d|920[02])\d{4}|8(?:0(?:0[2-9]|9[01])|[24]9[01])\d{6}|8(?:33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002123456
+ pattern 900[2-9]\d{6}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textDZ [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Algeria
+region DZ
+countryCode 213
+internationalPrefix 00
+nationalPrefix 0
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [1-4]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 9
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [5-8]
+ nationalPrefixRule 0$1
+range general
+ lengths 8 9
+ pattern (?:[1-4]|[5-79]\d|80)\d{7}
+range fixedLine
+ example 12345678
+ pattern (?:[1-4]\d\d|9619)\d{5}
+range mobile
+ lengths 9
+ example 551234567
+ pattern 5(?:4[0-29]|6[0-5])\d{6}|(?:55|6\d|7[7-9])\d{7}
+range tollFree
+ lengths 9
+ example 800123456
+ pattern 800\d{6}
+range premiumRate
+ lengths 9
+ example 808123456
+ pattern 80[3-689]1\d{5}
+range sharedCost
+ lengths 9
+ example 801123456
+ pattern 80[12]1\d{5}
+range voip
+ lengths 9
+ example 983123456
+ pattern 98[23]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textEC [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Ecuador
+region EC
+countryCode 593
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{3})(\d{4})
+ template $1-$2
+ internationalTemplate NA
+ leadingDigits [2-7]
+format (\d)(\d{3})(\d{4})
+ template $1 $2-$3
+ internationalTemplate $1-$2-$3
+ leadingDigits [2-7]
+ nationalPrefixRule (0$1)
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 9
+ nationalPrefixRule 0$1
+format (\d{4})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits 1
+range general
+ lengths 8 9 10 11
+ localLengths 7
+ pattern 1\d{9,10}|(?:[2-7]|9\d)\d{7}
+range fixedLine
+ lengths 8
+ localLengths 7
+ example 22123456
+ pattern [2-7][2-7]\d{6}
+range mobile
+ lengths 9
+ example 991234567
+ pattern 964[0-2]\d{5}|9(?:3[0-29]|[57][89]|6[0-36-9]|[89]\d)\d{6}
+range tollFree
+ lengths 10 11
+ example 18001234567
+ pattern 1800\d{7}|1[78]00\d{6}
+range voip
+ lengths 8
+ example 28901234
+ pattern [2-7]890\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textEE [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Estonia
+region EE
+countryCode 372
+internationalPrefix 00
+mobilePortable
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits [369]|4[3-8]|5(?:[0-2]|4[67]|5[0-478]|6[45])|7[1-9]|88
+ leadingDigits [369]|4[3-8]|5(?:[02]|1(?:[0-8]|95)|4[67]0|5[0-478]|6(?:4[0-4]|5[1-589]))|7[1-9]|88
+format (\d{4})(\d{3,4})
+ template $1 $2
+ leadingDigits [45]|8(?:00|[1-49])
+ leadingDigits [45]|8(?:00[1-9]|[1-49])
+format (\d{2})(\d{2})(\d{4})
+ template $1 $2 $3
+ leadingDigits 7
+format (\d{4})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 8
+range general
+ lengths 7 8 10
+ pattern 8\d{9}|[4578]\d{7}|(?:[3-8]\d|90)\d{5}
+range noInternationalDialling
+ lengths 7
+ pattern 800[2-9]\d{3}
+range fixedLine
+ lengths 7
+ example 3212345
+ pattern (?:3[23589]|4[3-8]|6\d|7[1-9]|88)\d{5}
+range mobile
+ lengths 7 8
+ example 51234567
+ pattern (?:5\d{5}|8(?:1(?:0(?:0(?:00|[178]\d)|[3-9]\d\d)|(?:1(?:0[2-6]|1\d)|[2-79]\d\d)\d)|2(?:0(?:0(?:00|4\d)|[1-7]\d\d)|(?:(?:[124-69]\d|3[5-9])\d|7(?:[0-79]\d|8[013-9])|8(?:[2-6]\d|7[01]))\d)|[349]\d{4}))\d\d|5(?:(?:[02]\d|5[0-478])\d|1(?:[0-8]\d|95)|4[67]0|6(?:4[0-4]|5[1-589]))\d{3}
+range tollFree
+ example 80012345
+ pattern 800(?:(?:0\d\d|1)\d|[2-9])\d{3}
+range premiumRate
+ lengths 7 8
+ example 9001234
+ pattern (?:40\d\d|900)\d{4}
+range personalNumber
+ lengths 8
+ example 70012345
+ pattern 70[0-2]\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textEG [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Egypt
+region EG
+countryCode 20
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d)(\d{7,8})
+ template $1 $2
+ leadingDigits [23]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{6,7})
+ template $1 $2
+ leadingDigits 1[35]|[4-6]|8[2468]|9[235-7]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [89]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{8})
+ template $1 $2
+ leadingDigits 1
+ nationalPrefixRule 0$1
+range general
+ lengths 8 9 10
+ localLengths 6 7
+ pattern [189]\d{8,9}|[24-6]\d{8}|[135]\d{7}
+range fixedLine
+ lengths 8 9
+ localLengths 6 7
+ example 234567890
+ pattern 13[23]\d{6}|(?:15|57)\d{6,7}|(?:2\d|3|4[05-8]|5[05]|6[24-689]|8[2468]|9[235-7])\d{7}
+range mobile
+ lengths 10
+ example 1001234567
+ pattern 1[0-25]\d{8}
+range tollFree
+ lengths 10
+ example 8001234567
+ pattern 800\d{7}
+range premiumRate
+ lengths 10
+ example 9001234567
+ pattern 900\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textEH [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Western Sahara
+region EH
+countryCode 212
+internationalPrefix 00
+nationalPrefix 0
+range general
+ lengths 9
+ pattern [5-8]\d{8}
+range fixedLine
+ example 528812345
+ pattern 528[89]\d{5}
+range mobile
+ example 650123456
+ pattern (?:6(?:[0-79]\d|8[0-247-9])|7(?:[016-8]\d|2[0-8]|3[01]|5[0-5]))\d{6}
+range tollFree
+ example 801234567
+ pattern 80[0-7]\d{6}
+range premiumRate
+ example 891234567
+ pattern 89\d{7}
+range voip
+ example 592401234
+ pattern (?:592(?:4[0-2]|93)|80[89]\d\d)\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textER [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Eritrea
+region ER
+countryCode 291
+internationalPrefix 00
+nationalPrefix 0
+format (\d)(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [178]
+ nationalPrefixRule 0$1
+range general
+ lengths 7
+ localLengths 6
+ pattern [178]\d{6}
+range fixedLine
+ localLengths 6
+ example 8370362
+ pattern (?:1(?:1[12568]|[24]0|55|6[146])|8\d\d)\d{4}
+range mobile
+ example 7123456
+ pattern (?:17[1-3]|7\d\d)\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textES [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Spain
+region ES
+countryCode 34
+internationalPrefix 00
+mobilePortable
+format (\d{4})
+ template $1
+ internationalTemplate NA
+ leadingDigits 905
+ leadingDigits 905[124578]
+format (\d{6})
+ template $1
+ internationalTemplate NA
+ leadingDigits [79]9
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [89]00
+format (\d{3})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [4-9]
+range general
+ lengths 9
+ pattern 400\d{6}|(?:51|[6-9]\d)\d{7}
+range fixedLine
+ example 810123456
+ pattern 96906(?:0[0-8]|1[1-9]|[2-9]\d)\d\d|9(?:69(?:0[0-57-9]|[1-9]\d)|73(?:[0-8]\d|9[1-9]))\d{4}|(?:400|8(?:[1356]\d|[28][0-8]|[47][1-9])|9(?:[135]\d|[268][0-8]|4[1-9]|7[124-9]))\d{6}
+range mobile
+ example 612345678
+ pattern 9(?:6906(?:09|10)|7390\d\d)\d\d|(?:6\d|7[1-48])\d{7}
+range tollFree
+ example 800123456
+ pattern [89]00\d{6}
+range premiumRate
+ example 803123456
+ pattern 80[367]\d{6}
+range sharedCost
+ example 901123456
+ pattern 90[12]\d{6}
+range personalNumber
+ example 701234567
+ pattern 70\d{7}
+range uan
+ example 511234567
+ pattern 51\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textET [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Ethiopia
+region ET
+countryCode 251
+internationalPrefix 00
+nationalPrefix 0
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [1-57-9]
+ nationalPrefixRule 0$1
+range general
+ lengths 9
+ localLengths 7
+ pattern (?:11|[2-57-9]\d)\d{7}
+range fixedLine
+ localLengths 7
+ example 111112345
+ pattern (?:11(?:[124]\d\d|3(?:[0-79]\d|8[0-7])|5(?:[02-9]\d|1[0-57-9])|6(?:[02-79]\d|1[0-57-9]|8[0-8]))|2(?:2(?:11[1-9]|22[0-7]|33\d|44[1467]|66[1-68])|5(?:11[124-6]|33[2-8]|44[1467]|55[14]|66[1-3679]|77[124-79]|880))|3(?:3(?:11[0-46-8]|(?:22|55)[0-6]|33[0134689]|44[04]|66[01467])|4(?:44[0-8]|55[0-69]|66[0-3]|77[1-5]))|4(?:6(?:119|22[0-24-7]|33[1-5]|44[13-69]|55[14-689]|660|88[1-4])|7(?:(?:11|22)[1-9]|33[13-7]|44[13-6]|55[1-689]))|5(?:7(?:227|55[05]|(?:66|77)[14-8])|8(?:11[149]|22[013-79]|33[0-68]|44[013-8]|550|66[1-5]|77\d)))\d{4}
+range mobile
+ example 911234567
+ pattern (?:7(?:[03]\d|1[0-8]|2[1-35-79]|77|86|99)|(?:8[01]|9\d)\d)\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textFI [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Finland
+region FI
+countryCode 358
+internationalPrefix 00|99(?:[01469]|5(?:[14]1|3[23]|5[59]|77|88|9[09]))
+preferredInternationalPrefix 00
+nationalPrefix 0
+leadingDigits 1[03-79]|[2-9]
+mobilePortable
+format (\d{5})
+ template $1
+ internationalTemplate NA
+ leadingDigits 75[12]
+ nationalPrefixRule 0$1
+format (\d{5})
+ template $1
+ leadingDigits 20[2-59]
+ nationalPrefixRule 0$1
+format (\d{6})
+ template $1
+ internationalTemplate NA
+ leadingDigits 11
+format (\d{3})(\d{3,7})
+ template $1 $2
+ leadingDigits (?:[1-3]0|[68])0|70[07-9]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{4,8})
+ template $1 $2
+ leadingDigits [14]|2[09]|50|7[135]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{6,10})
+ template $1 $2
+ leadingDigits 7
+ nationalPrefixRule 0$1
+format (\d)(\d{4,9})
+ template $1 $2
+ leadingDigits (?:19|[2568])[1-8]|3(?:0[1-9]|[1-9])|9
+ nationalPrefixRule 0$1
+range general
+ lengths 5 6 7 8 9 10 11 12
+ pattern [1-35689]\d{4}|7\d{10,11}|(?:[124-7]\d|3[0-46-9])\d{8}|[1-9]\d{5,8}
+range noInternationalDialling
+ pattern 20(?:2[023]|9[89])\d{1,6}|(?:60[12]\d|7099)\d{4,5}|(?:606|7(?:0[78]|1|3\d))\d{7}|(?:[1-3]00|7(?:0[1-5]\d\d|5[03-9]))\d{3,7}
+range fixedLine
+ lengths 5 6 7 8 9
+ example 131234567
+ pattern 1[3-7][1-8]\d{3,6}|(?:19[1-8]|[23568][1-8]\d|9(?:00|[1-8]\d))\d{2,6}
+range mobile
+ lengths 6 7 8 9 10
+ example 412345678
+ pattern (?:4[0-8]|50)\d{4,8}
+range tollFree
+ lengths 7 8 9
+ example 800123456
+ pattern 800\d{4,6}
+range premiumRate
+ lengths 8 9
+ example 600123456
+ pattern [67]00\d{5,6}
+range uan
+ example 10112345
+ pattern 20\d{4,8}|60[12]\d{5,6}|7(?:099\d{4,5}|5[03-9]\d{3,7})|20[2-59]\d\d|(?:606|7(?:0[78]|1|3\d))\d{7}|(?:10|29|3[09]|70[1-5]\d)\d{4,8}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textFJ [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Fiji
+region FJ
+countryCode 679
+internationalPrefix 0(?:0|52)
+preferredInternationalPrefix 00
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits [235-9]|45
+format (\d{4})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 0
+range general
+ lengths 7 11
+ pattern 45\d{5}|(?:0800\d|[235-9])\d{6}
+range fixedLine
+ lengths 7
+ example 3212345
+ pattern 603\d{4}|(?:3[0-6]|6[25-7]|8[58])\d{5}
+range mobile
+ lengths 7
+ example 7012345
+ pattern (?:[279]\d|45|5[01568]|8[034679])\d{5}
+range tollFree
+ lengths 11
+ example 08001234567
+ pattern 0800\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textFK [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Falkland Islands (Islas Malvinas)
+region FK
+countryCode 500
+internationalPrefix 00
+range general
+ lengths 5
+ pattern [2-7]\d{4}
+range fixedLine
+ example 31234
+ pattern [2-47]\d{4}
+range mobile
+ example 51234
+ pattern [56]\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textFM [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Micronesia
+region FM
+countryCode 691
+internationalPrefix 00
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits [389]
+range general
+ lengths 7
+ pattern (?:[39]\d\d|820)\d{4}
+range fixedLine
+ example 3201234
+ pattern 31(?:00[67]|208|309)\d\d|(?:3(?:[2357]0[1-9]|602|804|905)|(?:820|9[2-6]\d)\d)\d{3}
+range mobile
+ example 3501234
+ pattern 31(?:00[67]|208|309)\d\d|(?:3(?:[2357]0[1-9]|602|804|905)|(?:820|9[2-7]\d)\d)\d{3}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textFO [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Faroe Islands
+region FO
+countryCode 298
+internationalPrefix 00
+nationalPrefixForParsing (10(?:01|[12]0|88))
+format (\d{2})(\d{2})(\d{2})
+ template $1 $2 $3
+ leadingDigits [2-9]
+ carrierRule $CC $1
+range general
+ lengths 6
+ pattern [2-9]\d{5}
+range fixedLine
+ example 201234
+ pattern (?:20|[34]\d|8[19])\d{4}
+range mobile
+ example 211234
+ pattern (?:[27][1-9]|5\d|9[16])\d{4}
+range tollFree
+ example 802123
+ pattern 80[257-9]\d{3}
+range premiumRate
+ example 901123
+ pattern 90(?:[13-5][15-7]|2[125-7]|9\d)\d\d
+range voip
+ example 601234
+ pattern 6[0-36]\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textFR [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name France
+region FR
+countryCode 33
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{4})
+ template $1
+ internationalTemplate NA
+ leadingDigits 10
+format (\d{3})(\d{3})
+ template $1 $2
+ internationalTemplate NA
+ leadingDigits 1
+format (\d{3})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 8
+ nationalPrefixRule 0 $1
+format (\d)(\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4 $5
+ leadingDigits [1-79]
+ nationalPrefixRule 0$1
+range general
+ lengths 9
+ pattern [1-9]\d{8}
+range fixedLine
+ example 123456789
+ pattern (?:26[013-9]|59[1-35-9])\d{6}|(?:[13]\d|2[0-57-9]|4[1-9]|5[0-8])\d{7}
+range mobile
+ example 612345678
+ pattern (?:6(?:[0-24-8]\d|3[0-8]|9[589])|7[3-9]\d)\d{6}
+range tollFree
+ example 801234567
+ pattern 80[0-5]\d{6}
+range premiumRate
+ example 891123456
+ pattern 836(?:0[0-36-9]|[1-9]\d)\d{4}|8(?:1[2-9]|2[2-47-9]|3[0-57-9]|[569]\d|8[0-35-9])\d{6}
+range sharedCost
+ example 884012345
+ pattern 8(?:1[01]|2[0156]|4[024]|84)\d{6}
+range voip
+ example 912345678
+ pattern 9\d{8}
+range uan
+ example 806123456
+ pattern 80[6-9]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textGA [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Gabon
+region GA
+countryCode 241
+internationalPrefix 00
+nationalPrefixForParsing 0(11\d{6}|60\d{6}|61\d{6}|6[256]\d{6}|7[467]\d{6})
+nationalPrefixTransformRule $1
+format (\d)(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [2-7]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 0
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 11|[67]
+ nationalPrefixRule 0$1
+range general
+ lengths 7 8
+ pattern (?:[067]\d|11)\d{6}|[2-7]\d{6}
+range fixedLine
+ lengths 8
+ example 01441234
+ pattern [01]1\d{6}
+range mobile
+ example 06031234
+ pattern (?:(?:0[2-7]|7[467])\d|6(?:0[0-4]|10|[256]\d))\d{5}|[2-7]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textGB [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name United Kingdom
+region GB
+countryCode 44
+internationalPrefix 00
+nationalPrefix 0
+nationalPrefixForParsing 0|180020
+preferredExtensionPrefix  x
+mobilePortable
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits 800
+ leadingDigits 8001
+ leadingDigits 80011
+ leadingDigits 800111
+ leadingDigits 8001111
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2})(\d{2})
+ template $1 $2 $3
+ leadingDigits 845
+ leadingDigits 8454
+ leadingDigits 84546
+ leadingDigits 845464
+ nationalPrefixRule 0$1
+format (\d{3})(\d{6})
+ template $1 $2
+ leadingDigits 800
+ nationalPrefixRule 0$1
+format (\d{5})(\d{4,5})
+ template $1 $2
+ leadingDigits 1(?:38|5[23]|69|76|94)
+ leadingDigits 1(?:(?:38|69)7|5(?:24|39)|768|946)
+ leadingDigits 1(?:3873|5(?:242|39[4-6])|(?:697|768)[347]|9467)
+ nationalPrefixRule 0$1
+format (\d{4})(\d{5,6})
+ template $1 $2
+ leadingDigits 1(?:[2-69][02-9]|[78])
+ nationalPrefixRule 0$1
+format (\d{2})(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits [25]|7(?:0|6[02-9])
+ leadingDigits [25]|7(?:0|6(?:[03-9]|2[356]))
+ nationalPrefixRule 0$1
+format (\d{4})(\d{6})
+ template $1 $2
+ leadingDigits 7
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [1389]
+ nationalPrefixRule 0$1
+range general
+ lengths 7 9 10
+ localLengths 4 5 6 8
+ pattern [1-357-9]\d{9}|[18]\d{8}|8\d{6}
+range fixedLine
+ lengths 9 10
+ localLengths 4 5 6 7 8
+ example 1212345678
+ pattern (?:1(?:1(?:3(?:[0-58]\d\d|73[0-5])|4(?:(?:[0-5]\d|70)\d|69[7-9])|(?:(?:5[0-26-9]|[78][0-49])\d|6(?:[0-4]\d|5[01]))\d)|(?:2(?:(?:0[024-9]|2[3-9]|3[3-79]|4[1-689]|[58][02-9]|6[0-47-9]|7[013-9]|9\d)\d|1(?:[0-7]\d|8[0-3]))|(?:3(?:0\d|1[0-8]|[25][02-9]|3[02-579]|[468][0-46-9]|7[1-35-79]|9[2-578])|4(?:0[03-9]|[137]\d|[28][02-57-9]|4[02-69]|5[0-8]|[69][0-79])|5(?:0[1-35-9]|[16]\d|2[024-9]|3[015689]|4[02-9]|5[03-9]|7[0-35-9]|8[0-468]|9[0-57-9])|6(?:0[034689]|1\d|2[0-35689]|[38][013-9]|4[1-467]|5[0-69]|6[13-9]|7[0-8]|9[0-24578])|7(?:0[0246-9]|2\d|3[0236-8]|4[03-9]|5[0-46-9]|6[013-9]|7[0-35-9]|8[024-9]|9[02-9])|8(?:0[35-9]|2[1-57-9]|3[02-578]|4[0-578]|5[124-9]|6[2-69]|7\d|8[02-9]|9[02569])|9(?:0[02-589]|[18]\d|2[02-689]|3[1-57-9]|4[2-9]|5[0-579]|6[2-47-9]|7[0-24578]|9[2-57]))\d)\d)|2(?:0[013478]|3[0189]|4[017]|8[0-46-9]|9[0-2])\d{3})\d{4}|1(?:2(?:0(?:46[1-4]|87[2-9])|545[1-79]|76(?:2\d|3[1-8]|6[1-6])|9(?:7(?:2[0-4]|3[2-5])|8(?:2[2-8]|7[0-47-9]|8[3-5])))|3(?:6(?:38[2-5]|47[23])|8(?:47[04-9]|64[0157-9]))|4(?:044[1-7]|20(?:2[23]|8\d)|6(?:0(?:30|5[2-57]|6[1-8]|7[2-8])|140)|8(?:052|87[1-3]))|5(?:2(?:4(?:3[2-79]|6\d)|76\d)|6(?:26[06-9]|686))|6(?:06(?:4\d|7[4-79])|295[5-7]|35[34]\d|47(?:24|61)|59(?:5[08]|6[67]|74)|9(?:55[0-4]|77[23]))|7(?:26(?:6[13-9]|7[0-7])|(?:442|688)\d|50(?:2[0-3]|[3-68]2|76))|8(?:27[56]\d|37(?:5[2-5]|8[239])|843[2-58])|9(?:0(?:0(?:6[1-8]|85)|52\d)|3583|4(?:66[1-8]|9(?:2[01]|81))|63(?:23|3[1-4])|9561))\d{3}
+range mobile
+ lengths 10
+ example 7400123456
+ pattern 7(?:457[0-57-9]|700[01]|911[028])\d{5}|7(?:[1-3]\d\d|4(?:[0-46-9]\d|5[0-689])|5(?:0[0-8]|[13-9]\d|2[0-35-9])|7(?:0[1-9]|[1-7]\d|8[02-9]|9[0-689])|8(?:[014-9]\d|[23][0-8])|9(?:[024-9]\d|1[02-9]|3[0-689]))\d{6}
+range pager
+ lengths 10
+ example 7640123456
+ pattern 76(?:464|652)\d{5}|76(?:0[0-28]|2[356]|34|4[01347]|5[49]|6[0-369]|77|8[14]|9[139])\d{6}
+range tollFree
+ example 8001234567
+ pattern 80[08]\d{7}|800\d{6}|8001111
+range premiumRate
+ lengths 7 10
+ example 9012345678
+ pattern (?:8(?:4[2-5]|7[0-3])|9(?:[01]\d|8[2-49]))\d{7}|845464\d
+range personalNumber
+ lengths 10
+ example 7012345678
+ pattern 70\d{8}
+range voip
+ lengths 10
+ example 5612345678
+ pattern 56\d{8}
+range uan
+ lengths 10
+ example 5512345678
+ pattern (?:3[0347]|55)\d{8}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textGD [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Grenada
+region GD
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+nationalPrefixForParsing ([2-9]\d{6})$|1
+nationalPrefixTransformRule 473$1
+leadingDigits 473
+mobilePortable
+range general
+ lengths 10
+ localLengths 7
+ pattern (?:473|[58]\d\d|900)\d{7}
+range fixedLine
+ localLengths 7
+ example 4732691234
+ pattern 473(?:2(?:3[0-2]|69)|3(?:2[89]|86)|4(?:[06]8|3[5-9]|4[0-4]|5[59]|73|90)|63[68]|7(?:58|84)|800|938)\d{4}
+range mobile
+ localLengths 7
+ example 4734031234
+ pattern 473(?:4(?:0[2-79]|1[04-9]|2[0-5]|49|5[6-8])|5(?:2[01]|3[3-8])|901)\d{4}
+range tollFree
+ example 8002123456
+ pattern 8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002123456
+ pattern 900[2-9]\d{6}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textGE [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Georgia
+region GE
+countryCode 995
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 70
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 32
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [57]
+format (\d{3})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [348]
+ nationalPrefixRule 0$1
+range general
+ lengths 9
+ localLengths 6 7
+ pattern (?:[3-57]\d\d|800)\d{6}
+range noInternationalDialling
+ pattern 70[67]\d{6}
+range fixedLine
+ localLengths 6 7
+ example 322123456
+ pattern (?:3(?:[256]\d|4[124-9]|7[0-4])|4(?:1\d|2[2-7]|3[1-79]|4[2-8]|7[239]|9[1-7]))\d{6}
+range mobile
+ example 555123456
+ pattern 5(?:(?:(?:0555|1(?:[17]77|555))[5-9]|757(?:7[7-9]|8[01]))\d|22252[0-4])\d\d|5(?:0(?:0(?:1[09]|70)|505)|1(?:0[01]0|1(?:07|33|51))|2(?:0[02]0|2[25]2)|3(?:0[03]0|3[35]3)|4(?:0[04]0|411)|5222|9000)[0-4]\d{3}|(?:5(?:0(?:0(?:0\d|1[125-8]|2[02]|3[0-6]|4[04]|5[05]|77|8[0-58]|9[09])|(?:[14]\d|77)\d|22[02]|888)|1(?:1(?:[03][01]|[124]\d|5[02-6]|7[0-6])|4\d\d)|2(?:228|555)|3555|4(?:4(?:[02-9]\d|14)|555)|5(?:[0157-9]\d\d|200|333|4(?:44|55))|6[89]\d\d|7(?:(?:[0147-9]\d|22)\d|5(?:00|[57]5))|8(?:0(?:[018]\d|2[0-4])|5(?:55|8[89])|8(?:55|88))|9(?:090|[1-35-9]\d\d))|790\d\d)\d{4}
+range tollFree
+ example 800123456
+ pattern 800\d{6}
+range voip
+ example 706123456
+ pattern 70[67]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textGF [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name French Guiana
+region GF
+countryCode 594
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{3})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [5-7]|80[6-9]|9[47]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [89]
+ nationalPrefixRule 0$1
+range general
+ lengths 9
+ pattern (?:694\d|7093)\d{5}|(?:59|[89]\d)\d{7}
+range fixedLine
+ example 594101234
+ pattern (?:59(?:4(?:[02-49]\d|1[0-5]|5[6-9]|6[0-3]|80)|88\d)|80[6-9]\d\d)\d{4}
+range mobile
+ example 694201234
+ pattern (?:694(?:[0-249]\d|3[0-8])|7093[0-3])\d{4}
+range tollFree
+ example 800012345
+ pattern 80[0-5]\d{6}
+range premiumRate
+ example 890123456
+ pattern 8[129]\d{7}
+range voip
+ example 976012345
+ pattern 9(?:(?:396|76\d)\d|476[0-6])\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textGG [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Guernsey
+region GG
+countryCode 44
+internationalPrefix 00
+nationalPrefix 0
+nationalPrefixForParsing ([25-9]\d{5})$|0|180020
+nationalPrefixTransformRule 1481$1
+range general
+ lengths 7 9 10
+ localLengths 6
+ pattern (?:1481|[357-9]\d{3})\d{6}|8\d{6}(?:\d{2})?
+range fixedLine
+ lengths 10
+ localLengths 6
+ example 1481256789
+ pattern 1481[25-9]\d{5}
+range mobile
+ lengths 10
+ example 7781123456
+ pattern 7(?:(?:781|839)\d|911[17])\d{5}
+range pager
+ lengths 10
+ example 7640123456
+ pattern 76(?:464|652)\d{5}|76(?:0[0-28]|2[356]|34|4[01347]|5[49]|6[0-369]|77|8[14]|9[139])\d{6}
+range tollFree
+ example 8001234567
+ pattern 80[08]\d{7}|800\d{6}|8001111
+range premiumRate
+ lengths 7 10
+ example 9012345678
+ pattern (?:8(?:4[2-5]|7[0-3])|9(?:[01]\d|8[0-3]))\d{7}|845464\d
+range personalNumber
+ lengths 10
+ example 7012345678
+ pattern 70\d{8}
+range voip
+ lengths 10
+ example 5612345678
+ pattern 56\d{8}
+range uan
+ lengths 10
+ example 5512345678
+ pattern (?:3[0347]|55)\d{8}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textGH [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Ghana
+region GH
+countryCode 233
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{3})(\d{4})
+ template $1 $2
+ internationalTemplate NA
+ leadingDigits [236-9]
+format (\d{3})(\d{5})
+ template $1 $2
+ leadingDigits 8
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [2358]
+ nationalPrefixRule 0$1
+range general
+ lengths 8 9
+ localLengths 7
+ pattern [235]\d{8}|800\d{5,6}
+range noInternationalDialling
+ pattern 800\d{5,6}
+range fixedLine
+ lengths 9
+ localLengths 7
+ example 302345678
+ pattern 3(?:181[0-5]|285[0-7]|3810)\d{4}|3(?:0(?:[237-9]\d|60)|[167](?:2[0-6]|7\d|80)|2(?:2[0-5]|7\d|8[0-4])|3(?:2[0-3]|7\d|80)|4(?:2[013-9]|3[01]|7\d|80)|5(?:2[0-7]|7\d|80)|8(?:2[0-2]|7\d|80)|9(?:[28]0|7\d))\d{5}
+range mobile
+ lengths 9
+ example 231234567
+ pattern (?:2(?:[0346-9]\d|5[67])|5(?:[03-7]\d|9[1-9]))\d{6}
+range tollFree
+ example 80012345
+ pattern 800\d{5,6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textGI [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Gibraltar
+region GI
+countryCode 350
+internationalPrefix 00
+mobilePortable
+format (\d{3})(\d{5})
+ template $1 $2
+ leadingDigits 2
+range general
+ lengths 8
+ pattern (?:[25]\d|60)\d{6}
+range fixedLine
+ example 20012345
+ pattern 2190[0-2]\d{3}|2(?:0(?:[02]\d|3[01])|16[24-9]|2[2-5]\d)\d{4}
+range mobile
+ example 57123456
+ pattern 5251[0-4]\d{3}|(?:5(?:[146-8]\d\d|250)|60(?:1[01]|6\d))\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textGL [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Greenland
+region GL
+countryCode 299
+internationalPrefix 00
+format (\d{2})(\d{2})(\d{2})
+ template $1 $2 $3
+ leadingDigits 19|[2-9]
+range general
+ lengths 6
+ pattern (?:19|[2-689]\d|70)\d{4}
+range fixedLine
+ example 321000
+ pattern (?:19|3[1-7]|[68][1-9]|70|9\d)\d{4}
+range mobile
+ example 221234
+ pattern [245]\d{5}
+range tollFree
+ example 801234
+ pattern 80\d{4}
+range voip
+ example 381234
+ pattern 3[89]\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textGM [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Gambia
+region GM
+countryCode 220
+internationalPrefix 00
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits [235-9]|4(?:[0-35]|4[16-9])
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [48]
+range general
+ lengths 7 9
+ pattern [48]\d{8}|[2-9]\d{6}
+range fixedLine
+ example 5661234
+ pattern (?:4(?:[23]\d\d|4(?:1[024679]|(?:4(?:[237-9]\d|4[14-9])|8[0-389]\d)\d|5(?:5(?:3\d|4[0-7])|[67]\d\d)))|5(?:5(?:3\d|4[0-7])|6[67]\d|7(?:1[04]|2[035]|3[58]|48))|8[0-389]\d\d)\d{3}|44[6-9]\d{4}
+range mobile
+ example 3012345
+ pattern (?:(?:[23679]\d|4[015]|8(?:(?:3[35]|6[68]|99)\d|7(?:[27]\d|4[015])))\d|5(?:[0-489]\d|56))\d{4}|8[4-7]\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textGN [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Guinea
+region GN
+countryCode 224
+internationalPrefix 00
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 3
+format (\d{3})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [67]
+range general
+ lengths 8 9
+ pattern 722\d{6}|(?:3|6\d)\d{7}
+range fixedLine
+ lengths 8
+ example 30241234
+ pattern 3(?:0(?:24|3[12]|4[1-35-7]|5[13]|6[189]|[78]1|9[1478])|1\d\d)\d{4}
+range mobile
+ lengths 9
+ example 601123456
+ pattern 6[0-356]\d{7}
+range voip
+ lengths 9
+ example 722123456
+ pattern 722\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textGP [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Guadeloupe
+region GP
+countryCode 590
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{3})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [5-79]|80[6-9]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 8
+ nationalPrefixRule 0$1
+range general
+ lengths 9
+ pattern 7090\d{5}|(?:[56]9|[89]\d)\d{7}
+range fixedLine
+ example 590201234
+ pattern (?:59(?:0(?:[0-589]\d|6[0-689]|7[07-9])|87\d)|80[6-9]\d\d)\d{4}
+range mobile
+ example 690001234
+ pattern (?:69(?:0\d\d|1(?:2[2-9]|3[0-5]))|7090[0-4])\d{4}
+range tollFree
+ example 800012345
+ pattern 80[0-5]\d{6}
+range premiumRate
+ example 810123456
+ pattern 8[129]\d{7}
+range voip
+ example 976012345
+ pattern 9(?:(?:39[5-7]|76[018])\d|475[0-6])\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textGQ [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Equatorial Guinea
+region GQ
+countryCode 240
+internationalPrefix 00
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [235]
+format (\d{3})(\d{6})
+ template $1 $2
+ leadingDigits [89]
+range general
+ lengths 9
+ pattern 222\d{6}|(?:3\d|55|[89]0)\d{7}
+range fixedLine
+ example 333091234
+ pattern 33[0-24-9]\d[46]\d{4}|3(?:33|5\d)\d[7-9]\d{4}
+range mobile
+ example 222123456
+ pattern (?:222|55\d)\d{6}
+range tollFree
+ example 800123456
+ pattern 80\d[1-9]\d{5}
+range premiumRate
+ example 900123456
+ pattern 90\d[1-9]\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textGR [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Greece
+region GR
+countryCode 30
+internationalPrefix 00
+mobilePortable
+format (\d{2})(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits 21|7
+format (\d{4})(\d{6})
+ template $1 $2
+ leadingDigits 2(?:2|3[2-57-9]|4[2-469]|5[2-59]|6[2-9]|7[2-69]|8[2-49])|5
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [2689]
+format (\d{3})(\d{3,4})(\d{5})
+ template $1 $2 $3
+ leadingDigits 8
+range general
+ lengths 10 11 12
+ pattern 5005000\d{3}|8\d{9,11}|(?:[269]\d|70)\d{8}
+range fixedLine
+ lengths 10
+ example 2123456789
+ pattern 2(?:1\d\d|2(?:2[1-46-9]|[36][1-8]|4[1-7]|5[1-4]|7[1-5]|[89][1-9])|3(?:1\d|2[1-57]|[35][1-3]|4[13]|7[1-7]|8[124-6]|9[1-79])|4(?:1\d|2[1-8]|3[1-4]|4[13-5]|6[1-578]|9[1-5])|5(?:1\d|[29][1-4]|3[1-5]|4[124]|5[1-6])|6(?:1\d|[269][1-6]|3[1245]|4[1-7]|5[13-9]|7[14]|8[1-5])|7(?:1\d|2[1-5]|3[1-6]|4[1-7]|5[1-57]|6[135]|9[125-7])|8(?:1\d|2[1-5]|[34][1-4]|9[1-57]))\d{6}
+range mobile
+ lengths 10
+ example 6912345678
+ pattern 68[57-9]\d{7}|(?:69|94)\d{8}
+range tollFree
+ example 8001234567
+ pattern 800\d{7,9}
+range premiumRate
+ lengths 10
+ example 9091234567
+ pattern 90[19]\d{7}
+range sharedCost
+ lengths 10
+ example 8011234567
+ pattern 8(?:0[16]|12|[27]5|50)\d{7}
+range personalNumber
+ lengths 10
+ example 7012345678
+ pattern 70\d{8}
+range uan
+ lengths 10
+ example 5005000123
+ pattern 5005000\d{3}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textGT [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Guatemala
+region GT
+countryCode 502
+internationalPrefix 00
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits [2-8]
+format (\d{4})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 1
+range general
+ lengths 8 11
+ pattern 80\d{6}|(?:1\d{3}|[2-7])\d{7}
+range fixedLine
+ lengths 8
+ example 22456789
+ pattern [267][2-9]\d{6}
+range mobile
+ lengths 8
+ example 51234567
+ pattern (?:[3-5]\d\d|80[0-4])\d{5}
+range tollFree
+ lengths 11
+ example 18001112222
+ pattern 18[01]\d{8}
+range premiumRate
+ lengths 11
+ example 19001112222
+ pattern 19\d{9}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textGU [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Guam
+region GU
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+nationalPrefixForParsing ([2-9]\d{6})$|1
+nationalPrefixTransformRule 671$1
+leadingDigits 671
+range general
+ lengths 10
+ localLengths 7
+ pattern (?:[58]\d\d|671|900)\d{7}
+range fixedLine
+ localLengths 7
+ example 6713001234
+ pattern 671(?:2\d\d|3(?:00|3[39]|4[349]|55|6[26])|4(?:00|56|7[1-9]|8[02-9])|5(?:55|6[2-5]|88)|6(?:3[2-578]|4[24-9]|5[34]|78|8[235-9])|7(?:[0479]7|2[0167]|3[45]|8[7-9])|8(?:[2-57-9]8|6[478])|9(?:2[29]|6[79]|7[1279]|8[7-9]|9[16-9]))\d{4}
+range mobile
+ localLengths 7
+ example 6713001234
+ pattern 671(?:2\d\d|3(?:00|3[39]|4[349]|55|6[26])|4(?:00|56|7[1-9]|8[02-9])|5(?:55|6[2-5]|88)|6(?:3[2-578]|4[24-9]|5[34]|78|8[235-9])|7(?:[0479]7|2[0167]|3[45]|8[7-9])|8(?:[2-57-9]8|6[478])|9(?:2[29]|6[79]|7[1279]|8[7-9]|9[16-9]))\d{4}
+range tollFree
+ example 8002123456
+ pattern 8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002123456
+ pattern 900[2-9]\d{6}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textGW [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Guinea-Bissau
+region GW
+countryCode 245
+internationalPrefix 00
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits 40
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [49]
+range general
+ lengths 7 9
+ pattern [49]\d{8}|4\d{6}
+range fixedLine
+ lengths 9
+ example 443201234
+ pattern 443\d{6}
+range mobile
+ lengths 9
+ example 955012345
+ pattern 9(?:5\d|6[569]|77)\d{6}
+range voip
+ lengths 7
+ example 4012345
+ pattern 40\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textGY [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Guyana
+region GY
+countryCode 592
+internationalPrefix 001
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits [2-9]
+range general
+ lengths 7
+ pattern (?:[2-8]\d{3}|9008)\d{3}
+range fixedLine
+ example 2201234
+ pattern (?:2(?:1[6-9]|2[0-35-9]|3[1-4]|5[3-9]|6\d|7[0-79])|3(?:2[25-9]|3\d)|4(?:4[0-24]|5[56])|5(?:0[0-6]|1[0-256])|77[1-57])\d{4}
+range mobile
+ example 6091234
+ pattern (?:6\d\d|7(?:[0-6]\d|7[089]|8[016-9]))\d{4}
+range tollFree
+ example 2891234
+ pattern (?:289|8(?:00|6[28]|88|99))\d{4}
+range premiumRate
+ example 9008123
+ pattern 9008\d{3}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textHK [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Hong Kong
+region HK
+countryCode 852
+internationalPrefix 00(?:30|5[09]|[126-9]?)
+preferredInternationalPrefix 00
+mobilePortable
+format (\d{3})(\d{2,5})
+ template $1 $2
+ leadingDigits 900
+ leadingDigits 9003
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits [2-7]|8[1-4]|9(?:0[1-9]|[1-8])
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 8
+format (\d{3})(\d{2})(\d{3})(\d{3})
+ template $1 $2 $3 $4
+ leadingDigits 9
+range general
+ lengths 5 6 7 8 9 11
+ pattern 8[0-46-9]\d{6,7}|9\d{4,7}|(?:[2-7]|9\d{3})\d{7}
+range fixedLine
+ lengths 8
+ example 21234567
+ pattern (?:2(?:[13-9]\d|2[013-9])\d|3(?:(?:[1569][0-24-9]|4[0-246-9]|7[0-24-69])\d|8(?:4[0-8]|[579]\d|6[0-5]))|58(?:0[1-9]|1[2-9]))\d{4}
+range mobile
+ lengths 8
+ example 51234567
+ pattern (?:4(?:0(?:6[0-3]|9[3-6])|24[3-6]|44[0-35-9]|6(?:4[0-57-9]|6[0-6])|7(?:4[0-48]|6[0-5]))|5(?:25[3-7]|35[4-8]|73[0-6]|95[0-8])|6(?:26[013-8]|(?:66|78)[0-5])|7(?:0(?:7[1-8]|8[0-8])|10[1-4])|84(?:4[0-2]|5[01]|8[0-35-9])|9(?:29[013-9]|39[014-9]|59[0-467]|899))\d{4}|(?:4(?:4[0-35-9]|6[0-357-9]|7[0-35])|5(?:[1-59][0-46-9]|6[0-4689]|7[0-246-9])|6(?:0[1-9]|[13-59]\d|[268][0-57-9]|7[0-79])|70[1-59]|84[0-39]|9(?:0[1-9]|1[02-9]|[2358][0-8]|[467]\d))\d{5}
+range pager
+ lengths 8
+ example 71123456
+ pattern 7(?:1(?:0[08]|1[0-3679]|3[013]|69|9[0136])|2(?:[02389]\d|1[18]|7[27-9])|3(?:[0-38]\d|7[0-369]|9[2357-9])|47\d|5(?:[178]\d|5[0-5])|6(?:0[0-7]|2[236-9]|[35]\d)|7(?:[27]\d|8[7-9])|8(?:[23689]\d|7[1-9])|9(?:[025]\d|6[0-246-8]|7[0-36-9]|8[238]))\d{4}
+range tollFree
+ lengths 9
+ example 800123456
+ pattern 800\d{6}
+range premiumRate
+ lengths 5 6 7 8 11
+ example 90012345678
+ pattern 900(?:[0-24-9]\d{7}|3\d{1,4})
+range personalNumber
+ lengths 8
+ example 81123456
+ pattern 8(?:1[0-4679]\d|2(?:[0-36]\d|7[0-4])|3(?:[034]\d|2[09]|70))\d{4}
+range uan
+ lengths 8
+ example 30161234
+ pattern 30(?:0[1-9]|[15-7]\d|2[047]|89)\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textHN [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Honduras
+region HN
+countryCode 504
+internationalPrefix 00
+format (\d{4})(\d{4})
+ template $1-$2
+ leadingDigits [237-9]
+format (\d{3})(\d{4})(\d{4})
+ template $1 $2 $3
+ internationalTemplate NA
+ leadingDigits 8
+range general
+ lengths 8 11
+ pattern 8\d{10}|[237-9]\d{7}
+range noInternationalDialling
+ lengths 11
+ pattern 8002\d{7}
+range fixedLine
+ lengths 8
+ example 22123456
+ pattern 2(?:2(?:0[0-59]|1[1-9]|[23]\d|4[02-8]|5[57]|6[2458]|7[0135689]|8[01346-9]|9[0-2])|4(?:0[578]|2[3-59]|3[13-9]|4[0-68]|5[1-3589]|80)|5(?:0[2357-9]|1[1-6]|4[03-58]|5\d|6[014-69]|7[04]|80)|6(?:[056]\d|17|2[067]|3[047]|4[0-378]|[78][0-8]|9[01])|7(?:0[5-79]|2[01]|58|6[46-9]|7[02-9]|8[034]|91)|8(?:79|8[0-357-9]|9[1-57-9]))\d{4}
+range mobile
+ lengths 8
+ example 91234567
+ pattern [37-9]\d{7}
+range tollFree
+ lengths 11
+ example 80021234567
+ pattern 8002\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textHR [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Croatia
+region HR
+countryCode 385
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{2})(\d{2})(\d{3})
+ template $1 $2 $3
+ leadingDigits 6[01]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2})(\d{2,3})
+ template $1 $2 $3
+ leadingDigits 8
+ nationalPrefixRule 0$1
+format (\d)(\d{4})(\d{3})
+ template $1 $2 $3
+ leadingDigits 1
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits 6|7[245]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits 9
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits [2-57]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 8
+ nationalPrefixRule 0$1
+range general
+ lengths 7 8 9
+ localLengths 6
+ pattern [2-69]\d{8}|80\d{5,7}|[1-79]\d{7}|6\d{6}
+range fixedLine
+ lengths 8 9
+ localLengths 6 7
+ example 12345678
+ pattern 1\d{7}|(?:2[0-3]|3[1-5]|4[02-47-9]|5[1-3])\d{6,7}
+range mobile
+ lengths 8 9
+ example 921234567
+ pattern 9(?:(?:0[1-9]|[12589]\d)\d\d|7(?:[0679]\d\d|5(?:[01]\d|44|55|77|9[5-79])))\d{4}|98\d{6}
+range tollFree
+ example 800123456
+ pattern 80\d{5,7}
+range premiumRate
+ lengths 7 8
+ example 6001234
+ pattern 6[01459]\d{6}|6[01]\d{5}
+range personalNumber
+ lengths 8
+ example 74123456
+ pattern 7[45]\d{6}
+range uan
+ lengths 8 9
+ example 62123456
+ pattern 62\d{6,7}|72\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textHT [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Haiti
+region HT
+countryCode 509
+internationalPrefix 00
+format (\d{2})(\d{2})(\d{4})
+ template $1 $2 $3
+ leadingDigits [2-589]
+range general
+ lengths 8
+ pattern [2-589]\d{7}
+range fixedLine
+ example 22453300
+ pattern 2(?:2\d|5[1-5]|81|9[149])\d{5}
+range mobile
+ example 34101234
+ pattern (?:[34]\d|5[568])\d{6}
+range tollFree
+ example 80012345
+ pattern 8\d{7}
+range voip
+ example 98901234
+ pattern 9(?:[67][0-4]|8[0-3589]|9\d)\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textHU [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Hungary
+region HU
+countryCode 36
+internationalPrefix 00
+nationalPrefix 06
+mobilePortable
+format (\d)(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 1
+ nationalPrefixRule (06 $1)
+format (\d{2})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [27][2-9]|3[2-7]|4[24-9]|5[2-79]|6|8[2-57-9]|9[2-69]
+ nationalPrefixRule (06 $1)
+format (\d{2})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits [2-9]
+ nationalPrefixRule 06 $1
+range general
+ lengths 8 9
+ localLengths 6 7
+ pattern [235-7]\d{8}|[1-9]\d{7}
+range noInternationalDialling
+ pattern (?:[48]0\d|680[29])\d{5}
+range fixedLine
+ lengths 8
+ localLengths 6 7
+ example 12345678
+ pattern (?:1\d|[27][2-9]|3[2-7]|4[24-9]|5[2-79]|6[23689]|8[2-57-9]|9[2-69])\d{6}
+range mobile
+ lengths 9
+ example 201234567
+ pattern (?:[257]0|3[01])\d{7}
+range tollFree
+ example 80123456
+ pattern (?:[48]0\d|680[29])\d{5}
+range premiumRate
+ lengths 8
+ example 90123456
+ pattern 9[01]\d{6}
+range voip
+ lengths 9
+ example 211234567
+ pattern 21\d{7}
+range uan
+ lengths 9
+ example 381234567
+ pattern 38\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textID [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Indonesia
+region ID
+countryCode 62
+internationalPrefix 00[89]
+nationalPrefix 0
+format (\d)(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 15
+format (\d{2})(\d{5,9})
+ template $1 $2
+ leadingDigits 2[124]|[36]1
+ nationalPrefixRule (0$1)
+format (\d{3})(\d{5,7})
+ template $1 $2
+ leadingDigits 800
+ nationalPrefixRule 0$1
+format (\d{3})(\d{5,8})
+ template $1 $2
+ leadingDigits [2-79]
+ nationalPrefixRule (0$1)
+format (\d{3})(\d{3,4})(\d{3})
+ template $1-$2-$3
+ leadingDigits 8[1-35-9]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{6,8})
+ template $1 $2
+ leadingDigits 1
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 804
+ nationalPrefixRule 0$1
+format (\d{3})(\d)(\d{3})(\d{3})
+ template $1 $2 $3 $4
+ leadingDigits 80
+ nationalPrefixRule 0$1
+format (\d{3})(\d{4})(\d{4,5})
+ template $1-$2-$3
+ leadingDigits 8
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3})(\d{2,8})
+ template $1 $2 $3 $4
+ internationalTemplate NA
+ leadingDigits 001
+format (\d{2})(\d{4})(\d{3})(\d{4})
+ template $1 $2 $3 $4
+ internationalTemplate NA
+ leadingDigits 0
+range general
+ lengths 7 8 9 10 11 12 13 14 15 16 17
+ localLengths 5 6
+ pattern 00[1-9]\d{9,14}|(?:[1-36]|8\d{5})\d{6}|00\d{9}|[1-9]\d{8,10}|[2-9]\d{7}
+range noInternationalDialling
+ lengths 10 11 12 13 14 15 16 17
+ pattern 001803\d{5,11}|(?:007803\d|8071)\d{6}
+range fixedLine
+ lengths 7 8 9 10 11
+ localLengths 5 6
+ example 218350123
+ pattern 2[124]\d{7,8}|619\d{8}|2(?:1(?:14|500)|2\d{3})\d{3}|61\d{5,8}|(?:2(?:[35][1-4]|6[0-8]|7[1-6]|8\d|9[1-8])|3(?:1|[25][1-8]|3[1-68]|4[1-3]|6[1-3568]|7[0-469]|8\d)|4(?:0[1-589]|1[01347-9]|2[0-36-8]|3[0-24-68]|43|5[1-378]|6[1-5]|7[134]|8[1245])|5(?:1[1-35-9]|2[25-8]|3[124-9]|4[1-3589]|5[1-46]|6[1-8])|6(?:[25]\d|3[1-69]|4[1-6])|7(?:02|[125][1-9]|[36]\d|4[1-8]|7[0-36-9])|9(?:0[12]|1[013-8]|2[0-479]|5[125-8]|6[23679]|7[159]|8[01346]))\d{5,8}
+range mobile
+ lengths 9 10 11 12
+ example 812345678
+ pattern 8[1-35-9]\d{7,10}
+range tollFree
+ lengths 8 9 10 11 12 13 14 15 16 17
+ example 8001234567
+ pattern 00(?:1803\d{5,11}|7803\d{7})|(?:177\d|800)\d{5,7}
+range premiumRate
+ lengths 10
+ example 8091234567
+ pattern 809\d{7}
+range sharedCost
+ lengths 10
+ example 8041234567
+ pattern 804\d{7}
+range uan
+ lengths 7 10
+ example 8071123456
+ pattern (?:1500|8071\d{3})\d{3}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textIE [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Ireland
+region IE
+countryCode 353
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{2})(\d{5})
+ template $1 $2
+ leadingDigits 2[24-9]|47|58|6[237-9]|9[35-9]
+ nationalPrefixRule (0$1)
+format (\d{3})(\d{5})
+ template $1 $2
+ leadingDigits [45]0
+ nationalPrefixRule (0$1)
+format (\d)(\d{3,4})(\d{4})
+ template $1 $2 $3
+ leadingDigits 1
+ nationalPrefixRule (0$1)
+format (\d{2})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits [2569]|4[1-69]|7[14]
+ nationalPrefixRule (0$1)
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 70|81
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [78]
+ nationalPrefixRule 0$1
+format (\d{4})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 1
+format (\d{2})(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits 4
+ nationalPrefixRule (0$1)
+format (\d{2})(\d)(\d{3})(\d{4})
+ template $1 $2 $3 $4
+ leadingDigits 8
+ nationalPrefixRule 0$1
+range general
+ lengths 7 8 9 10
+ localLengths 5 6
+ pattern (?:1\d|[2569])\d{6,8}|4\d{6,9}|7\d{8}|8\d{8,9}
+range noInternationalDialling
+ lengths 10
+ pattern 18[59]0\d{6}
+range fixedLine
+ localLengths 5 6
+ example 2212345
+ pattern (?:1\d|21)\d{6,7}|(?:2[24-9]|4(?:0[24]|5\d|7)|5(?:0[45]|1\d|8)|6(?:1\d|[237-9])|9(?:1\d|[35-9]))\d{5}|(?:23|4(?:[1-469]|8\d)|5[23679]|6[4-6]|7[14]|9[04])\d{7}
+range mobile
+ lengths 9
+ example 850123456
+ pattern 8(?:22|[35-9]\d)\d{6}
+range tollFree
+ lengths 10
+ example 1800123456
+ pattern 1800\d{6}
+range premiumRate
+ lengths 10
+ example 1520123456
+ pattern 15(?:1[2-8]|[2-8]0|9[089])\d{6}
+range sharedCost
+ lengths 10
+ example 1850123456
+ pattern 18[59]0\d{6}
+range personalNumber
+ lengths 9
+ example 700123456
+ pattern 700\d{6}
+range voip
+ lengths 9
+ example 761234567
+ pattern 76\d{7}
+range uan
+ lengths 9
+ example 818123456
+ pattern 818\d{6}
+range voicemail
+ lengths 10
+ example 8551234567
+ pattern 88210[1-9]\d{4}|8(?:[35-79]5\d\d|8(?:[013-9]\d\d|2(?:[01][1-9]|[2-9]\d)))\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textIL [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Israel
+region IL
+countryCode 972
+internationalPrefix 0(?:0|1(?:05|[2-9]))
+nationalPrefix 0
+mobilePortable
+format (\d{4})(\d{3})
+ template $1-$2
+ leadingDigits 125
+format (\d{4})(\d{2})(\d{2})
+ template $1-$2-$3
+ leadingDigits 121
+format (\d)(\d{3})(\d{4})
+ template $1-$2-$3
+ leadingDigits [2-489]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{4})
+ template $1-$2-$3
+ leadingDigits [57]
+ nationalPrefixRule 0$1
+format (\d{4})(\d{3})(\d{3})
+ template $1-$2-$3
+ leadingDigits 12
+format (\d{4})(\d{6})
+ template $1-$2
+ leadingDigits 159
+format (\d)(\d{3})(\d{3})(\d{3})
+ template $1-$2-$3-$4
+ leadingDigits 1[7-9]
+format (\d{3})(\d{1,2})(\d{3})(\d{4})
+ template $1-$2 $3-$4
+ leadingDigits 15
+range general
+ lengths 7 8 9 10 11 12
+ pattern 1\d{6}(?:\d{3,5})?|[57]\d{8}|[1-489]\d{7}
+range noInternationalDialling
+ lengths 10
+ pattern 1700\d{6}
+range fixedLine
+ lengths 8 11 12
+ localLengths 7
+ example 21234567
+ pattern 153\d{8,9}|29[1-9]\d{5}|(?:2[0-8]|[3489]\d)\d{6}
+range mobile
+ lengths 9
+ example 502345678
+ pattern 55(?:4(?:0[0-4]|10|6[015-9])|57[0-289]|8[06][0-2])\d{4}|5(?:(?:[0-2][02-9]|[36]\d|[49][2-9]|8[3-7])\d|5(?:01|2\d|3[0-3]|4[3-5]|5[0-25689]|6[6-8]|7[0-267]|8[7-9]|9[1-9]))\d{5}
+range tollFree
+ lengths 7 10
+ example 1800123456
+ pattern 1(?:255|80[019]\d{3})\d{3}
+range premiumRate
+ lengths 8 10
+ example 1919123456
+ pattern 1212\d{4}|1(?:200|9(?:0[0-2]|19|9\d))\d{6}
+range sharedCost
+ lengths 10
+ example 1700123456
+ pattern 1700\d{6}
+range voip
+ lengths 9
+ example 771234567
+ pattern 7(?:280[01]|38(?:[05]\d|8[0-358])|8(?:33|55|77|81)\d)\d{4}|7(?:18|2[23]|3[237]|47|6[258]|7\d|82|9[2-9])\d{6}
+range uan
+ lengths 10
+ example 1599123456
+ pattern 1599\d{6}
+range voicemail
+ lengths 11 12
+ example 15112340000
+ pattern 151\d{8,9}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textIM [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Isle of Man
+region IM
+countryCode 44
+internationalPrefix 00
+nationalPrefix 0
+nationalPrefixForParsing ([25-8]\d{5})$|0|180020
+nationalPrefixTransformRule 1624$1
+range general
+ lengths 10
+ localLengths 6
+ pattern 1624\d{6}|(?:[3578]\d|90)\d{8}
+range fixedLine
+ localLengths 6
+ example 1624756789
+ pattern 1624(?:230|[5-8]\d\d)\d{3}
+range mobile
+ example 7924123456
+ pattern 76245[06]\d{4}|7(?:4576|[59]24\d|62(?:0\d|4[0-4689]))\d{5}
+range tollFree
+ example 8081624567
+ pattern 808162\d{4}
+range premiumRate
+ example 9016247890
+ pattern 8(?:440[49]06|72299\d)\d{3}|(?:8(?:45|70)|90[0167])624\d{4}
+range personalNumber
+ example 7012345678
+ pattern 70\d{8}
+range voip
+ example 5612345678
+ pattern 56\d{8}
+range uan
+ example 5512345678
+ pattern 3440[49]06\d{3}|(?:3(?:08162|3\d{4}|45624|7(?:0624|2299))|55\d{4})\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textIN [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name India
+region IN
+countryCode 91
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{7})
+ template $1
+ internationalTemplate NA
+ leadingDigits 575
+format (\d{8})
+ template $1
+ leadingDigits 5(?:0|2[23]|3[03]|[67]1|88)
+ leadingDigits 5(?:0|2(?:21|3)|3(?:0|3[23])|616|717|888)
+ leadingDigits 5(?:0|2(?:21|3)|3(?:0|3[23])|616|717|8888)
+ nationalPrefixOptional
+format (\d{4})(\d{4,5})
+ template $1 $2
+ leadingDigits 180
+ leadingDigits 1800
+ nationalPrefixOptional
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 140
+ nationalPrefixOptional
+format (\d{2})(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits 11|2[02]|33|4[04]|79[1-5]|80[2-46]
+ leadingDigits 11|2[02]|33|4[04]|79[1-5]|80(?:[2-4]|6[0-589])
+ leadingDigits 11|2[02]|33|4[04]|79(?:[1245]|3(?:[02-9]|1[0-24-9]))|80(?:[2-4]|6[0-589])
+ nationalPrefixRule 0$1
+ nationalPrefixOptional
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 1(?:2[0-249]|3[0-25]|4[145]|[68]|7[1257])|2(?:1[257]|3[013]|4[01]|5[0137]|6[0158]|78|8[1568])|3(?:26|4[1-3]|5[34]|6[01489]|7[02-46]|8[159])|4(?:1[36]|2[1-47]|5[12]|6[0-26-9]|7[0-24-9]|8[013-57]|9[014-7])|5(?:1[025]|22|[36][25]|4[28]|5[12]|[78]1)|6(?:12|[2-4]1|5[17]|6[13]|80)|7(?:12|3[134]|61|88)|8(?:16|2[014]|3[126]|6[136]|7[078]|8[34]|91)|(?:43|59|75)[15]|(?:1[59]|29|67)[14]
+ leadingDigits 1(?:2[0-24]|3[0-25]|4[145]|[59][14]|6[1-9]|7[1257]|8[1-57-9])|2(?:1[257]|3[013]|4[01]|5[0137]|6[058]|78|8[1568]|9[14])|3(?:26|4[1-3]|5[34]|6[01489]|7[02-46]|8[159])|4(?:1[36]|2[1-47]|3[15]|5[12]|6[0-26-9]|7[0-24-9]|8[013-57]|9[014-7])|5(?:1[025]|22|[36][25]|4[28]|[578]1|9[15])|674|7(?:(?:3[34]|5[15])[2-6]|61[346]|88[0-8])|8(?:70[2-6]|84[235-7]|91[3-7])|(?:1(?:29|60|8[06])|261|552|6(?:12|[2-47]1|5[17]|6[13]|80)|7(?:12|31)|8(?:16|2[014]|3[126]|6[136]|7[78]|83))[2-7]
+ leadingDigits 1(?:2[0-24]|3[0-25]|4[145]|[59][14]|6[1-9]|7[1257]|8[1-57-9])|2(?:1[257]|3[013]|4[01]|5[0137]|6[058]|78|8[1568]|9[14])|3(?:26|4[1-3]|5[34]|6[01489]|7[02-46]|8[159])|4(?:1[36]|2[1-47]|3[15]|5[12]|6[0-26-9]|7[0-24-9]|8[013-57]|9[014-7])|5(?:1[025]|22|[36][25]|4[28]|[578]1|9[15])|6(?:12(?:[2-6]|7[0-8])|74[2-7])|7(?:3171|5[15][2-6]|61[346]|88(?:[2-7]|82))|8(?:70[2-6]|84(?:[2356]|7[19])|91(?:[3-6]|7[19]))|73[134][2-6]|8(?:16|2[014]|3[126]|6[136]|7[78]|83)(?:[2-6]|7[19])|(?:1(?:29|60|8[06])|261|552|6(?:[2-4]1|5[17]|6[13]|7(?:1|4[0189])|80)|7(?:12|88[01]))[2-7]
+ nationalPrefixRule 0$1
+ nationalPrefixOptional
+format (\d{4})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 1(?:[2-479]|5[0235-9])|[2-5]|6(?:1[1358]|2[2457-9]|3[2-5]|4[235-7]|5[2-689]|6[24578]|7[235689]|8[1-6])|7(?:1[013-9]|3[129]|5[29]|6[02-5]|70)|807
+ leadingDigits 1(?:[2-479]|5[0235-9])|[2-5]|6(?:1[1358]|2(?:[2457]|84|95)|3(?:[2-4]|55)|4[235-7]|5[2-689]|6[24578]|7(?:[23569]|8[0-57-9])|8[1-6])|7(?:1(?:[013-8]|9[6-9])|3(?:17|2[0-49]|9[2-57])|5(?:2[1-3]|9[0-6])|6(?:0[5689]|2[5-9]|3[02-8]|4|5[0-367])|70[13-7])|807[19]
+ leadingDigits 1(?:[2-479]|5(?:[0236-9]|5[013-9]))|[2-5]|6(?:2(?:84|95)|355|8(?:28[235-7]|3))|73179|807(?:1|9[1-3])|(?:1552|6(?:(?:1[1358]|2[2457]|3[2-4]|4[235-7]|5[2-689]|6[24578])\d|7(?:[23569]\d|8[0-57-9])|8(?:[14-6]\d|2[0-79]))|7(?:1(?:[013-8]\d|9[6-9])|3(?:2[0-49]|9[2-57])|5(?:2[1-3]|9[0-6])|6(?:0[5689]|2[5-9]|3[02-8]|4\d|5[0-367])|70[13-7]))[2-7]
+ nationalPrefixRule 0$1
+ nationalPrefixOptional
+format (\d{5})(\d{5})
+ template $1 $2
+ leadingDigits 16|[6-9]
+ nationalPrefixRule 0$1
+ nationalPrefixOptional
+format (\d{4})(\d{2,4})(\d{4})
+ template $1 $2 $3
+ leadingDigits 18[06]
+ leadingDigits 18[06]0
+ nationalPrefixOptional
+format (\d{3})(\d{3})(\d{3})(\d{4})
+ template $1 $2 $3 $4
+ internationalTemplate NA
+ leadingDigits 0
+format (\d{4})(\d{3})(\d{3})(\d{3})
+ template $1 $2 $3 $4
+ leadingDigits 18
+ nationalPrefixOptional
+range general
+ lengths 8 9 10 11 12 13
+ localLengths 6 7
+ pattern (?:000800|[2-9]\d\d)\d{7}|1\d{7,12}
+range noInternationalDialling
+ pattern 1800\d{4,9}|(?:000800|18(?:03\d\d|6(?:0|[12]\d\d)))\d{7}
+range fixedLine
+ lengths 10
+ localLengths 6 7 8
+ example 7410410123
+ pattern (?:2717(?:[2-7]\d|95)|6828[235-7]\d)\d{4}|(?:170[24]|280[13468]|4(?:20[24]|72[2-8])|552[1-7])\d{6}|(?:271[0-689]|682[0-79]|782[0-6])[2-7]\d{5}|(?:2(?:[02][2-79]|90)|3(?:23|80)|683|79[1-5])\d{7}|(?:11|33|4[04]|80)[2-7]\d{7}|(?:342|674|788)(?:[0189][2-7]|[2-7]\d)\d{5}|(?:1(?:2[0-249]|3[0-25]|4[145]|[59][14]|6[014]|7[1257]|8[01346])|2(?:1[257]|3[013]|4[01]|5[0137]|6[0158]|78|8[1568]|9[14])|3(?:26|4[13]|5[34]|6[01489]|7[02-46]|8[159])|4(?:1[36]|2[1-47]|3[15]|5[12]|6[0-26-9]|7[014-9]|8[013-57]|9[014-7])|5(?:1[025]|22|[36][25]|4[28]|[578]1|9[15])|6(?:12|[2-47]1|5[17]|6[13]|80)|7(?:12|2[14]|3[134]|4[47]|5[15]|[67]1)|8(?:16|2[014]|3[126]|6[136]|7[078]|8[34]|91))[2-7]\d{6}|(?:1(?:2[35-8]|3[346-9]|4[236-9]|[59][0235-9]|6[235-9]|7[34689]|8[257-9])|2(?:1[134689]|3[24-8]|4[2-8]|5[25689]|6[2-4679]|7[3-79]|8[2-479]|9[235-9])|3(?:01|1[79]|2[1245]|4[5-8]|5[125689]|6[235-7]|7[157-9]|8[2-46-8])|4(?:1[14578]|2[5689]|3[2-467]|5[4-7]|6[35]|73|8[2689]|9[2389])|5(?:[16][146-9]|2[14-8]|3[1346]|4[14-69]|5[46]|7[2-4]|8[2-8]|9[246])|6(?:1[1358]|2[2457]|3[2-4]|4[235-7]|5[2-689]|6[24578]|7[235689]|8[14-6])|7(?:1[013-9]|2[0235-9]|3[2679]|4[1-35689]|5[2-46-9]|[67][02-9]|8[013-7]|90)|8(?:1[1357-9]|2[235-8]|3[03-57-9]|4[0-24-9]|5\d|6[2457-9]|7[1-6]|8[1256]|9[2-4]))\d[2-7]\d{5}
+range mobile
+ lengths 10
+ example 8123456789
+ pattern (?:6(?:1279|828[01489])|7(?:887[02-9]|9313)|8(?:079[04-9]|(?:84|91)7[02-8]))\d{5}|(?:160[01]|6(?:(?:12|[2-4]1|5[17]|6[13]|80)[0189]|7(?:1[0189]|86))|7(?:1(?:2[0189]|9[0-5])|3(?:2[5-8]|[34][017-9]|9[016-9])|5(?:[15][017-9]|2[04-9]|9[7-9])|6(?:0[0-47]|1[0-257-9]|2[0-4]|3[19]|5[4589])|70[0289]|88[089])|8(?:0(?:6[67]|7[02-8])|70[017-9]|84[01489]|91[0-289]))\d{6}|(?:731|8(?:16|2[014]|3[126]|6[136]|7[78]|83))(?:[0189]\d|7[02-8])\d{5}|(?:6(?:(?:1[1358]|2[2457]|3[2-4]|4[235-7]|5[2-689]|6[24578])\d|7(?:[23569]\d|4[0189]|8[0-57-9])|8(?:[14-6]\d|2[0-79]))|7(?:1(?:[013-8]\d|9[6-9])|3(?:2[0-49]|9[2-5])|5(?:2[1-3]|9[0-6])|6(?:0[5689]|2[5-9]|3[02-8]|4\d|5[0-367])|70[13-7]|881))[0189]\d{5}|(?:6(?:[09]\d|1[04679]|2[03689]|3[05-9]|4[0489]|50|6[069]|7[07]|8[7-9])|7(?:[024]\d|3[05-8]|5[0346-8]|6[6-9]|7[1-9]|8[0-79]|9[06-9])|8(?:0[01589]|1[0-57-9]|2[235-9]|3[03-57-9]|[45]\d|6[02457-9]|7[1-69]|8[0-25-9]|9[02-9])|9\d\d)\d{7}
+range tollFree
+ example 1800123456
+ pattern 000800\d{7}|180(?:0\d{4,9}|3\d{9})
+range premiumRate
+ lengths 13
+ example 1861123456789
+ pattern 186[12]\d{9}
+range sharedCost
+ lengths 11
+ example 18603451234
+ pattern 1860\d{7}
+range uan
+ lengths 10
+ example 1409305260
+ pattern 140\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textIO [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name British Indian Ocean Territory
+region IO
+countryCode 246
+internationalPrefix 00
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits 3
+range general
+ lengths 7
+ pattern 3\d{6}
+range fixedLine
+ example 3709100
+ pattern 37\d{5}
+range mobile
+ example 3801234
+ pattern 38\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textIQ [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Iraq
+region IQ
+countryCode 964
+internationalPrefix 00
+nationalPrefix 0
+format (\d)(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 1
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits [2-6]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 7
+ nationalPrefixRule 0$1
+range general
+ lengths 8 9 10
+ localLengths 6 7
+ pattern (?:1|7\d\d)\d{7}|[2-6]\d{7,8}
+range fixedLine
+ lengths 8 9
+ localLengths 6 7
+ example 12345678
+ pattern 1\d{7}|(?:2[13-5]|3[02367]|4[023]|5[03]|6[026])\d{6,7}
+range mobile
+ lengths 10
+ example 7912345678
+ pattern 7[3-9]\d{8}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textIR [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Iran
+region IR
+countryCode 98
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{4,5})
+ template $1
+ leadingDigits 96
+ nationalPrefixRule 0$1
+format (\d{2})(\d{4,5})
+ template $1 $2
+ leadingDigits (?:1[137]|2[13-68]|3[1458]|4[145]|5[1468]|6[16]|7[1467]|8[13467])[12689]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits 9
+ nationalPrefixRule 0$1
+format (\d{2})(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits [1-8]
+ nationalPrefixRule 0$1
+range general
+ lengths 4 5 6 7 10
+ localLengths 8
+ pattern (?:[1-8]\d\d|9)\d{3,4}|(?:[1-8]\d|9[0-79])\d{8}
+range noInternationalDialling
+ lengths 4 5 10
+ pattern 9(?:4440\d{5}|6(?:0[12]|2[16-8]|3(?:08|[14]5|[23]|66)|4(?:0|80)|5[01]|6[89]|86|9[19]))
+range fixedLine
+ lengths 6 7 10
+ localLengths 4 5 8
+ example 2123456789
+ pattern (?:1[137]|2[13-68]|3[1458]|4[145]|5[1468]|6[16]|7[1467]|8[13467])(?:[03-57]\d{7}|[16]\d{3}(?:\d{4})?|[289]\d{3}(?:\d(?:\d{3})?)?)|94(?:000[09]|(?:12\d|30[0-2])\d|2(?:[02689]0\d|121)|4(?:111|40\d))\d{4}
+range mobile
+ lengths 10
+ example 9123456789
+ pattern 9(?:(?:0[0-5]|[13]\d|2[0-3])\d\d|9(?:[0-46]\d\d|5(?:10|5\d)|8(?:[12]\d|3[0-2]|88)|9(?:[0-359]\d|69|77|8[7-9])))\d{5}
+range uan
+ lengths 4 5
+ example 9601
+ pattern 96(?:0[12]|2[16-8]|3(?:08|[14]5|[23]|66)|4(?:0|80)|5[01]|6[89]|86|9[19])
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textIS [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Iceland
+region IS
+countryCode 354
+internationalPrefix 00|1(?:0(?:01|[12]0)|100)
+preferredInternationalPrefix 00
+mobilePortable
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits [4-9]
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 3
+range general
+ lengths 7 9
+ pattern (?:38\d|[4-9])\d{6}
+range fixedLine
+ lengths 7
+ example 4101234
+ pattern (?:4(?:1[0-24-69]|2[0-7]|[37][0-8]|4[0-24589]|5[0-68]|6\d|8[0-36-8])|5(?:05|[156]\d|2[02578]|3[0-579]|4[03-7]|7[0-2578]|8[0-35-9]|9[013-689])|872)\d{4}
+range mobile
+ example 6111234
+ pattern (?:38[589]\d\d|6(?:1[1-8]|2[0-6]|3[026-9]|4[014679]|5[0159]|6[0-69]|70|8[06-8]|9\d)|7(?:5[057]|[6-9]\d)|8(?:2[0-59]|[3-69]\d|8[238]))\d{4}
+range tollFree
+ lengths 7
+ example 8001234
+ pattern 80[0-8]\d{4}
+range premiumRate
+ lengths 7
+ example 9001234
+ pattern 90(?:0\d|1[5-79]|2[015-79]|3[135-79]|4[125-7]|5[25-79]|7[1-37]|8[0-35-7])\d{3}
+range voip
+ lengths 7
+ example 4921234
+ pattern 49[0-24-79]\d{4}
+range uan
+ lengths 7
+ example 8091234
+ pattern 809\d{4}
+range voicemail
+ lengths 7
+ example 6891234
+ pattern (?:689|8(?:7[18]|80)|95[48])\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textIT [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Italy
+region IT
+countryCode 39
+internationalPrefix 00
+mobilePortable
+format (\d{4,5})
+ template $1
+ internationalTemplate NA
+ leadingDigits 1(?:0|9[246])
+ leadingDigits 1(?:0|9(?:2[2-9]|[46]))
+format (\d{6})
+ template $1
+ internationalTemplate NA
+ leadingDigits 1(?:1|92)
+format (\d{2})(\d{4,6})
+ template $1 $2
+ leadingDigits 0[26]
+format (\d{3})(\d{3,6})
+ template $1 $2
+ leadingDigits 0[13-57-9][0159]|8(?:03|4[17]|9[2-5])
+ leadingDigits 0[13-57-9][0159]|8(?:03|4[17]|9(?:2|3[04]|[45][0-4]))
+format (\d{4})(\d{2,6})
+ template $1 $2
+ leadingDigits 0(?:[13-579][2-46-8]|8[236-8])
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits 894
+format (\d{2})(\d{3,4})(\d{4})
+ template $1 $2 $3
+ leadingDigits 0[26]|5
+format (\d{3})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits 1(?:44|[679])|[378]|43
+format (\d{3})(\d{3,4})(\d{4})
+ template $1 $2 $3
+ leadingDigits 0[13-57-9][0159]|14
+format (\d{2})(\d{4})(\d{5})
+ template $1 $2 $3
+ leadingDigits 0[26]
+format (\d{4})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 0
+format (\d{3})(\d{4})(\d{4,5})
+ template $1 $2 $3
+ leadingDigits [03]
+range general
+ lengths 6 7 8 9 10 11 12
+ pattern 0\d{5,11}|1\d{8,10}|3(?:[0-8]\d{7,10}|9\d{7,8})|(?:43|55|70)\d{8}|8\d{5}(?:\d{2,4})?
+range noInternationalDialling
+ lengths 9
+ pattern 848\d{6}
+range fixedLine
+ example 0212345678
+ pattern 0(?:669[0-79]\d{1,6}|831\d{2,8})|0(?:1(?:[0159]\d|[27][1-5]|31|4[1-4]|6[1356]|8[2-57])|2\d\d|3(?:[0159]\d|2[1-4]|3[12]|[48][1-6]|6[2-59]|7[1-7])|4(?:[0159]\d|[23][1-9]|4[245]|6[1-5]|7[1-4]|81)|5(?:[0159]\d|2[1-5]|3[2-6]|4[1-79]|6[4-6]|7[1-578]|8[3-8])|6(?:[0-57-9]\d|6[0-8])|7(?:[0159]\d|2[12]|3[1-7]|4[2-46]|6[13569]|7[13-6]|8[1-59])|8(?:[0159]\d|2[3-578]|3[2356]|[6-8][1-5])|9(?:[0159]\d|[238][1-5]|4[12]|6[1-8]|7[1-6]))\d{2,7}
+range mobile
+ lengths 9 10
+ example 3123456789
+ pattern 3[2-9]\d{7,8}|(?:31|43)\d{8}
+range tollFree
+ lengths 6 9
+ example 800123456
+ pattern 80(?:0\d{3}|3)\d{3}
+range premiumRate
+ lengths 6 8 9 10
+ example 899123456
+ pattern (?:0878\d{3}|89(?:2\d|3[04]|4(?:[0-4]|[5-9]\d\d)|5[0-4]))\d\d|(?:1(?:44|6[346])|89(?:38|5[5-9]|9))\d{6}
+range sharedCost
+ lengths 6 9
+ example 848123456
+ pattern 84(?:[08]\d{3}|[17])\d{3}
+range personalNumber
+ lengths 9 10
+ example 1781234567
+ pattern 1(?:78\d|99)\d{6}
+range voip
+ lengths 10
+ example 5512345678
+ pattern 55\d{8}
+range voicemail
+ lengths 11 12
+ example 33101234501
+ pattern 3[2-8]\d{9,10}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textJE [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Jersey
+region JE
+countryCode 44
+internationalPrefix 00
+nationalPrefix 0
+nationalPrefixForParsing ([0-24-8]\d{5})$|0|180020
+nationalPrefixTransformRule 1534$1
+range general
+ lengths 10
+ localLengths 6
+ pattern 1534\d{6}|(?:[3578]\d|90)\d{8}
+range fixedLine
+ localLengths 6
+ example 1534456789
+ pattern 1534[0-24-8]\d{5}
+range mobile
+ example 7797712345
+ pattern 7(?:(?:(?:50|82)9|937)\d|7(?:00[378]|97\d))\d{5}
+range pager
+ example 7640123456
+ pattern 76(?:464|652)\d{5}|76(?:0[0-28]|2[356]|34|4[01347]|5[49]|6[0-369]|77|8[14]|9[139])\d{6}
+range tollFree
+ example 8007354567
+ pattern 80(?:07(?:35|81)|8901)\d{4}
+range premiumRate
+ example 9018105678
+ pattern (?:8(?:4(?:4(?:4(?:05|42|69)|703)|5(?:041|800))|7(?:0002|1206))|90(?:066[59]|1810|71(?:07|55)))\d{4}
+range personalNumber
+ example 7015115678
+ pattern 701511\d{4}
+range voip
+ example 5612345678
+ pattern 56\d{8}
+range uan
+ example 5512345678
+ pattern (?:3(?:0(?:07(?:35|81)|8901)|3\d{4}|4(?:4(?:4(?:05|42|69)|703)|5(?:041|800))|7(?:0002|1206))|55\d{4})\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textJM [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Jamaica
+region JM
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+leadingDigits 658|876
+mobilePortable
+range general
+ lengths 10
+ localLengths 7
+ pattern (?:[58]\d\d|658|900)\d{7}
+range fixedLine
+ localLengths 7
+ example 8765230123
+ pattern 8766060\d{3}|(?:658(?:2(?:[5-8]\d|9[0-46-9])|[3-9]\d\d)|876(?:52[35]|6(?:0[1-3579]|1[0235-9]|[23]\d|40|5[06]|6[2-589]|7[0-25-9]|8[04]|9[4-9])|7(?:0[2-689]|[1-6]\d|8[056]|9[45])|9(?:0[1-8]|1[02378]|[2-8]\d|9[2-468])))\d{4}
+range mobile
+ localLengths 7
+ example 8762101234
+ pattern (?:6582(?:[0-4]\d|95)|876(?:2(?:0[1-9]|[13-9]\d|2[013-9])|[348]\d\d|5(?:0[1-9]|[1-9]\d)|6(?:4[89]|6[67])|7(?:0[07]|7\d|8[1-47-9]|9[0-36-9])|9(?:[01]9|9[0579])))\d{4}
+range tollFree
+ example 8002123456
+ pattern 8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002123456
+ pattern 900[2-9]\d{6}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textJO [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Jordan
+region JO
+countryCode 962
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d)(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [2356]|87
+ nationalPrefixRule (0$1)
+format (\d{3})(\d{5,6})
+ template $1 $2
+ leadingDigits [89]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{7})
+ template $1 $2
+ leadingDigits 70
+ nationalPrefixRule 0$1
+format (\d)(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits [47]
+ nationalPrefixRule 0$1
+range general
+ lengths 8 9
+ pattern (?:(?:[2689]|7\d)\d|32|427|53)\d{6}
+range fixedLine
+ lengths 8
+ example 62001234
+ pattern 87(?:000|90[01])\d{3}|(?:2(?:6(?:2[0-35-9]|3[0-578]|4[24-7]|5[0-24-8]|[6-8][023]|9[0-3])|7(?:0[1-79]|10|2[014-7]|3[0-689]|4[019]|5[0-3578]))|32(?:0[1-69]|1[1-35-7]|2[024-7]|3\d|4[0-3]|[5-7][023])|53(?:0[0-3]|[13][023]|2[0-59]|49|5[0-35-9]|6[15]|7[45]|8[1-6]|9[0-36-9])|6(?:2(?:[05]0|22)|3(?:00|33)|4(?:0[0-25]|1[2-7]|2[0569]|[38][07-9]|4[025689]|6[0-589]|7\d|9[0-2])|5(?:[01][056]|2[034]|3[0-57-9]|4[178]|5[0-69]|6[0-35-9]|7[1-379]|8[0-68]|9[0239]))|87(?:20|7[078]|99))\d{4}
+range mobile
+ lengths 9
+ example 790123456
+ pattern (?:427|7(?:11|[29]\d|[78][0-25-9]))\d{6}
+range pager
+ lengths 9
+ example 746612345
+ pattern 74(?:66|77)\d{5}
+range tollFree
+ lengths 8
+ example 80012345
+ pattern 80\d{6}
+range premiumRate
+ lengths 8
+ example 90012345
+ pattern 9\d{7}
+range sharedCost
+ lengths 8
+ example 85012345
+ pattern 85\d{6}
+range personalNumber
+ lengths 9
+ example 700123456
+ pattern 70\d{7}
+range uan
+ lengths 8
+ example 88101234
+ pattern 8(?:10|8\d)\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textJP [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Japan
+region JP
+countryCode 81
+internationalPrefix 010
+nationalPrefix 0
+nationalPrefixForParsing (000[2569]\d{4,6})$|(?:(?:003768)0?)|0
+nationalPrefixTransformRule $1
+mobilePortable
+format (\d{4})(\d{4})
+ template $1-$2
+ internationalTemplate NA
+ leadingDigits 007
+ leadingDigits 0077
+ leadingDigits 00777
+ leadingDigits 00777[01]
+format (\d{8,10})
+ template $1
+ internationalTemplate NA
+ leadingDigits 000
+format (\d{3})(\d{3})(\d{3})
+ template $1-$2-$3
+ leadingDigits (?:12|57|99)0
+ nationalPrefixRule 0$1
+format (\d{4})(\d)(\d{4})
+ template $1-$2-$3
+ leadingDigits 1(?:26|3[79]|4[56]|5[4-68]|6[3-5])|499|5(?:76|97)|746|8(?:3[89]|47|51)|9(?:80|9[16])
+ leadingDigits 1(?:267|3(?:7[247]|9[278])|466|5(?:47|58|64)|6(?:3[245]|48|5[4-68]))|499[2468]|5(?:76|97)9|7468|8(?:3(?:8[7-9]|96)|477|51[2-9])|9(?:802|9(?:1[23]|69))|1(?:45|58)[67]
+ leadingDigits 1(?:267|3(?:7[247]|9[278])|466|5(?:47|58|64)|6(?:3[245]|48|5[4-68]))|499[2468]|5(?:769|979[2-69])|7468|8(?:3(?:8[7-9]|96[2457-9])|477|51[2-9])|9(?:802|9(?:1[23]|69))|1(?:45|58)[67]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{4})
+ template $1-$2-$3
+ leadingDigits 60
+ nationalPrefixRule 0$1
+format (\d)(\d{4})(\d{4})
+ template $1-$2-$3
+ leadingDigits 3|4(?:2[09]|7[01])|6[1-9]
+ leadingDigits 3|4(?:2(?:0|9[02-69])|7(?:0[019]|1))|6[1-9]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{4})
+ template $1-$2-$3
+ leadingDigits 1(?:1|5[45]|77|88|9[69])|2(?:2[1-37]|3[0-269]|4[59]|5|6[24]|7[1-358]|8[1369]|9[0-38])|4(?:[28][1-9]|3[0-57]|[45]|6[248]|7[2-579]|9[29])|5(?:2|3[0459]|4[0-369]|5[29]|8[02389]|9[0-389])|7(?:2[02-46-9]|34|[58]|6[0249]|7[57]|9[2-6])|8(?:2[124589]|3[26-9]|49|51|6|7[0-468]|8[68]|9[019])|9(?:[23][1-9]|4[15]|5[138]|6[1-3]|7[156]|8[189]|9[1-489])
+ leadingDigits 1(?:1|5(?:4[018]|5[017])|77|88|9[69])|2(?:2(?:[127]|3[014-9])|3[0-269]|4[59]|5(?:[1-3]|5[0-69]|9[19])|62|7(?:[1-35]|8[0189])|8(?:[16]|3[0134]|9[0-5])|9(?:[028]|17))|4(?:2(?:[13-79]|8[014-6])|3[0-57]|[45]|6[248]|7[2-47]|8[1-9]|9[29])|5(?:2|3(?:[045]|9[0-8])|4[0-369]|5[29]|8[02389]|9[0-3])|7(?:2[02-46-9]|34|[58]|6[0249]|7[57]|9(?:[23]|4[0-59]|5[01569]|6[0167]))|8(?:2(?:[1258]|4[0-39]|9[0-2469])|3(?:[29]|60)|49|51|6(?:[0-24]|36|5[0-3589]|7[23]|9[01459])|7[0-468]|8[68])|9(?:[23][1-9]|4[15]|5[138]|6[1-3]|7[156]|8[189]|9(?:[1289]|3[34]|4[0178]))|(?:264|837)[016-9]|2(?:57|93)[015-9]|(?:25[0468]|422|838)[01]|(?:47[59]|59[89]|8(?:6[68]|9))[019]
+ leadingDigits 1(?:1|5(?:4[018]|5[017])|77|88|9[69])|2(?:2[127]|3[0-269]|4[59]|5(?:[1-3]|5[0-69]|9(?:17|99))|6(?:2|4[016-9])|7(?:[1-35]|8[0189])|8(?:[16]|3[0134]|9[0-5])|9(?:[028]|17))|4(?:2(?:[13-79]|8[014-6])|3[0-57]|[45]|6[248]|7[2-47]|9[29])|5(?:2|3(?:[045]|9(?:[0-58]|6[4-9]|7[0-35689]))|4[0-369]|5[29]|8[02389]|9[0-3])|7(?:2[02-46-9]|34|[58]|6[0249]|7[57]|9(?:[23]|4[0-59]|5[01569]|6[0167]))|8(?:2(?:[1258]|4[0-39]|9[0169])|3(?:[29]|60|7(?:[017-9]|6[6-8]))|49|51|6(?:[0-24]|36[2-57-9]|5(?:[0-389]|5[23])|6(?:[01]|9[178])|7(?:2[2-468]|3[78])|9[0145])|7[0-468]|8[68])|9(?:4[15]|5[138]|7[156]|8[189]|9(?:[1289]|3(?:31|4[357])|4[0178]))|(?:8294|96)[1-3]|2(?:57|93)[015-9]|(?:223|8699)[014-9]|(?:25[0468]|422|838)[01]|(?:48|8292|9[23])[1-9]|(?:47[59]|59[89]|8(?:68|9))[019]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2})(\d{4})
+ template $1-$2-$3
+ leadingDigits [14]|[289][2-9]|5[3-9]|7[2-4679]
+ nationalPrefixRule 0$1
+format (\d{4})(\d{2})(\d{3,4})
+ template $1-$2-$3
+ internationalTemplate NA
+ leadingDigits 007
+ leadingDigits 0077
+format (\d{4})(\d{2})(\d{4})
+ template $1-$2-$3
+ internationalTemplate NA
+ leadingDigits 008
+format (\d{3})(\d{3})(\d{4})
+ template $1-$2-$3
+ leadingDigits 800
+ nationalPrefixRule 0$1
+format (\d{2})(\d{4})(\d{4})
+ template $1-$2-$3
+ leadingDigits [25-9]
+ nationalPrefixRule 0$1
+format (\d{4})(\d{3})(\d{3,4})
+ template $1-$2-$3
+ internationalTemplate NA
+ leadingDigits 0
+format (\d{4})(\d{4})(\d{4,5})
+ template $1-$2-$3
+ internationalTemplate NA
+ leadingDigits 0
+format (\d{4})(\d{5})(\d{5,6})
+ template $1-$2-$3
+ internationalTemplate NA
+ leadingDigits 0
+format (\d{4})(\d{6})(\d{6,7})
+ template $1-$2-$3
+ internationalTemplate NA
+ leadingDigits 0
+range general
+ lengths 8 9 10 11 12 13 14 15 16 17
+ pattern 00[1-9]\d{6,14}|[25-9]\d{9}|(?:00|[1-9]\d\d)\d{6}
+range noInternationalDialling
+ pattern 00(?:777(?:[01]|(?:5|8\d)\d)|882[1245]\d\d)\d\d|00(?:37|66|78)\d{6,13}
+range fixedLine
+ lengths 9
+ example 312345678
+ pattern (?:1(?:1[235-8]|2[3-6]|3[3-9]|4[2-6]|[58][2-8]|6[2-7]|7[2-9]|9[1-9])|(?:2[2-9]|[36][1-9])\d|4(?:[2-578]\d|6[02-8]|9[2-59])|5(?:[2-589]\d|6[1-9]|7[2-8])|7(?:[25-9]\d|3[4-9]|4[02-9])|8(?:[2679]\d|3[2-9]|4[5-9]|5[1-9]|8[03-9])|9(?:[2-58]\d|[679][1-9]))\d{6}
+range mobile
+ lengths 10
+ example 9012345678
+ pattern [6-9]0[1-9]\d{7}
+range pager
+ lengths 10
+ example 2012345678
+ pattern 20\d{8}
+range tollFree
+ example 120123456
+ pattern 00777(?:[01]|5\d)\d\d|(?:00(?:7778|882[1245])|(?:120|800\d)\d\d)\d{4}|00(?:37|66|78)\d{6,13}
+range premiumRate
+ lengths 9
+ example 990123456
+ pattern 990\d{6}
+range personalNumber
+ lengths 9
+ example 601234567
+ pattern 60\d{7}
+range voip
+ lengths 10
+ example 5012345678
+ pattern 50[1-9]\d{7}
+range uan
+ lengths 9
+ example 570123456
+ pattern 570\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textKE [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Kenya
+region KE
+countryCode 254
+internationalPrefix 000
+nationalPrefix 0
+mobilePortable
+format (\d{2})(\d{5,7})
+ template $1 $2
+ leadingDigits [24-6]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{6})
+ template $1 $2
+ leadingDigits [17]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits [89]
+ nationalPrefixRule 0$1
+range general
+ lengths 7 8 9 10
+ pattern (?:[17]\d\d|900)\d{6}|(?:2|80)0\d{6,7}|[4-6]\d{6,8}
+range fixedLine
+ lengths 7 8 9
+ example 202012345
+ pattern (?:4[245]|5[1-79]|6[01457-9])\d{5,7}|(?:4[136]|5[08]|62)\d{7}|(?:[24]0|66)\d{6,7}
+range mobile
+ lengths 9
+ example 712123456
+ pattern (?:1(?:0[0-8]|[18]\d|2[014]|3[05-9]|4[0-6])|7\d\d)\d{6}
+range tollFree
+ lengths 9 10
+ example 800223456
+ pattern 800[02-8]\d{5,6}
+range premiumRate
+ lengths 9
+ example 900223456
+ pattern 900[02-9]\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textKG [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Kyrgyzstan
+region KG
+countryCode 996
+internationalPrefix 00
+nationalPrefix 0
+format (\d{4})(\d{5})
+ template $1 $2
+ leadingDigits 3(?:1[346]|[24-79])
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [235-79]|88
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d)(\d{2,3})
+ template $1 $2 $3 $4
+ leadingDigits 8
+ nationalPrefixRule 0$1
+range general
+ lengths 9 10
+ localLengths 5 6
+ pattern 8\d{9}|[235-9]\d{8}
+range fixedLine
+ lengths 9
+ localLengths 5 6
+ example 312123456
+ pattern 312(?:5[0-79]\d|9(?:[0-689]\d|7[0-24-9]))\d{3}|(?:3(?:1(?:2[0-46-8]|3[1-9]|47|[56]\d)|2(?:22|3[0-479]|6[0-7])|4(?:22|5[6-9]|6\d)|5(?:22|3[4-7]|59|6\d)|6(?:22|5[35-7]|6\d)|7(?:22|3[468]|4[1-9]|59|[67]\d)|9(?:22|4[1-8]|6\d))|6(?:09|12|2[2-4])\d)\d{5}
+range mobile
+ lengths 9
+ example 700123456
+ pattern 312(?:58\d|973)\d{3}|(?:2(?:0[0-35]|2\d)|5[0-24-7]\d|600|7(?:[07]\d|55)|88[08]|9(?:12|9[05-9]))\d{6}
+range tollFree
+ example 800123456
+ pattern 800\d{6,7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textKH [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Cambodia
+region KH
+countryCode 855
+internationalPrefix 00[14-9]
+nationalPrefix 0
+format (\d{2})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits [1-9]
+ nationalPrefixRule 0$1
+format (\d{4})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 1
+range general
+ lengths 8 9 10
+ localLengths 6 7
+ pattern 1\d{9}|[1-9]\d{7,8}
+range fixedLine
+ lengths 8 9
+ localLengths 6 7
+ example 23756789
+ pattern 23(?:4(?:[2-4]|[56]\d)|[568]\d\d)\d{4}|23[236-9]\d{5}|(?:2[4-6]|3[2-6]|4[2-4]|[5-7][2-5])(?:(?:[237-9]|4[56]|5\d)\d{5}|6\d{5,6})
+range mobile
+ lengths 8 9
+ example 91234567
+ pattern (?:(?:1[28]|3[18]|9[67])\d|6[016-9]|7(?:[07-9]|[16]\d)|8(?:[013-79]|8\d))\d{6}|(?:1\d|9[0-57-9])\d{6}|(?:2[3-6]|3[2-6]|4[2-4]|[5-7][2-5])48\d{5}
+range tollFree
+ lengths 10
+ example 1800123456
+ pattern 1800(?:1\d|2[019])\d{4}
+range premiumRate
+ lengths 10
+ example 1900123456
+ pattern 1900(?:1\d|2[09])\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textKI [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Kiribati
+region KI
+countryCode 686
+internationalPrefix 00
+nationalPrefix 0
+range general
+ lengths 5 8
+ pattern (?:[37]\d|6[0-79])\d{6}|(?:[2-48]\d|50)\d{3}
+range fixedLine
+ example 31234
+ pattern (?:[24]\d|3[1-9]|50|65(?:02[12]|12[56]|22[89]|[3-5]00)|7(?:27\d\d|3100|5(?:02[12]|12[56]|22[89]|[34](?:00|81)|500))|8[0-5])\d{3}
+range mobile
+ lengths 8
+ example 72001234
+ pattern (?:6200[01]|7(?:310[1-9]|5(?:02[03-9]|12[0-47-9]|22[0-7]|[34](?:0[1-9]|8[02-9])|50[1-9])))\d{3}|(?:63\d\d|7(?:(?:[0146-9]\d|2[0-689])\d|3(?:[02-9]\d|1[1-9])|5(?:[0-2][013-9]|[34][1-79]|5[1-9]|[6-9]\d)))\d{4}
+range voip
+ lengths 8
+ example 30010000
+ pattern 30(?:0[01]\d\d|12(?:11|20))\d\d
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textKM [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Comoros
+region KM
+countryCode 269
+internationalPrefix 00
+format (\d{3})(\d{2})(\d{2})
+ template $1 $2 $3
+ leadingDigits [3478]
+range general
+ lengths 7
+ localLengths 4
+ pattern [3478]\d{6}
+range fixedLine
+ localLengths 4
+ example 7712345
+ pattern 7[4-7]\d{5}
+range mobile
+ example 3212345
+ pattern [34]\d{6}
+range premiumRate
+ example 8001234
+ pattern 8\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textKN [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name St. Kitts & Nevis
+region KN
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+nationalPrefixForParsing ([2-7]\d{6})$|1
+nationalPrefixTransformRule 869$1
+leadingDigits 869
+mobilePortable
+range general
+ lengths 10
+ localLengths 7
+ pattern (?:[58]\d\d|900)\d{7}
+range fixedLine
+ localLengths 7
+ example 8692361234
+ pattern 869(?:2(?:29|36)|302|4(?:6[015-9]|70)|56[5-7])\d{4}
+range mobile
+ localLengths 7
+ example 8697652917
+ pattern 869(?:48[89]|55[6-8]|66\d|76[02-7])\d{4}
+range tollFree
+ example 8002123456
+ pattern 8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002123456
+ pattern 900[2-9]\d{6}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textKP [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name North Korea
+region KP
+countryCode 850
+internationalPrefix 00|99
+nationalPrefix 0
+format (\d{2})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 8
+ nationalPrefixRule 0$1
+format (\d)(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [2-7]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 1
+ nationalPrefixRule 0$1
+range general
+ lengths 8 10
+ localLengths 6 7
+ pattern 85\d{6}|(?:19\d|[2-7])\d{7}
+range noInternationalDialling
+ lengths 8
+ pattern 238[02-9]\d{4}|2(?:[0-24-9]\d|3[0-79])\d{5}
+range fixedLine
+ localLengths 6 7
+ example 21234567
+ pattern (?:(?:195|2)\d|3[19]|4[159]|5[37]|6[17]|7[39]|85)\d{6}
+range mobile
+ lengths 10
+ example 1921234567
+ pattern 19[1-3]\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textKR [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name South Korea
+region KR
+countryCode 82
+internationalPrefix 00(?:[125689]|3(?:[46]5|91)|7(?:00|27|3|55|6[126]))
+nationalPrefix 0
+nationalPrefixForParsing 0(8(?:[1-46-8]|5\d\d))?
+mobilePortable
+format (\d{5})
+ template $1
+ internationalTemplate NA
+ leadingDigits 1[016-9]1
+ leadingDigits 1[016-9]11
+ leadingDigits 1[016-9]114
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3,4})
+ template $1-$2
+ leadingDigits (?:3[1-3]|[46][1-4]|5[1-5])1
+ nationalPrefixRule 0$1
+ carrierRule 0$CC-$1
+format (\d{4})(\d{4})
+ template $1-$2
+ leadingDigits 1
+format (\d)(\d{3,4})(\d{4})
+ template $1-$2-$3
+ leadingDigits 2
+ nationalPrefixRule 0$1
+ carrierRule 0$CC-$1
+format (\d{2})(\d{3})(\d{4})
+ template $1-$2-$3
+ leadingDigits [36]0|8
+ nationalPrefixRule 0$1
+ carrierRule 0$CC-$1
+format (\d{2})(\d{3,4})(\d{4})
+ template $1-$2-$3
+ leadingDigits [1346]|5[1-5]
+ nationalPrefixRule 0$1
+ carrierRule 0$CC-$1
+format (\d{2})(\d{4})(\d{4})
+ template $1-$2-$3
+ leadingDigits [57]
+ nationalPrefixRule 0$1
+ carrierRule 0$CC-$1
+format (\d{5})(\d{3})(\d{3})
+ template $1 $2 $3
+ internationalTemplate NA
+ leadingDigits 003
+ leadingDigits 0030
+format (\d{2})(\d{5})(\d{4})
+ template $1-$2-$3
+ leadingDigits 5
+ nationalPrefixRule 0$1
+ carrierRule 0$CC-$1
+format (\d{5})(\d{3,4})(\d{4})
+ template $1 $2 $3
+ internationalTemplate NA
+ leadingDigits 0
+format (\d{5})(\d{2})(\d{3})(\d{4})
+ template $1 $2 $3 $4
+ internationalTemplate NA
+ leadingDigits 0
+range general
+ lengths 5 6 8 9 10 11 12 13 14
+ localLengths 3 4 7
+ pattern 00[1-9]\d{8,11}|(?:[12]|5\d{3})\d{7}|[13-6]\d{9}|(?:[1-6]\d|80)\d{7}|[3-6]\d{4,5}|(?:00|7)0\d{8}
+range noInternationalDialling
+ lengths 11 12 13 14
+ pattern 00(?:3(?:08\d{6,7}|68\d{7})|798\d{7,9})
+range fixedLine
+ lengths 5 6 8 9 10
+ localLengths 3 4 7
+ example 22123456
+ pattern (?:2|3[1-3]|[46][1-4]|5[1-5])[1-9]\d{6,7}|(?:3[1-3]|[46][1-4]|5[1-5])1\d{2,3}
+range mobile
+ lengths 9 10
+ example 1020000000
+ pattern 1(?:05(?:[0-8]\d|9[0-6])|22[13]\d)\d{4,5}|1(?:0[0-46-9]|[16-9]\d|2[013-9])\d{6,7}
+range pager
+ lengths 9 10
+ example 1523456789
+ pattern 15\d{7,8}
+range tollFree
+ lengths 9 11 12 13 14
+ example 801234567
+ pattern 00(?:308\d{6,7}|798\d{7,9})|(?:00368|[38]0)\d{7}
+range premiumRate
+ lengths 9
+ example 602345678
+ pattern 60[2-9]\d{6}
+range personalNumber
+ lengths 10 11
+ example 5012345678
+ pattern 50\d{8,9}
+range voip
+ lengths 10
+ example 7012345678
+ pattern 70\d{8}
+range uan
+ lengths 8
+ example 15441234
+ pattern 1(?:5(?:22|33|44|5[15]|66|77|88|99)|6(?:[07]0|44|6[0168]|88)|8(?:00|33|44|55|66|77|99))\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textKW [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Kuwait
+region KW
+countryCode 965
+internationalPrefix 00
+mobilePortable
+format (\d{4})(\d{3,4})
+ template $1 $2
+ leadingDigits [169]|2(?:[235]|4[1-35-9])|52
+format (\d{3})(\d{5})
+ template $1 $2
+ leadingDigits [245]
+range general
+ lengths 7 8
+ pattern 18\d{5}|(?:[2569]\d|41)\d{6}
+range fixedLine
+ lengths 8
+ example 22345678
+ pattern 2(?:[23]\d\d|4(?:[1-35-9]\d|44)|5(?:0[034]|[2-46]\d|5[1-3]|7[1-7]))\d{4}
+range mobile
+ lengths 8
+ example 50012345
+ pattern (?:41\d\d|5(?:(?:[05]\d|1[0-7]|6[56])\d|2(?:22|5[25])|7(?:55|77)|88[58]|999)|6(?:(?:0[034679]|5[015-9]|6\d)\d|1(?:00|11|6[16])|2[26]2|3[36]3|4[46]4|7(?:0[013-9]|[67]\d)|8[68]8|9(?:[069]\d|3[039]))|9(?:(?:[04679]\d|8[057-9])\d|1(?:00|1[01]|99)|2(?:00|2\d)|3(?:00|3[03])|5(?:00|5\d)))\d{4}
+range tollFree
+ lengths 7
+ example 1801234
+ pattern 18\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textKY [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Cayman Islands
+region KY
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+nationalPrefixForParsing ([2-9]\d{6})$|1
+nationalPrefixTransformRule 345$1
+leadingDigits 345
+mobilePortable
+range general
+ lengths 10
+ localLengths 7
+ pattern (?:345|[58]\d\d|900)\d{7}
+range fixedLine
+ localLengths 7
+ example 3452221234
+ pattern 345(?:2(?:22|3[23]|44|66)|333|444|6(?:23|38|40)|7(?:30|4[35-79]|6[6-9]|77)|8(?:00|1[45]|4[89]|88)|9(?:14|4[035-9]))\d{4}
+range mobile
+ localLengths 7
+ example 3453231234
+ pattern 345(?:32[1-9]|4(?:1[2-6]|2[0-4])|5(?:1[67]|2[5-79]|4[6-9]|50|76)|649|82[56]|9(?:1[679]|2[2-9]|3[06-9]|90))\d{4}
+range tollFree
+ example 8002345678
+ pattern 8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002345678
+ pattern (?:345976|900[2-9]\d\d)\d{4}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textKZ [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Kazakhstan
+region KZ
+countryCode 7
+internationalPrefix 810
+preferredInternationalPrefix 8~10
+nationalPrefix 8
+leadingDigits 7
+mobilePortable
+range general
+ lengths 10 14
+ localLengths 5 6 7
+ pattern 8\d{13}|[78]\d{9}
+range noInternationalDialling
+ lengths 10
+ pattern 751\d{7}
+range fixedLine
+ lengths 10
+ localLengths 5 6 7
+ example 7123456789
+ pattern 7(?:1(?:0(?:[23]\d|4[0-3]|59|63)|1(?:[23]\d|4[0-79]|59)|2(?:[23]\d|59)|3(?:2\d|3[0-79]|4[0-35-9]|59)|4(?:[24]\d|3[013-9]|5[1-9]|97)|5(?:2\d|3[1-9]|4[0-7]|59)|6(?:[2-4]\d|5[19]|61)|72\d|8(?:[27]\d|3[1-46-9]|4[0-5]|59))|2(?:1(?:[23]\d|4[46-9]|5[3469])|2(?:2\d|3[0679]|46|5[12679])|3(?:[2-4]\d|5[139])|4(?:2\d|3[1-35-9]|59)|5(?:[23]\d|4[0-8]|59|61)|6(?:2\d|3[1-9]|4[0-4]|59)|7(?:[2379]\d|40|5[279])|8(?:[23]\d|4[0-3]|59)|9(?:2\d|3[124578]|59)))\d{5}
+range mobile
+ lengths 10
+ example 7710009998
+ pattern 7(?:0[0-25-8]|47|6[0-4]|7[15-8]|85)\d{7}
+range tollFree
+ example 8001234567
+ pattern 8(?:00|108\d{3})\d{7}
+range premiumRate
+ lengths 10
+ example 8091234567
+ pattern 809\d{7}
+range personalNumber
+ lengths 10
+ example 8081234567
+ pattern 808\d{7}
+range voip
+ lengths 10
+ example 7511234567
+ pattern 751\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textLA [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Laos
+region LA
+countryCode 856
+internationalPrefix 00
+nationalPrefix 0
+format (\d{2})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 2[13]|3[14]|[4-8]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{2})(\d{2})(\d{3})
+ template $1 $2 $3 $4
+ leadingDigits 3
+ nationalPrefixRule 0$1
+format (\d{2})(\d{2})(\d{3})(\d{3})
+ template $1 $2 $3 $4
+ leadingDigits 2
+ nationalPrefixRule 0$1
+range general
+ lengths 8 9 10
+ localLengths 6
+ pattern (?:2\d|3)\d{8}|(?:[235-8]\d|41)\d{6}
+range fixedLine
+ lengths 8
+ localLengths 6
+ example 21212862
+ pattern (?:2[13]|[35-7][14]|41|8[1468])\d{6}
+range mobile
+ lengths 9 10
+ example 2023123456
+ pattern 208[78]\d{6}|(?:20[23579]|30)\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textLB [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Lebanon
+region LB
+countryCode 961
+internationalPrefix 00
+nationalPrefix 0
+format (\d)(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [13-69]|7(?:[2-57]|62|8[0-6]|9[04-9])|8[02-9]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [27-9]
+range general
+ lengths 7 8
+ pattern [27-9]\d{7}|[13-9]\d{6}
+range fixedLine
+ example 1123456
+ pattern 7(?:62|8[0-6]|9[04-9])\d{4}|(?:[14-69]\d|2(?:[14-69]\d|[78][1-9])|7[2-57]|8[02-9])\d{5}
+range mobile
+ example 71123456
+ pattern (?:(?:3|81)\d|7(?:[01]\d|6[013-9]|8[7-9]|9[0-4]))\d{5}
+range premiumRate
+ lengths 8
+ example 90123456
+ pattern 9[01]\d{6}
+range sharedCost
+ lengths 8
+ example 80123456
+ pattern 80\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textLC [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name St. Lucia
+region LC
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+nationalPrefixForParsing ([2-8]\d{6})$|1
+nationalPrefixTransformRule 758$1
+leadingDigits 758
+mobilePortable
+range general
+ lengths 10
+ localLengths 7
+ pattern (?:[58]\d\d|758|900)\d{7}
+range fixedLine
+ localLengths 7
+ example 7584305678
+ pattern 758(?:234|4(?:30|5\d|6[2-9]|8[0-2])|57[0-2]|(?:63|75)8)\d{4}
+range mobile
+ localLengths 7
+ example 7582845678
+ pattern 758(?:28[4-7]|384|4(?:6[01]|8[4-9])|5(?:1[89]|20|84)|7(?:1[2-9]|2\d|3[0-3])|812)\d{4}
+range tollFree
+ example 8002123456
+ pattern 8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002123456
+ pattern 900[2-9]\d{6}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textLI [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Liechtenstein
+region LI
+countryCode 423
+internationalPrefix 00
+nationalPrefix 0
+nationalPrefixForParsing (1001)|0
+format (\d{3})(\d{2})(\d{2})
+ template $1 $2 $3
+ leadingDigits [2379]|8(?:0[09]|7)
+ leadingDigits [2379]|8(?:0(?:02|9)|7)
+ carrierRule $CC $1
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 8
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 69
+ carrierRule $CC $1
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 6
+ carrierRule $CC $1
+range general
+ lengths 7 9
+ pattern [68]\d{8}|(?:[2378]\d|90)\d{5}
+range fixedLine
+ lengths 7
+ example 2345678
+ pattern (?:2(?:01|1[27]|2[024]|3\d|6[02-578]|9[06])|3(?:[24]0|33|7[0135-7]|8[048]|9[0269]))\d{4}
+range mobile
+ example 660234567
+ pattern (?:6(?:(?:4[5-9]|5\d)\d|6(?:[024-68]\d|1[01]|3[7-9]|7[02]))\d|7(?:[37-9]\d|42|56))\d{4}
+range tollFree
+ example 8002222
+ pattern 8002[28]\d\d|80(?:05\d|9)\d{4}
+range premiumRate
+ lengths 7
+ example 9002222
+ pattern 90(?:02[258]|1(?:23|3[14])|66[136])\d\d
+range uan
+ lengths 7
+ example 8702812
+ pattern 870(?:28|87)\d\d
+range voicemail
+ lengths 9
+ example 697861234
+ pattern 697(?:42|56|[78]\d)\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textLK [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Sri Lanka
+region LK
+countryCode 94
+internationalPrefix 00
+nationalPrefix 0
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 7
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [1-689]
+ nationalPrefixRule 0$1
+range general
+ lengths 9
+ localLengths 7
+ pattern [1-9]\d{8}
+range fixedLine
+ localLengths 7
+ example 112345678
+ pattern (?:12[2-9]|602|8[12]\d|9(?:1\d|22|9[245]))\d{6}|(?:11|2[13-7]|3[1-8]|4[157]|5[12457]|6[35-7])[2-57]\d{6}
+range mobile
+ example 712345678
+ pattern 7(?:[0-25-8]\d|4[0-4])\d{6}
+range uan
+ example 197312345
+ pattern 1973\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textLR [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Liberia
+region LR
+countryCode 231
+internationalPrefix 00
+nationalPrefix 0
+format (\d)(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 4[67]|[56]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 2
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [2-578]
+ nationalPrefixRule 0$1
+range general
+ lengths 7 8 9
+ pattern (?:[2457]\d|33|88)\d{7}|(?:2\d|[4-6])\d{6}
+range fixedLine
+ lengths 8
+ example 21234567
+ pattern 2\d{7}
+range mobile
+ lengths 7 9
+ example 770123456
+ pattern (?:(?:(?:22|33)0|555|7(?:6[01]|7\d)|88\d)\d|4(?:240|[67]))\d{5}|[56]\d{6}
+range premiumRate
+ lengths 9
+ example 332021234
+ pattern 332(?:02|[34]\d)\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textLS [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Lesotho
+region LS
+countryCode 266
+internationalPrefix 00
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits [2568]
+range general
+ lengths 8
+ pattern (?:[256]\d\d|800)\d{5}
+range fixedLine
+ example 22123456
+ pattern 2\d{7}
+range mobile
+ example 50123456
+ pattern [56]\d{7}
+range tollFree
+ example 80021234
+ pattern 800[1256]\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textLT [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Lithuania
+region LT
+countryCode 370
+internationalPrefix 00
+nationalPrefix 0
+nationalPrefixForParsing [08]
+mobilePortable
+format (\d)(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 52[0-7]
+ nationalPrefixRule (0-$1)
+ nationalPrefixOptional
+format (\d{3})(\d{2})(\d{3})
+ template $1 $2 $3
+ leadingDigits [7-9]
+ nationalPrefixRule 0 $1
+ nationalPrefixOptional
+format (\d{2})(\d{6})
+ template $1 $2
+ leadingDigits 37|4(?:[15]|6[1-8])
+ nationalPrefixRule (0-$1)
+ nationalPrefixOptional
+format (\d{3})(\d{5})
+ template $1 $2
+ leadingDigits [3-6]
+ nationalPrefixRule (0-$1)
+ nationalPrefixOptional
+range general
+ lengths 8
+ pattern (?:[3469]\d|52|[78]0)\d{6}
+range fixedLine
+ example 31234567
+ pattern (?:3[1478]|4[124-6]|52)\d{6}
+range mobile
+ example 61234567
+ pattern 6\d{7}
+range tollFree
+ example 80012345
+ pattern 80[02]\d{5}
+range premiumRate
+ example 90012345
+ pattern 9(?:0[0239]|10)\d{5}
+range sharedCost
+ example 80812345
+ pattern 808\d{5}
+range personalNumber
+ example 70012345
+ pattern 70[05]\d{5}
+range voip
+ example 80123456
+ pattern [89]01\d{5}
+range uan
+ example 70712345
+ pattern 70[67]\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textLU [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Luxembourg
+region LU
+countryCode 352
+internationalPrefix 00
+nationalPrefixForParsing (15(?:0[06]|1[12]|[35]5|4[04]|6[26]|77|88|99)\d)
+mobilePortable
+format (\d{2})(\d{3})
+ template $1 $2
+ leadingDigits 2(?:0[2-689]|[2-9])|[3-57]|8(?:0[2-9]|[13-9])|9(?:0[89]|[2-579])
+ carrierRule $CC $1
+format (\d{2})(\d{2})(\d{2})
+ template $1 $2 $3
+ leadingDigits 2(?:0[2-689]|[2-9])|[3-57]|8(?:0[2-9]|[13-9])|9(?:0[89]|[2-579])
+ carrierRule $CC $1
+format (\d{2})(\d{2})(\d{3})
+ template $1 $2 $3
+ leadingDigits 20[2-689]
+ carrierRule $CC $1
+format (\d{2})(\d{2})(\d{2})(\d{1,2})
+ template $1 $2 $3 $4
+ leadingDigits 20
+ carrierRule $CC $1
+format (\d{2})(\d{2})(\d{2})(\d{1,5})
+ template $1 $2 $3 $4
+ leadingDigits [3-57]|8[13-9]|9(?:0[89]|[2-579])|(?:2|80)[2-9]
+ carrierRule $CC $1
+format (\d{3})(\d{2})(\d{3})
+ template $1 $2 $3
+ leadingDigits 80[01]|90[015]
+ carrierRule $CC $1
+format (\d{2})(\d{2})(\d{2})(\d{3})
+ template $1 $2 $3 $4
+ leadingDigits 20
+ carrierRule $CC $1
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 6
+ carrierRule $CC $1
+format (\d{2})(\d{2})(\d{2})(\d{2})(\d{1,2})
+ template $1 $2 $3 $4 $5
+ leadingDigits 20
+ carrierRule $CC $1
+range general
+ lengths 4 5 6 7 8 9 10 11
+ pattern 35[013-9]\d{4,8}|6\d{8}|35\d{2,4}|(?:[2457-9]\d|3[0-46-9])\d{2,9}
+range fixedLine
+ example 27123456
+ pattern (?:35[013-9]|80[2-9]|90[89])\d{1,8}|(?:2[2-9]|3[0-46-9]|[457]\d|8[13-9]|9[2-579])\d{2,9}
+range mobile
+ lengths 9
+ example 628123456
+ pattern 6(?:[26][18]|5[1568]|7[189]|81|9[128])\d{6}
+range tollFree
+ lengths 8
+ example 80012345
+ pattern 800\d{5}
+range premiumRate
+ lengths 8
+ example 90012345
+ pattern 90[015]\d{5}
+range sharedCost
+ lengths 8
+ example 80112345
+ pattern 801\d{5}
+range voip
+ lengths 4 5 6 7 8 9 10
+ example 20201234
+ pattern 20(?:1\d{5}|[2-689]\d{1,7})
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textLV [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Latvia
+region LV
+countryCode 371
+internationalPrefix 00
+mobilePortable
+format (\d{2})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [2679]|8[01]
+range general
+ lengths 8
+ pattern (?:[268]\d|78|90)\d{6}
+range fixedLine
+ example 63123456
+ pattern 6\d{7}
+range mobile
+ example 21234567
+ pattern 2333[0-8]\d{3}|2(?:[0-24-9]\d\d|3(?:0[07]|[14-9]\d|2[02-9]|3[0-24-9]))\d{4}
+range tollFree
+ example 80123456
+ pattern 80\d{6}
+range premiumRate
+ example 90123456
+ pattern 90\d{6}
+range sharedCost
+ example 81123456
+ pattern 81\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textLY [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Libya
+region LY
+countryCode 218
+internationalPrefix 00
+nationalPrefix 0
+format (\d{2})(\d{7})
+ template $1-$2
+ leadingDigits [2-9]
+ nationalPrefixRule 0$1
+range general
+ lengths 9
+ localLengths 7
+ pattern [2-9]\d{8}
+range fixedLine
+ localLengths 7
+ example 212345678
+ pattern (?:2(?:0[56]|[1-6]\d|7[124579]|8[124])|3(?:1\d|2[2356])|4(?:[17]\d|2[1-357]|5[2-4]|8[124])|5(?:[1347]\d|2[1-469]|5[13-5]|8[1-4])|6(?:[1-479]\d|5[2-57]|8[1-5])|7(?:[13]\d|2[13-79])|8(?:[124]\d|5[124]|84))\d{6}
+range mobile
+ example 912345678
+ pattern 9[1-6]\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textMA [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Morocco
+region MA
+countryCode 212
+internationalPrefix 00
+nationalPrefix 0
+leadingDigits [5-8]
+mobilePortable
+format (\d{4})(\d{5})
+ template $1-$2
+ leadingDigits 892
+ nationalPrefixRule 0$1
+format (\d{2})(\d{7})
+ template $1-$2
+ leadingDigits 8(?:0[0-7]|9)
+ nationalPrefixRule 0$1
+format (\d)(\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4 $5
+ leadingDigits [5-8]
+ nationalPrefixRule 0$1
+range general
+ lengths 9
+ pattern [5-8]\d{8}
+range fixedLine
+ example 520123456
+ pattern 5(?:(?:18|4[0679]|5[03])\d|2(?:[0-25-79]\d|3[1-578]|4[02-46-8]|8[0235-9])|3(?:[0-47]\d|5[02-9]|6[02-8]|8[014-9]|9[3-9]))\d{5}
+range mobile
+ example 650123456
+ pattern (?:6(?:[0-79]\d|8[0-247-9])|7(?:[016-8]\d|2[0-8]|3[01]|5[0-5]))\d{6}
+range tollFree
+ example 801234567
+ pattern 80[0-7]\d{6}
+range premiumRate
+ example 891234567
+ pattern 89\d{7}
+range voip
+ example 592401234
+ pattern (?:592(?:4[0-2]|93)|80[89]\d\d)\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textMC [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Monaco
+region MC
+countryCode 377
+internationalPrefix 00
+nationalPrefix 0
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ internationalTemplate NA
+ leadingDigits 80
+format (\d{3})(\d{3})(\d{2})
+ template $1 $2 $3
+ internationalTemplate NA
+ leadingDigits 8
+format (\d{2})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 4
+ nationalPrefixRule 0$1
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [39]
+format (\d)(\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4 $5
+ leadingDigits [67]
+ nationalPrefixRule 0$1
+range general
+ lengths 8 9
+ pattern (?:[3489]|[67]\d)\d{7}
+range noInternationalDialling
+ lengths 8
+ pattern 8[07]0\d{5}
+range fixedLine
+ lengths 8
+ example 99123456
+ pattern (?:870|9[2-47-9]\d)\d{5}
+range mobile
+ example 612345678
+ pattern 4(?:[46]\d|5[1-9])\d{5}|(?:3|[67]\d)\d{7}
+range tollFree
+ lengths 8
+ example 90123456
+ pattern (?:800|90\d)\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textMD [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Moldova
+region MD
+countryCode 373
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{3})(\d{5})
+ template $1 $2
+ leadingDigits [89]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 22|3
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2})(\d{3})
+ template $1 $2 $3
+ leadingDigits [25-7]
+ nationalPrefixRule 0$1
+range general
+ lengths 8
+ pattern (?:[235-7]\d|[89]0)\d{6}
+range fixedLine
+ example 22212345
+ pattern (?:(?:2[1-9]|3[1-79])\d|5(?:33|5[257]))\d{5}
+range mobile
+ example 62112345
+ pattern 562\d{5}|(?:6\d|7[16-9])\d{6}
+range tollFree
+ example 80012345
+ pattern 800\d{5}
+range premiumRate
+ example 90012345
+ pattern 90[056]\d{5}
+range sharedCost
+ example 80812345
+ pattern 808\d{5}
+range voip
+ example 30123456
+ pattern 3[08]\d{6}
+range uan
+ example 80312345
+ pattern 803\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textME [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Montenegro
+region ME
+countryCode 382
+internationalPrefix 00
+nationalPrefix 0
+format (\d{2})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits [2-9]
+ nationalPrefixRule 0$1
+range general
+ lengths 8 9
+ localLengths 6
+ pattern (?:20|[3-79]\d)\d{6}|80\d{6,7}
+range fixedLine
+ lengths 8
+ localLengths 6
+ example 30234567
+ pattern (?:20[2-8]|3(?:[0-2][2-7]|3[24-7])|4(?:0[2-467]|1[2467])|5(?:0[2467]|1[24-7]|2[2-467]))\d{5}
+range mobile
+ lengths 8
+ example 60123456
+ pattern 6(?:[07-9]\d|3[024]|6[0-25])\d{5}
+range tollFree
+ example 80080002
+ pattern 80(?:[0-2578]|9\d)\d{5}
+range premiumRate
+ lengths 8
+ example 94515151
+ pattern 9(?:4[1568]|5[178])\d{5}
+range voip
+ lengths 8
+ example 78108780
+ pattern 78[1-49]\d{5}
+range uan
+ lengths 8
+ example 77273012
+ pattern 77[1-9]\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textMF [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name St. Martin
+region MF
+countryCode 590
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+range general
+ lengths 9
+ pattern 7090\d{5}|(?:[56]9|[89]\d)\d{7}
+range fixedLine
+ example 590271234
+ pattern (?:59(?:0(?:[0-589]\d|6[0-689]|7[07-9])|87\d)|80[6-9]\d\d)\d{4}
+range mobile
+ example 690001234
+ pattern (?:69(?:0\d\d|1(?:2[2-9]|3[0-5]))|7090[0-4])\d{4}
+range tollFree
+ example 800012345
+ pattern 80[0-5]\d{6}
+range premiumRate
+ example 810123456
+ pattern 8[129]\d{7}
+range voip
+ example 976012345
+ pattern 9(?:(?:39[5-7]|76[018])\d|475[0-6])\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textMG [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Madagascar
+region MG
+countryCode 261
+internationalPrefix 00
+nationalPrefix 0
+nationalPrefixForParsing ([24-9]\d{6})$|0
+nationalPrefixTransformRule 20$1
+format (\d{2})(\d{2})(\d{3})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [23]
+ nationalPrefixRule 0$1
+range general
+ lengths 9
+ localLengths 7
+ pattern [23]\d{8}
+range fixedLine
+ localLengths 7
+ example 202123456
+ pattern 2072[29]\d{4}|20(?:2\d|4[47]|5[3467]|6[279]|7[356]|8[268]|9[2457])\d{5}
+range mobile
+ example 321234567
+ pattern 3[2-9]\d{7}
+range voip
+ example 221234567
+ pattern 22\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textMH [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Marshall Islands
+region MH
+countryCode 692
+internationalPrefix 011
+nationalPrefix 1
+format (\d{3})(\d{4})
+ template $1-$2
+ leadingDigits [2-6]
+range general
+ lengths 7
+ pattern 329\d{4}|(?:[256]\d|45)\d{5}
+range fixedLine
+ example 2471234
+ pattern (?:247|528|625)\d{4}
+range mobile
+ example 2351234
+ pattern (?:(?:23|54)5|329|45[35-8])\d{4}
+range voip
+ example 6351234
+ pattern 635\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textMK [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name North Macedonia
+region MK
+countryCode 389
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d)(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 2|34[47]|4(?:[37]7|5[47]|64)
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [347]
+ nationalPrefixRule 0$1
+format (\d{3})(\d)(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [58]
+ nationalPrefixRule 0$1
+range general
+ lengths 8
+ localLengths 6 7
+ pattern [2-578]\d{7}
+range fixedLine
+ localLengths 6 7
+ example 22012345
+ pattern (?:(?:2(?:62|77)0|3444)\d|4[56]440)\d{3}|(?:34|4[357])700\d{3}|(?:2(?:[0-3]\d|5[0-578]|6[01]|82)|3(?:1[3-68]|[23][2-68]|4[23568])|4(?:[23][2-68]|4[3-68]|5[2568]|6[25-8]|7[24-68]|8[4-68]))\d{5}
+range mobile
+ example 72345678
+ pattern 7(?:3555|(?:474|9[019]7)7)\d{3}|7(?:[0-25-8]\d\d|3(?:[1-478]\d|6[01])|4(?:2\d|60|7[01578])|9(?:[2-4]\d|5[01]|7[015]))\d{4}
+range tollFree
+ example 80012345
+ pattern 800\d{5}
+range premiumRate
+ example 50012345
+ pattern 5\d{7}
+range sharedCost
+ example 80123456
+ pattern 8(?:0[1-9]|[1-9]\d)\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textML [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Mali
+region ML
+countryCode 223
+internationalPrefix 00
+format (\d{4})
+ template $1
+ internationalTemplate NA
+ leadingDigits 67[057-9]|74[045]
+ leadingDigits 67(?:0[09]|[59]9|77|8[89])|74(?:0[02]|44|55)
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [24-9]
+range general
+ lengths 8
+ pattern [24-9]\d{7}
+range noInternationalDialling
+ pattern 80\d{6}
+range fixedLine
+ example 20212345
+ pattern 2(?:07[0-8]|12[67])\d{4}|(?:2(?:02|1[4-689])|4(?:0[0-4]|4[1-69]))\d{5}
+range mobile
+ example 65012345
+ pattern 2(?:0(?:01|79)|17\d)\d{4}|(?:5[0-3]|[679]\d|8[2-59])\d{6}
+range tollFree
+ example 80012345
+ pattern 80\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textMM [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Myanmar (Burma)
+region MM
+countryCode 95
+internationalPrefix 00
+nationalPrefix 0
+format (\d)(\d{2})(\d{3})
+ template $1 $2 $3
+ leadingDigits 16|2
+ nationalPrefixRule 0$1
+format (\d{2})(\d{2})(\d{3})
+ template $1 $2 $3
+ leadingDigits 4(?:[2-46]|5[3-5])|5|6(?:[1-689]|7[235-7])|7(?:[0-4]|5[2-7])|8[1-5]|(?:60|86)[23]
+ nationalPrefixRule 0$1
+format (\d)(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits [12]|452|678|86
+ leadingDigits [12]|452|6788|86
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits [4-7]|8[1-35]
+ nationalPrefixRule 0$1
+format (\d)(\d{3})(\d{4,6})
+ template $1 $2 $3
+ leadingDigits 9(?:2[0-4]|[35-9]|4[137-9])
+ nationalPrefixRule 0$1
+format (\d)(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits 2
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 8
+ nationalPrefixRule 0$1
+format (\d)(\d{3})(\d{3})(\d{3})
+ template $1 $2 $3 $4
+ leadingDigits 92
+ nationalPrefixRule 0$1
+format (\d)(\d{5})(\d{4})
+ template $1 $2 $3
+ leadingDigits 9
+ nationalPrefixRule 0$1
+range general
+ lengths 6 7 8 9 10
+ localLengths 5
+ pattern 1\d{5,7}|95\d{6}|(?:[4-7]|9[0-46-9])\d{6,8}|(?:2|8\d)\d{5,8}
+range fixedLine
+ lengths 6 7 8 9
+ localLengths 5
+ example 1234567
+ pattern (?:1(?:(?:12|[28]\d|3[56]|7[3-6]|9[0-6])\d|4(?:2[29]|7[0-2]|83)|6)|2(?:2(?:00|8[34])|4(?:0\d|22|7[0-2]|83)|51\d\d)|4(?:2(?:2\d\d|48[013])|3(?:20\d|4(?:70|83)|56)|420\d|5(?:2\d|470))|6(?:0(?:[23]|88\d)|(?:124|[56]2\d)\d|2472|3(?:20\d|470)|4(?:2[04]\d|472)|7(?:3\d\d|4[67]0|8(?:[01459]\d|8))))\d{4}|5(?:2(?:2\d{5,6}|47[02]\d{4})|(?:3472|4(?:2(?:1|86)|470)|522\d|6(?:20\d|483)|7(?:20\d|48[01])|8(?:20\d|47[02])|9(?:20\d|470))\d{4})|7(?:(?:0470|4(?:25\d|470)|5(?:202|470|96\d))\d{4}|1(?:20\d{4,5}|4(?:70|83)\d{4}))|8(?:1(?:2\d{5,6}|4(?:10|7[01]\d)\d{3})|2(?:2\d{5,6}|(?:320|490\d)\d{3})|(?:3(?:2\d\d|470)|4[24-7]|5(?:(?:2\d|51)\d|4(?:[1-35-9]\d|4[0-57-9]))|6[23])\d{4})|(?:1[2-6]\d|4(?:2[24-8]|3[2-7]|[46][2-6]|5[3-5])|5(?:[27][2-8]|3[2-68]|4[24-8]|5[23]|6[2-4]|8[24-7]|9[2-7])|6(?:[19]20|42[03-6]|(?:52|7[45])\d)|7(?:[04][24-8]|[15][2-7]|22|3[2-4])|8(?:1[2-689]|2[2-8]|(?:[35]2|64)\d))\d{4}|25\d{5,6}|(?:2[2-9]|6(?:1[2356]|[24][2-6]|3[24-6]|5[2-4]|6[2-8]|7[235-7]|8[245]|9[24])|8(?:3[24]|5[245]))\d{4}
+range mobile
+ lengths 7 8 9 10
+ example 92123456
+ pattern (?:17[01]|9(?:2(?:[0-4]|[56]\d\d)|(?:3(?:[0-36]|4\d)|(?:6\d|8[89]|9[4-8])\d|7(?:3|40|[5-9]\d))\d|4(?:(?:[0245]\d|[1379])\d|88)|5[0-6])\d)\d{4}|9[69]1\d{6}|9(?:[68]\d|9[089])\d{5}
+range tollFree
+ lengths 10
+ example 8008001234
+ pattern 80080(?:0[1-9]|2\d)\d{3}
+range voip
+ lengths 8
+ example 13331234
+ pattern 1333\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textMN [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Mongolia
+region MN
+countryCode 976
+internationalPrefix 001
+nationalPrefix 0
+format (\d{2})(\d{2})(\d{4})
+ template $1 $2 $3
+ leadingDigits 11|2[16]
+ nationalPrefixRule 0$1
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits [5-9]
+format (\d{3})(\d{5,6})
+ template $1 $2
+ leadingDigits [12]2[1-3]
+ nationalPrefixRule 0$1
+format (\d{4})(\d{5,6})
+ template $1 $2
+ leadingDigits [12](?:27|3[2-8]|4[2-68]|5[1-4689])
+ leadingDigits [12](?:27|3[2-8]|4[2-68]|5[1-4689])[0-3]
+ nationalPrefixRule 0$1
+format (\d{5})(\d{4,5})
+ template $1 $2
+ leadingDigits [12]
+ nationalPrefixRule 0$1
+range general
+ lengths 8 9 10
+ localLengths 4 5 6
+ pattern [12]\d{7,9}|[5-9]\d{7}
+range fixedLine
+ localLengths 4 5 6
+ example 53123456
+ pattern [12](?:2[1-3]|(?:3[2-8]|4[2-68]|5[1-4689])\d)\d{5,6}|7(?:0(?:[0-5]\d|7[078]|80)|128)\d{4}|[12]27\d{6}|(?:11|2[16]|5[368])\d{6}
+range mobile
+ lengths 8
+ example 88123456
+ pattern (?:87[01]|92[0139])\d{5}|(?:5[05]|6[069]|7[28]|8[0135689]|9[013-9])\d{6}
+range voip
+ lengths 8
+ example 75123456
+ pattern 712[0-79]\d{4}|7(?:1[013-9]|[5-79]\d)\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textMO [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Macao
+region MO
+countryCode 853
+internationalPrefix 00
+format (\d{4})(\d{3})
+ template $1 $2
+ leadingDigits 0
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits [268]
+range general
+ lengths 7 8
+ pattern 0800\d{3}|(?:28|[68]\d)\d{6}
+range fixedLine
+ lengths 8
+ example 28212345
+ pattern (?:28[2-9]|8(?:11|[2-57-9]\d))\d{5}
+range mobile
+ lengths 8
+ example 66123456
+ pattern 6800[0-79]\d{3}|6(?:[235]\d\d|6(?:0[0-5]|[1-9]\d)|8(?:0[1-9]|[14-8]\d|2[5-9]|[39][0-4]))\d{4}
+range tollFree
+ lengths 7
+ example 0800501
+ pattern 0800\d{3}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textMP [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Northern Mariana Islands
+region MP
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+nationalPrefixForParsing ([2-9]\d{6})$|1
+nationalPrefixTransformRule 670$1
+leadingDigits 670
+range general
+ lengths 10
+ localLengths 7
+ pattern [58]\d{9}|(?:67|90)0\d{7}
+range fixedLine
+ localLengths 7
+ example 6702345678
+ pattern 670(?:2(?:3[3-7]|56|8[4-8])|32[1-38]|4(?:33|8[348])|5(?:32|55|88)|6(?:64|70|82)|78[3589]|8[3-9]8|989)\d{4}
+range mobile
+ localLengths 7
+ example 6702345678
+ pattern 670(?:2(?:3[3-7]|56|8[4-8])|32[1-38]|4(?:33|8[348])|5(?:32|55|88)|6(?:64|70|82)|78[3589]|8[3-9]8|989)\d{4}
+range tollFree
+ example 8002123456
+ pattern 8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002123456
+ pattern 900[2-9]\d{6}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textMQ [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Martinique
+region MQ
+countryCode 596
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{3})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [5-79]|8(?:0[6-9]|[36])
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 8
+ nationalPrefixRule 0$1
+range general
+ lengths 9
+ pattern 7091\d{5}|(?:[56]9|[89]\d)\d{7}
+range fixedLine
+ example 596301234
+ pattern (?:59(?:6(?:[03-7]\d|1[05]|2[7-9]|8[0-39]|9[04-9])|89\d)|80[6-9]\d\d|9(?:477[6-9]|767[4589]))\d{4}
+range mobile
+ example 696201234
+ pattern (?:69[67]\d\d|7091[0-3])\d{4}
+range tollFree
+ example 800012345
+ pattern 80[0-5]\d{6}
+range premiumRate
+ example 810123456
+ pattern 8[129]\d{7}
+range voip
+ example 976612345
+ pattern 9(?:397[0-3]|477[0-5]|76(?:6\d|7[0-367]))\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textMR [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Mauritania
+region MR
+countryCode 222
+internationalPrefix 00
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [2-478]
+range general
+ lengths 8
+ pattern 800\d{5}|(?:[2-4]\d|77)\d{6}
+range fixedLine
+ example 35123456
+ pattern (?:25[08]|35\d|45[1-7])\d{5}
+range mobile
+ example 22123456
+ pattern (?:[2-4][0-46-9]|77)\d{6}
+range tollFree
+ example 80012345
+ pattern 800\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textMS [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Montserrat
+region MS
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+nationalPrefixForParsing ([34]\d{6})$|1
+nationalPrefixTransformRule 664$1
+leadingDigits 664
+mobilePortable
+range general
+ lengths 10
+ localLengths 7
+ pattern (?:[58]\d\d|664|900)\d{7}
+range fixedLine
+ localLengths 7
+ example 6644912345
+ pattern 6644(?:1[0-3]|91)\d{4}
+range mobile
+ localLengths 7
+ example 6644923456
+ pattern 664(?:3(?:49|9[1-6])|49[2-6])\d{4}
+range tollFree
+ example 8002123456
+ pattern 8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002123456
+ pattern 900[2-9]\d{6}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textMT [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Malta
+region MT
+countryCode 356
+internationalPrefix 00
+mobilePortable
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits [2357-9]
+range general
+ lengths 8
+ pattern 3550\d{4}|(?:[2579]\d\d|800)\d{5}
+range fixedLine
+ example 21001234
+ pattern 20(?:3[1-4]|6[059])\d{4}|2(?:0[19]|[1-357]\d|60)\d{5}
+range mobile
+ example 96961234
+ pattern (?:7(?:210|[79]\d\d)|9(?:[29]\d\d|69[67]|8(?:1[1-3]|89|97)))\d{4}
+range pager
+ example 71171234
+ pattern 7117\d{4}
+range tollFree
+ example 80071234
+ pattern 800(?:02|[3467]\d)\d{3}
+range premiumRate
+ example 50037123
+ pattern 5(?:0(?:0(?:37|43)|(?:6\d|70|9[0168])\d)|[12]\d0[1-5])\d{3}
+range voip
+ example 35501234
+ pattern 3550\d{4}
+range uan
+ example 50112345
+ pattern 501\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textMU [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Mauritius
+region MU
+countryCode 230
+internationalPrefix 0(?:0|[24-7]0|3[03])
+preferredInternationalPrefix 020
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits [2-46]|8[013]
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits [57]
+format (\d{5})(\d{5})
+ template $1 $2
+ leadingDigits 8
+range general
+ lengths 7 8 10
+ pattern (?:[57]|8\d\d)\d{7}|[2-468]\d{6}
+range fixedLine
+ lengths 7 8
+ example 54480123
+ pattern (?:2(?:[0346-8]\d|1[0-8])|4(?:[013568]\d|2[0-24-8]|71|90)|54(?:[3-5]\d|71)|6\d\d|8(?:14|3[129]))\d{4}
+range mobile
+ lengths 8
+ example 52512345
+ pattern 5(?:4(?:2[1-389]|7[1-9])|87[15-8])\d{4}|(?:5(?:2[5-9]|4[3-689]|[57]\d|8[0-689]|9[0-8])|7(?:0[0-7]|3[013]))\d{5}
+range pager
+ lengths 7
+ example 2190123
+ pattern 219\d{4}
+range tollFree
+ lengths 7 10
+ example 8001234
+ pattern 802\d{7}|80[0-2]\d{4}
+range premiumRate
+ lengths 7
+ example 3012345
+ pattern 30\d{5}
+range voip
+ lengths 7
+ example 3201234
+ pattern 3(?:20|9\d)\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textMV [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Maldives
+region MV
+countryCode 960
+internationalPrefix 0(?:0|19)
+preferredInternationalPrefix 00
+format (\d{3})(\d{4})
+ template $1-$2
+ leadingDigits [34679]
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [89]
+range general
+ lengths 7 10
+ pattern (?:800|9[0-57-9]\d)\d{7}|[34679]\d{6}
+range fixedLine
+ lengths 7
+ example 6701234
+ pattern (?:3(?:0[0-4]|3[0-59])|6(?:[58][024689]|6[024-68]|7[02468]))\d{4}
+range mobile
+ lengths 7
+ example 7712345
+ pattern (?:46[46]|[79]\d\d)\d{4}
+range tollFree
+ lengths 10
+ example 8001234567
+ pattern 800\d{7}
+range premiumRate
+ lengths 10
+ example 9001234567
+ pattern 900\d{7}
+range uan
+ lengths 7
+ example 4001234
+ pattern 4(?:0[01]|50)\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textMW [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Malawi
+region MW
+countryCode 265
+internationalPrefix 00
+nationalPrefix 0
+format (\d)(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 1[2-9]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [1-37-9]
+ nationalPrefixRule 0$1
+range general
+ lengths 7 9
+ pattern (?:[1289]\d|31|77)\d{7}|1\d{6}
+range fixedLine
+ lengths 7
+ example 1234567
+ pattern 1[2-9]\d{5}
+range mobile
+ lengths 9
+ example 991234567
+ pattern 111\d{6}|(?:2[12]|31|77|[89][89])\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textMX [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Mexico
+region MX
+countryCode 52
+internationalPrefix 0[09]
+preferredInternationalPrefix 00
+mobilePortable
+format (\d{5})
+ template $1
+ internationalTemplate NA
+ leadingDigits 53
+format (\d{2})(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits 33|5[56]|81
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [2-9]
+range general
+ lengths 10
+ localLengths 7 8
+ pattern [2-9]\d{9}
+range fixedLine
+ localLengths 7 8
+ example 2001234567
+ pattern (?:2(?:0[01]|2\d|3[1-35-8]|4[13-9]|7[1-689]|8[1-578]|9[467])|3(?:1[1-79]|[2458][1-9]|3\d|7[1-8]|9[1-5])|4(?:1[1-57-9]|[267][1-9]|3[1-8]|[45]\d|8[1-35-9]|9[2-689])|5(?:[56]\d|88|9[1-79])|6(?:1[2-68]|[2-4][1-9]|5[1-36-9]|6[0-57-9]|7[1-7]|8[67]|9[4-8])|7(?:[1346][1-9]|[27]\d|5[13-9]|8[1-69]|9[17])|8(?:1\d|2[13-689]|3[1-6]|4[124-6]|6[1246-9]|7[0-378]|9[12479])|9(?:1[346-9]|2[1-4]|3[2-46-8]|5[1348]|[69]\d|7[12]|8[1-8]))\d{7}
+range mobile
+ localLengths 7 8
+ example 2221234567
+ pattern (?:2(?:2\d|3[1-35-8]|4[13-9]|7[1-689]|8[1-578]|9[467])|3(?:1[1-79]|[2458][1-9]|3\d|7[1-8]|9[1-5])|4(?:1[1-57-9]|[267][1-9]|3[1-8]|[45]\d|8[1-35-9]|9[2-689])|5(?:[56]\d|88|9[1-79])|6(?:1[2-68]|[2-4][1-9]|5[1-36-9]|6[0-57-9]|7[1-7]|8[67]|9[4-8])|7(?:[1346][1-9]|[27]\d|5[13-9]|8[1-69]|9[17])|8(?:1\d|2[13-689]|3[1-6]|4[124-6]|6[1246-9]|7[0-378]|9[12479])|9(?:1[346-9]|2[1-4]|3[2-46-8]|5[1348]|[69]\d|7[12]|8[1-8]))\d{7}
+range tollFree
+ example 8001234567
+ pattern 8(?:00|88)\d{7}
+range premiumRate
+ example 9001234567
+ pattern 900\d{7}
+range sharedCost
+ example 3001234567
+ pattern 300\d{7}
+range personalNumber
+ example 5001234567
+ pattern 500\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textMY [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Malaysia
+region MY
+countryCode 60
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d)(\d{3})(\d{4})
+ template $1-$2 $3
+ leadingDigits [4-79]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3,4})
+ template $1-$2 $3
+ leadingDigits 1(?:[02469]|[378][1-9]|53)|8
+ leadingDigits 1(?:[02469]|[37][1-9]|53|8(?:[1-46-9]|5[7-9]))|8
+ nationalPrefixRule 0$1
+format (\d)(\d{4})(\d{4})
+ template $1-$2 $3
+ leadingDigits 3
+ nationalPrefixRule 0$1
+format (\d)(\d{3})(\d{2})(\d{4})
+ template $1-$2-$3-$4
+ leadingDigits 1(?:[367]|80)
+format (\d{3})(\d{3})(\d{4})
+ template $1-$2 $3
+ leadingDigits 15
+ nationalPrefixRule 0$1
+format (\d{2})(\d{4})(\d{4})
+ template $1-$2 $3
+ leadingDigits 1
+ nationalPrefixRule 0$1
+range general
+ lengths 8 9 10
+ localLengths 6 7
+ pattern 1\d{8,9}|(?:3\d|[4-9])\d{7}
+range fixedLine
+ lengths 8 9
+ localLengths 6 7
+ example 323856789
+ pattern 427[01]\d{4}|(?:3(?:2[0-36-9]|3[0-368]|4[0-278]|5[0-24-8]|6[0-467]|7[1246-9]|8\d|9[0-57])\d|4(?:2[0-689]|[3-79]\d|8[1-35689])|5(?:2[0-589]|[3468]\d|5[0-489]|7[1-9]|9[23])|6(?:2[2-9]|3[1357-9]|[46]\d|5[0-6]|7[0-35-9]|85|9[015-8])|7(?:[2579]\d|3[03-68]|4[0-8]|6[5-9]|8[0-35-9])|8(?:[24][2-8]|3[2-5]|5[2-7]|6[2-589]|7[2-578]|[89][2-9])|9(?:0[57]|13|[25-7]\d|[3489][0-8]))\d{5}
+range mobile
+ lengths 9 10
+ example 123456789
+ pattern 1(?:(?:1888[689]|4400|8(?:47|8[27])[0-4])\d{4}|9\d{7,8})|1(?:0(?:[23568]\d|4[0-6]|7[016-9]|9[0-8])|1(?:[1-5]\d\d|6(?:0[5-9]|[1-9]\d)|7(?:[0-4]\d|5[0-79]|6[02-4]|8[02-5]))|(?:[26]\d|[37][1-9]|4[235-9])\d|5(?:31|9\d\d)|8(?:1[23]|[236]\d|4[06]|5(?:46|[7-9])|7[016-9]|8[01]|9[0-8]))\d{5}
+range tollFree
+ lengths 10
+ example 1300123456
+ pattern 1[378]00\d{6}
+range premiumRate
+ lengths 10
+ example 1600123456
+ pattern 1600\d{6}
+range voip
+ lengths 10
+ example 1546012345
+ pattern 15(?:4(?:6[0-4]\d|8(?:0[125]|[17]\d|21|3[01]|4[01589]|5[014]|6[02]))|6(?:32[0-6]|78\d))\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textMZ [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Mozambique
+region MZ
+countryCode 258
+internationalPrefix 00
+format (\d{2})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits 2|8[2-9]
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 8
+range general
+ lengths 8 9
+ pattern (?:2|8\d)\d{7}
+range fixedLine
+ lengths 8
+ example 21123456
+ pattern 2(?:[1346]\d|5[0-2]|[78][12]|93)\d{5}
+range mobile
+ lengths 9
+ example 821234567
+ pattern 8[2-9]\d{7}
+range tollFree
+ lengths 9
+ example 800123456
+ pattern 800\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textNA [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Namibia
+region NA
+countryCode 264
+internationalPrefix 00
+nationalPrefix 0
+format (\d{2})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 88
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits 6
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 87
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 8
+ nationalPrefixRule 0$1
+range general
+ lengths 8 9
+ pattern [68]\d{7,8}
+range fixedLine
+ example 61221234
+ pattern 64426\d{3}|6(?:1(?:2[2-7]|3[01378]|4[0-4])|254|32[0237]|4(?:27|41|5[25])|52[236-8]|626|7(?:2[2-4]|30))\d{4,5}|6(?:1(?:(?:0\d|2[0189]|3[24-69]|4[5-9])\d|17|69|7[014])|2(?:17|5[0-36-8]|69|70)|3(?:17|2[14-689]|34|6[289]|7[01]|81)|4(?:17|2[0-2]|4[06]|5[0137]|69|7[01])|5(?:17|2[0459]|69|7[01])|6(?:17|25|38|42|69|7[01])|7(?:17|2[569]|3[13]|6[89]|7[01]))\d{4}
+range mobile
+ lengths 9
+ example 811234567
+ pattern (?:60|8[1245])\d{7}
+range tollFree
+ lengths 9
+ example 800123456
+ pattern 80\d{7}
+range premiumRate
+ lengths 9
+ example 870123456
+ pattern 8701\d{5}
+range voip
+ example 88612345
+ pattern 8(?:3\d\d|86)\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textNC [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name New Caledonia
+region NC
+countryCode 687
+internationalPrefix 00
+format (\d{3})
+ template $1
+ internationalTemplate NA
+ leadingDigits 5[6-8]
+format (\d{2})(\d{2})(\d{2})
+ template $1.$2.$3
+ leadingDigits [02-57-9]
+range general
+ lengths 6
+ pattern (?:050|[2-57-9]\d\d)\d{3}
+range fixedLine
+ example 201234
+ pattern (?:2[03-9]|3[0-5]|4[1-7]|88)\d{4}
+range mobile
+ example 751234
+ pattern (?:[579]\d|8[0-79])\d{4}
+range tollFree
+ example 050012
+ pattern 050\d{3}
+range premiumRate
+ example 366711
+ pattern 36\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textNE [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Niger
+region NE
+countryCode 227
+internationalPrefix 00
+format (\d{2})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 08
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [089]|2[013]|7[0467]
+range general
+ lengths 8
+ pattern [027-9]\d{7}
+range fixedLine
+ example 20201234
+ pattern 2(?:0(?:20|3[1-8]|4[13-5]|5[14]|6[14578]|7[1-578])|1(?:4[145]|5[14]|6[14-68]|7[169]|88))\d{4}
+range mobile
+ example 93123456
+ pattern (?:23|7[0467]|[89]\d)\d{6}
+range tollFree
+ example 08123456
+ pattern 08\d{6}
+range premiumRate
+ example 09123456
+ pattern 09\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textNF [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Norfolk Island
+region NF
+countryCode 672
+internationalPrefix 00
+nationalPrefixForParsing ([0-258]\d{4})$
+nationalPrefixTransformRule 3$1
+format (\d{2})(\d{4})
+ template $1 $2
+ leadingDigits 1[0-3]
+format (\d)(\d{5})
+ template $1 $2
+ leadingDigits [13]
+range general
+ lengths 6
+ localLengths 5
+ pattern [13]\d{5}
+range fixedLine
+ localLengths 5
+ example 106609
+ pattern (?:1(?:06|17|28|39)|3[0-2]\d)\d{3}
+range mobile
+ localLengths 5
+ example 381234
+ pattern (?:14|3[58])\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textNG [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Nigeria
+region NG
+countryCode 234
+internationalPrefix 009
+nationalPrefix 0
+mobilePortable
+format (\d{3})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits [7-9]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 20[129]
+ nationalPrefixRule 0$1
+format (\d{4})(\d{2})(\d{4})
+ template $1 $2 $3
+ leadingDigits 2
+ nationalPrefixRule 0$1
+format (\d{3})(\d{4})(\d{4,5})
+ template $1 $2 $3
+ leadingDigits [78]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{5})(\d{5,6})
+ template $1 $2 $3
+ leadingDigits [78]
+ nationalPrefixRule 0$1
+range general
+ lengths 10 11 12 13 14
+ localLengths 6 7
+ pattern (?:20|9\d)\d{8}|[78]\d{9,13}
+range fixedLine
+ lengths 10
+ localLengths 6 7
+ example 2033123456
+ pattern 20(?:[1259]\d|3[013-9]|4[1-8]|6[024-689]|7[1-79]|8[2-9])\d{6}
+range mobile
+ lengths 10
+ example 8021234567
+ pattern (?:702[0-24-9]|819[01])\d{6}|(?:7(?:0[13-9]|[12]\d)|8(?:0[1-9]|1[0-8])|9(?:0[1-9]|1[0-6]))\d{7}
+range tollFree
+ example 80017591759
+ pattern 800\d{7,11}
+range uan
+ example 7001234567
+ pattern 700\d{7,11}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textNI [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Nicaragua
+region NI
+countryCode 505
+internationalPrefix 00
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits [125-8]
+range general
+ lengths 8
+ pattern (?:1800|[25-8]\d{3})\d{4}
+range fixedLine
+ example 21234567
+ pattern 2\d{7}
+range mobile
+ example 81234567
+ pattern (?:5(?:5[0-7]|[78]\d)|6(?:20|3[035]|4[045]|5[05]|77|8[1-9]|9[059])|(?:7[5-8]|8\d)\d)\d{5}
+range tollFree
+ example 18001234
+ pattern 1800\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textNL [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Netherlands
+region NL
+countryCode 31
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{4})
+ template $1
+ internationalTemplate NA
+ leadingDigits 1[238]|[34]
+format (\d{2})(\d{3,4})
+ template $1 $2
+ internationalTemplate NA
+ leadingDigits 14
+format (\d{6})
+ template $1
+ internationalTemplate NA
+ leadingDigits 1
+format (\d{3})(\d{4,7})
+ template $1 $2
+ leadingDigits [89]0
+ nationalPrefixRule 0$1
+format (\d{2})(\d{7})
+ template $1 $2
+ leadingDigits 66
+ nationalPrefixRule 0$1
+format (\d)(\d{8})
+ template $1 $2
+ leadingDigits 6
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 1[16-8]|2[259]|3[124]|4[17-9]|5[124679]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [1-578]|91
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{5})
+ template $1 $2 $3
+ leadingDigits 9
+ nationalPrefixRule 0$1
+range general
+ lengths 5 6 7 8 9 10 11
+ pattern (?:[124-7]\d\d|3(?:[02-9]\d|1[0-8]))\d{6}|8\d{6,9}|9\d{6,10}|1\d{4,5}
+range noInternationalDialling
+ lengths 5 6
+ pattern 140(?:1[035]|2[0346]|3[03568]|4[0356]|5[0358]|8[458])|140(?:1[16-8]|2[259]|3[124]|4[17-9]|5[124679]|7)\d
+range fixedLine
+ lengths 9
+ example 101234567
+ pattern (?:1(?:[035]\d|1[13-578]|6[124-8]|7[24]|8[0-467])|2(?:[0346]\d|2[2-46-9]|5[125]|9[479])|3(?:[03568]\d|1[3-8]|2[01]|4[1-8])|4(?:[0356]\d|1[1-368]|7[58]|8[15-8]|9[23579])|5(?:[0358]\d|[19][1-9]|2[1-57-9]|4[13-8]|6[126]|7[0-3578])|7\d\d)\d{6}
+range mobile
+ lengths 9 11
+ example 612345678
+ pattern (?:6[1-58]|970\d)\d{7}
+range pager
+ lengths 9
+ example 662345678
+ pattern 66\d{7}
+range tollFree
+ lengths 7 8 9 10
+ example 8001234
+ pattern 800\d{4,7}
+range premiumRate
+ lengths 7 8 9 10
+ example 9061234
+ pattern 90[069]\d{4,7}
+range voip
+ lengths 9
+ example 851234567
+ pattern (?:85|91)\d{7}
+range uan
+ lengths 5 6 9
+ example 14020
+ pattern 140(?:1[035]|2[0346]|3[03568]|4[0356]|5[0358]|8[458])|(?:140(?:1[16-8]|2[259]|3[124]|4[17-9]|5[124679]|7)|8[478]\d{6})\d
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textNO [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Norway
+region NO
+countryCode 47
+internationalPrefix 00
+leadingDigits [02-689]|7[0-8]
+mobilePortable
+format (\d{3})(\d{2})(\d{3})
+ template $1 $2 $3
+ leadingDigits 8
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [2-79]
+range general
+ lengths 5 8
+ pattern (?:0|[2-9]\d{3})\d{4}
+range fixedLine
+ lengths 8
+ example 21234567
+ pattern (?:2[1-4]|3[1-3578]|5[1-35-7]|6[1-46-9]|7[0-8])\d{6}
+range mobile
+ lengths 8
+ example 40612345
+ pattern 45(?:[0-24-9]\d|3[0-57-9])\d{4}|(?:4[016-8]|9\d)\d{6}
+range tollFree
+ lengths 8
+ example 80012345
+ pattern 80[01]\d{5}
+range premiumRate
+ lengths 8
+ example 82012345
+ pattern 82[09]\d{5}
+range sharedCost
+ lengths 8
+ example 81021234
+ pattern 810(?:0[0-6]|[2-8]\d)\d{3}
+range personalNumber
+ lengths 8
+ example 88012345
+ pattern 880\d{5}
+range voip
+ lengths 8
+ example 85012345
+ pattern 85[0-5]\d{5}
+range uan
+ example 02000
+ pattern (?:0[235-9]|81(?:0(?:0[7-9]|1\d)|5\d\d))\d{3}
+range voicemail
+ lengths 8
+ example 81212345
+ pattern 81[23]\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textNP [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Nepal
+region NP
+countryCode 977
+internationalPrefix 00
+nationalPrefix 0
+format (\d)(\d{7})
+ template $1-$2
+ leadingDigits 1[2-6]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{6})
+ template $1-$2
+ leadingDigits 1[01]|[2-8]|9(?:[1-59]|[67][2-6])
+ nationalPrefixRule 0$1
+format (\d{3})(\d{7})
+ template $1-$2
+ leadingDigits 9
+format (\d{4})(\d{2})(\d{5})
+ template $1-$2-$3
+ internationalTemplate NA
+ leadingDigits 1
+range general
+ lengths 8 10 11
+ localLengths 6 7
+ pattern (?:1\d|9)\d{9}|[1-9]\d{7}
+range fixedLine
+ lengths 8
+ localLengths 6 7
+ example 14567890
+ pattern (?:1[0-6]\d|99[02-6])\d{5}|(?:2[13-79]|3[135-8]|4[146-9]|5[135-7]|6[13-9]|7[15-9]|8[1-46-9]|9[1-7])[2-6]\d{5}
+range mobile
+ lengths 10
+ example 9841234567
+ pattern 9(?:00|6[0-3]|7[0-24-6]|8[0-24-68])\d{7}
+range tollFree
+ lengths 11
+ example 16600101234
+ pattern 1(?:66001|800\d\d)\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textNR [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Nauru
+region NR
+countryCode 674
+internationalPrefix 00
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits [24-9]
+range general
+ lengths 7
+ pattern (?:222|444|(?:55|8\d)\d|666|777|999)\d{4}
+range fixedLine
+ example 4441234
+ pattern 444\d{4}
+range mobile
+ example 5551234
+ pattern (?:222|55[3-9]|666|777|8\d\d|999)\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textNU [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Niue
+region NU
+countryCode 683
+internationalPrefix 00
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits 8
+range general
+ lengths 4 7
+ pattern (?:[4-7]|888\d)\d{3}
+range fixedLine
+ lengths 4
+ example 7012
+ pattern [47]\d{3}
+range mobile
+ example 8884012
+ pattern (?:[56]|888[1-9])\d{3}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textNZ [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name New Zealand
+region NZ
+countryCode 64
+internationalPrefix 0(?:0|161)
+preferredInternationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{2})(\d{3,8})
+ template $1 $2
+ leadingDigits 8[1-79]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2})(\d{2,3})
+ template $1 $2 $3
+ leadingDigits 50[036-8]|8|90
+ leadingDigits 50(?:[0367]|88)|8|90
+ nationalPrefixRule 0$1
+format (\d)(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 24|[346]|7[2-57-9]|9[2-9]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits 2(?:10|74)|[589]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3,4})(\d{4})
+ template $1 $2 $3
+ leadingDigits 2[028]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3})(\d{2,6})
+ template $1 $2 $3 $4
+ leadingDigits 1
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3,5})
+ template $1 $2 $3
+ leadingDigits 2(?:[169]|7[0-35-9])|7
+ nationalPrefixRule 0$1
+range general
+ lengths 5 6 7 8 9 10 11 12 13 14
+ pattern 11\d{8,12}|[29]\d{7,9}|(?:[34]\d|6[0-35-9])\d{6}|50\d{5}(?:\d{2,3})?|7\d{7,8}|8\d{4,9}
+range fixedLine
+ lengths 8
+ localLengths 7
+ example 32345678
+ pattern 240\d{5}|(?:3[2-79]|[49][2-9]|6[235-9]|7[2-57-9])\d{6}
+range mobile
+ lengths 8 9 10
+ example 211234567
+ pattern 2(?:[0-27-9]\d|6)\d{6,7}|2(?:1\d|75)\d{5}
+range tollFree
+ lengths 8 9 10
+ example 800123456
+ pattern 508\d{6,7}|80\d{6,8}
+range premiumRate
+ lengths 7 8 9 10 11 12 13 14
+ example 900123456
+ pattern 11\d{8,12}|50(?:0[08]|30|66|77|88)\d{3}|90\d{6,8}
+range personalNumber
+ lengths 9
+ example 701234567
+ pattern 70\d{7}
+range uan
+ lengths 5 6 7 8 9 10
+ example 83012378
+ pattern 8(?:1[16-9]|22|3\d|4[045]|5[459]|6[235-9]|7[0-3579]|90)\d{2,7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textOM [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Oman
+region OM
+countryCode 968
+internationalPrefix 00
+mobilePortable
+format (\d{3})(\d{4,6})
+ template $1 $2
+ leadingDigits [58]
+format (\d{2})(\d{6})
+ template $1 $2
+ leadingDigits 2
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits [179]
+range general
+ lengths 7 8 9
+ pattern (?:1505|[279]\d{3}|500)\d{4}|800\d{5,6}
+range fixedLine
+ lengths 8
+ example 23123456
+ pattern 2[1-6]\d{6}
+range mobile
+ lengths 8
+ example 92123456
+ pattern (?:1505|90[1-9]\d)\d{4}|(?:7[124-9]|9[1-9])\d{6}
+range tollFree
+ example 80071234
+ pattern 8007\d{4,5}|(?:500|800[05])\d{4}
+range premiumRate
+ lengths 8
+ example 90012345
+ pattern 900\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textPA [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Panama
+region PA
+countryCode 507
+internationalPrefix 00
+mobilePortable
+format (\d{3})(\d{4})
+ template $1-$2
+ leadingDigits [1-57-9]
+format (\d{4})(\d{4})
+ template $1-$2
+ leadingDigits [68]
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 8
+range general
+ lengths 7 8 10 11
+ pattern (?:00800|8\d{3})\d{6}|[68]\d{7}|[1-57-9]\d{6}
+range fixedLine
+ lengths 7
+ example 2001234
+ pattern (?:1(?:0\d|1[0479]|2[37]|3[0137]|4[147]|5[05]|6[058]|7[0167]|8[2358]|9[1389])|2(?:[0235-79]\d|1[0-7]|4[013-9]|8[02-9])|3(?:[0147-9]\d|[25][0-5]|33|6[068])|4(?:00|3[0-79]|4\d|7[0-57-9])|5(?:[01]\d|2[0-7]|[56]0|79)|7(?:0[09]|2[0-26-8]|3[03]|4[04]|5[05-9]|6[0156]|7[0-24-9]|8[4-9]|90)|8(?:09|2[89]|3\d|4[0-24-689]|5[014]|8[02])|9(?:0[5-9]|1[0-35-8]|2[036-9]|3[35-79]|40|5[0457-9]|6[05-9]|7[04-9]|8[235-8]|9\d))\d{4}
+range mobile
+ lengths 7 8
+ example 61234567
+ pattern (?:1[16]1|21[89]|6\d{3}|8(?:1[01]|7[23]))\d{4}
+range tollFree
+ example 8001234
+ pattern 800\d{4,5}|(?:00800|800\d)\d{6}
+range premiumRate
+ lengths 7
+ example 8601234
+ pattern (?:8(?:22|55|60|7[78]|86)|9(?:00|81))\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textPE [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Peru
+region PE
+countryCode 51
+internationalPrefix 00|19(?:1[124]|77|90)00
+preferredInternationalPrefix 00
+nationalPrefix 0
+preferredExtensionPrefix  Anexo 
+mobilePortable
+format (\d{3})(\d{5})
+ template $1 $2
+ leadingDigits 80
+ nationalPrefixRule (0$1)
+format (\d)(\d{7})
+ template $1 $2
+ leadingDigits 1
+ nationalPrefixRule (0$1)
+format (\d{2})(\d{6})
+ template $1 $2
+ leadingDigits [4-8]
+ nationalPrefixRule (0$1)
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 9
+range general
+ lengths 8 9
+ localLengths 6 7
+ pattern (?:[14-8]|9\d)\d{7}
+range fixedLine
+ lengths 8
+ localLengths 6 7
+ example 11234567
+ pattern (?:(?:19[02-68]|(?:4[34]|5[14])[0-8]|687)\d|7(?:173|(?:3[0-8]|55)\d)|8(?:10[05689]|6(?:0[06-9]|1[6-9]|29)|7(?:0[0569]|[56]0)))\d{4}|(?:1[0-8]|4[12]|5[236]|6[1-7]|7[246]|8[2-4])\d{6}
+range mobile
+ lengths 9
+ example 912345678
+ pattern 9\d{8}
+range tollFree
+ lengths 8
+ example 80012345
+ pattern 800\d{5}
+range premiumRate
+ lengths 8
+ example 80512345
+ pattern 805\d{5}
+range sharedCost
+ lengths 8
+ example 80112345
+ pattern 801\d{5}
+range personalNumber
+ lengths 8
+ example 80212345
+ pattern 80[24]\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textPF [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name French Polynesia
+region PF
+countryCode 689
+internationalPrefix 00
+format (\d{2})(\d{2})(\d{2})
+ template $1 $2 $3
+ leadingDigits 44
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 4|8[7-9]
+format (\d{3})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 8
+range general
+ lengths 6 8 9
+ pattern 4\d{5}(?:\d{2})?|8\d{7,8}
+range noInternationalDialling
+ lengths 6
+ pattern 44\d{4}
+range fixedLine
+ lengths 8
+ example 40412345
+ pattern 4(?:0[4-689]|9[4-68])\d{5}
+range mobile
+ lengths 8
+ example 87123456
+ pattern 8[7-9]\d{6}
+range tollFree
+ lengths 9
+ example 800012345
+ pattern 80[0-5]\d{6}
+range voip
+ lengths 8
+ example 49901234
+ pattern 499\d{5}
+range uan
+ lengths 6
+ example 440123
+ pattern 44\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textPG [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Papua New Guinea
+region PG
+countryCode 675
+internationalPrefix 00|140[1-3]
+preferredInternationalPrefix 00
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits 18|[2-69]|85[02-46-9]
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits [78]
+range general
+ lengths 7 8
+ pattern (?:180|[78]\d{3})\d{4}|(?:[2-589]\d|64)\d{5}
+range fixedLine
+ lengths 7
+ example 3123456
+ pattern (?:(?:3[0-2]|4[257]|5[34]|9[78])\d|64[1-9]|85[02-46-9])\d{4}
+range mobile
+ lengths 8
+ example 70123456
+ pattern (?:7\d|8[1-58])\d{6}
+range pager
+ lengths 7
+ example 2700123
+ pattern 27[01]\d{4}
+range tollFree
+ lengths 7
+ example 1801234
+ pattern 180\d{4}
+range voip
+ lengths 7
+ example 2751234
+ pattern 2(?:0[0-7]|7[568])\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textPH [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Philippines
+region PH
+countryCode 63
+internationalPrefix 00
+nationalPrefix 0
+format (\d)(\d{5})
+ template $1 $2
+ leadingDigits 2
+ nationalPrefixRule (0$1)
+format (\d{4})(\d{4,6})
+ template $1 $2
+ leadingDigits 3(?:23|39|46)|4(?:2[3-6]|[35]9|4[26]|76)|544|88[245]|(?:52|64|86)2
+ leadingDigits 3(?:230|397|461)|4(?:2(?:35|[46]4|51)|396|4(?:22|63)|59[347]|76[15])|5(?:221|446)|642[23]|8(?:622|8(?:[24]2|5[13]))
+ nationalPrefixRule (0$1)
+format (\d{5})(\d{4})
+ template $1 $2
+ leadingDigits 346|4(?:27|9[35])|883
+ leadingDigits 3469|4(?:279|9(?:30|56))|8834
+ nationalPrefixRule (0$1)
+format (\d)(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits 2
+ nationalPrefixRule (0$1)
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [3-7]|8[2-8]
+ nationalPrefixRule (0$1)
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [89]
+ nationalPrefixRule 0$1
+format (\d{4})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 1
+format (\d{4})(\d{1,2})(\d{3})(\d{4})
+ template $1 $2 $3 $4
+ leadingDigits 1
+range general
+ lengths 6 8 9 10 11 12 13
+ localLengths 4 5 7
+ pattern (?:[2-7]|9\d)\d{8}|2\d{5}|(?:1800|8)\d{7,9}
+range fixedLine
+ lengths 6 8 9 10
+ localLengths 4 5 7
+ example 232345678
+ pattern (?:(?:2[3-8]|3[2-68]|4[2-9]|5[2-6]|6[2-58]|7[24578])\d{3}|88(?:22\d\d|42))\d{4}|(?:2|8[2-8]\d\d)\d{5}
+range mobile
+ lengths 10
+ example 9051234567
+ pattern (?:8(?:1[37]|9[5-8])|9(?:0[5-9]|1[0-24-9]|[235-7]\d|4[2-9]|8[135-9]|9[1-9]))\d{7}
+range tollFree
+ lengths 11 12 13
+ example 180012345678
+ pattern 1800\d{7,9}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textPK [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Pakistan
+region PK
+countryCode 92
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{3})(\d{3})(\d{2,7})
+ template $1 $2 $3
+ leadingDigits [89]0
+ nationalPrefixRule 0$1
+format (\d{4})(\d{5})
+ template $1 $2
+ leadingDigits 1
+format (\d{3})(\d{6,7})
+ template $1 $2
+ leadingDigits 2(?:3[2358]|4[2-4]|9[2-8])|45[3479]|54[2-467]|60[468]|72[236]|8(?:2[2-689]|3[23578]|4[3478]|5[2356])|9(?:2[2-8]|3[27-9]|4[2-6]|6[3569]|9[25-8])
+ leadingDigits 9(?:2[3-8]|98)|(?:2(?:3[2358]|4[2-4]|9[2-8])|45[3479]|54[2-467]|60[468]|72[236]|8(?:2[2-689]|3[23578]|4[3478]|5[2356])|9(?:22|3[27-9]|4[2-6]|6[3569]|9[25-7]))[2-9]
+ nationalPrefixRule (0$1)
+format (\d{2})(\d{7,8})
+ template $1 $2
+ leadingDigits (?:2[125]|4[0-246-9]|5[1-35-7]|6[1-8]|7[14]|8[16]|91)[2-9]
+ nationalPrefixRule (0$1)
+format (\d{5})(\d{5})
+ template $1 $2
+ leadingDigits 58
+ nationalPrefixRule (0$1)
+format (\d{3})(\d{7})
+ template $1 $2
+ leadingDigits 3
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3})(\d{3})
+ template $1 $2 $3 $4
+ leadingDigits 2[125]|4[0-246-9]|5[1-35-7]|6[1-8]|7[14]|8[16]|91
+ nationalPrefixRule (0$1)
+format (\d{3})(\d{3})(\d{3})(\d{3})
+ template $1 $2 $3 $4
+ leadingDigits [24-9]
+ nationalPrefixRule (0$1)
+range general
+ lengths 8 9 10 11 12
+ localLengths 5 6 7
+ pattern 122\d{6}|[24-8]\d{10,11}|9(?:[013-9]\d{8,10}|2(?:1\d\d|2(?:[06-8]\d|1[01]))\d{7})|(?:[2-8]\d{3}|92(?:[0-7]\d|8[1-9]))\d{6}|[24-9]\d{8}|[89]\d{7}
+range fixedLine
+ lengths 9 10
+ localLengths 5 6 7 8
+ example 2123456789
+ pattern (?:(?:21|42)[2-9]|58[126])\d{7}|(?:2[25]|4[0146-9]|5[1-35-7]|6[1-8]|7[14]|8[16]|91)[2-9]\d{6,7}|(?:2(?:3[2358]|4[2-4]|9[2-8])|45[3479]|54[2-467]|60[468]|72[236]|8(?:2[2-689]|3[23578]|4[3478]|5[2356])|9(?:2[2-8]|3[27-9]|4[2-6]|6[3569]|9[25-8]))[2-9]\d{5,6}
+range mobile
+ lengths 10
+ example 3012345678
+ pattern 3(?:[0-2479]\d|3[0-79]|55|64)\d{7}
+range tollFree
+ lengths 8 11
+ example 80012345
+ pattern 800\d{5}(?:\d{3})?
+range premiumRate
+ lengths 8
+ example 90012345
+ pattern 900\d{5}
+range personalNumber
+ lengths 9
+ example 122044444
+ pattern 122\d{6}
+range uan
+ lengths 11 12
+ example 21111825888
+ pattern (?:2(?:[125]|3[2358]|4[2-4]|9[2-8])|4(?:[0-246-9]|5[3479])|5(?:[1-35-7]|4[2-467])|6(?:0[468]|[1-8])|7(?:[14]|2[236])|8(?:[16]|2[2-689]|3[23578]|4[3478]|5[2356])|9(?:1|22|3[27-9]|4[2-6]|6[3569]|9[2-7]))111\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textPL [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Poland
+region PL
+countryCode 48
+internationalPrefix 00
+mobilePortable
+format (\d{5})
+ template $1
+ leadingDigits 19
+format (\d{3})(\d{3})
+ template $1 $2
+ leadingDigits 11|20|64
+format (\d{2})(\d{2})(\d{3})
+ template $1 $2 $3
+ leadingDigits 30|(?:1[2-8]|2[2-69]|3[2-4]|4[1-468]|5[24-689]|6[1-3578]|7[14-7]|8[1-79]|9[145])1
+ leadingDigits 30|(?:1[2-8]|2[2-69]|3[2-4]|4[1-468]|5[24-689]|6[1-3578]|7[14-7]|8[1-79]|9[145])19
+format (\d{3})(\d{2})(\d{2,3})
+ template $1 $2 $3
+ leadingDigits 64
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 21|39|45|5[0137]|6[0469]|7[02389]|8(?:0[14]|8)
+format (\d{2})(\d{3})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 1[2-8]|[2-7]|8[1-79]|9[145]
+format (\d{3})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits 8
+range general
+ lengths 6 7 8 9 10
+ pattern (?:6|8\d\d)\d{7}|[1-9]\d{6}(?:\d{2})?|[26]\d{5}
+range fixedLine
+ lengths 7 9
+ example 123456789
+ pattern (?:30|47\d\d)\d{5}|(?:1[2-8]|2[2-69]|3[2-4]|4[1-468]|5[24-689]|6[1-3578]|7[14-7]|8[1-79]|9[145])(?:[02-9]\d{6}|1(?:[0-8]\d{5}|9\d{3}(?:\d{2})?))
+range mobile
+ lengths 9
+ example 512345678
+ pattern 21(?:1[013-5]|2\d|3[1-9])\d{5}|(?:45|5[0137]|6[069]|7[2389]|88)\d{7}
+range pager
+ lengths 6 7 8 9
+ example 641234567
+ pattern 64\d{4,7}
+range tollFree
+ lengths 9 10
+ example 800123456
+ pattern 800\d{6,7}
+range premiumRate
+ lengths 9
+ example 701234567
+ pattern 70[01346-8]\d{6}
+range sharedCost
+ lengths 9
+ example 801234567
+ pattern 801\d{6}
+range voip
+ lengths 9
+ example 391234567
+ pattern 39\d{7}
+range uan
+ lengths 9
+ example 804123456
+ pattern 804\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textPM [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name St. Pierre & Miquelon
+region PM
+countryCode 508
+internationalPrefix 00
+nationalPrefix 0
+format (\d{2})(\d{2})(\d{2})
+ template $1 $2 $3
+ leadingDigits [2-9]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 7
+format (\d{3})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 8
+ nationalPrefixRule 0$1
+range general
+ lengths 6 9
+ pattern [78]\d{8}|[2-9]\d{5}
+range fixedLine
+ example 430123
+ pattern 80[6-9]\d{6}|(?:[236-9]\d|4[1-35-9]|5[0-47-9])\d{4}
+range mobile
+ example 551234
+ pattern 708(?:4[0-5]|5[0-6])\d{4}|(?:[236-9]\d|4[02-489]|5[02-9])\d{4}
+range tollFree
+ lengths 9
+ example 800012345
+ pattern 80[0-5]\d{6}
+range premiumRate
+ lengths 9
+ example 810123456
+ pattern 8[129]\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textPR [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Puerto Rico
+region PR
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+leadingDigits 787|939
+mobilePortable
+range general
+ lengths 10
+ localLengths 7
+ pattern (?:[589]\d\d|787)\d{7}
+range fixedLine
+ localLengths 7
+ example 7872345678
+ pattern (?:787|939)[2-9]\d{6}
+range mobile
+ localLengths 7
+ example 7872345678
+ pattern (?:787|939)[2-9]\d{6}
+range tollFree
+ example 8002345678
+ pattern 8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002345678
+ pattern 900[2-9]\d{6}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textPS [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Palestine
+region PS
+countryCode 970
+internationalPrefix 00
+nationalPrefix 0
+format (\d)(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [2489]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 5
+ nationalPrefixRule 0$1
+format (\d{4})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 1
+range general
+ lengths 8 9 10
+ localLengths 7
+ pattern [2489]2\d{6}|(?:1\d|5)\d{8}
+range fixedLine
+ lengths 8
+ localLengths 7
+ example 22234567
+ pattern (?:22[2-47-9]|42[45]|82[014-68]|92[3569])\d{5}
+range mobile
+ lengths 9
+ example 599123456
+ pattern 5[69]\d{7}
+range tollFree
+ lengths 10
+ example 1800123456
+ pattern 1800\d{6}
+range sharedCost
+ lengths 10
+ example 1700123456
+ pattern 1700\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textPT [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Portugal
+region PT
+countryCode 351
+internationalPrefix 00
+mobilePortable
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 2[12]
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 16|[236-9]
+range general
+ lengths 9
+ pattern 1693\d{5}|(?:[26-9]\d|30)\d{7}
+range fixedLine
+ example 212345678
+ pattern 2(?:[12]\d|3[1-689]|4[1-59]|[57][1-9]|6[1-35689]|8[1-69]|9[1256])\d{6}
+range mobile
+ example 912345678
+ pattern 6(?:[06]92(?:30|9\d)|[35]92(?:[049]\d|3[034]))\d{3}|(?:(?:16|6[0356])93|9(?:[1-36]\d\d|480))\d{5}
+range pager
+ example 622212345
+ pattern 6(?:222\d|89(?:00|88|99))\d{4}
+range tollFree
+ example 800123456
+ pattern 80[02]\d{6}
+range premiumRate
+ example 760123456
+ pattern (?:6(?:0[178]|4[68])\d|76(?:0[1-57]|1[2-47]|2[1-37]))\d{5}
+range sharedCost
+ example 808123456
+ pattern 80(?:8\d|9[1579])\d{5}
+range personalNumber
+ example 884123456
+ pattern 884[0-4689]\d{5}
+range voip
+ example 301234567
+ pattern 30\d{7}
+range uan
+ example 707123456
+ pattern 70(?:38[01]|596|(?:7\d|8[17])\d)\d{4}
+range voicemail
+ example 600110000
+ pattern 600\d{6}|6[06]92(?:0\d|3[349]|49)\d{3}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textPW [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Palau
+region PW
+countryCode 680
+internationalPrefix 01[12]
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits [2-9]
+range general
+ lengths 7
+ pattern (?:[24-8]\d\d|345|900)\d{4}
+range fixedLine
+ example 2771234
+ pattern (?:2(?:55|77)|345|488|5(?:35|44|87)|6(?:22|54|79)|7(?:33|47)|8(?:24|55|76)|900)\d{4}
+range mobile
+ example 6201234
+ pattern (?:(?:46|83)[0-5]|(?:6[2-4689]|78)0)\d{4}|(?:45|77|88)\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textPY [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Paraguay
+region PY
+countryCode 595
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{6,7})
+ template $1
+ internationalTemplate NA
+ leadingDigits [125]|4[01]
+format (\d{3})(\d{3,6})
+ template $1 $2
+ leadingDigits [2-9]0
+ nationalPrefixRule 0$1
+format (\d{2})(\d{5})
+ template $1 $2
+ leadingDigits 3[289]|4[246-8]|61|7[1-3]|8[1-36]
+ nationalPrefixRule (0$1)
+format (\d{3})(\d{4,5})
+ template $1 $2
+ leadingDigits 2[279]|3[13-5]|4[359]|5|6(?:[34]|7[1-46-8])|7[46-8]|85
+ nationalPrefixRule (0$1)
+format (\d{2})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits 2[14-68]|3[26-9]|4[1246-8]|6(?:1|75)|7[1-35]|8[1-36]
+ nationalPrefixRule (0$1)
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 87
+format (\d{3})(\d{6})
+ template $1 $2
+ leadingDigits 9(?:[5-79]|8[1-8])
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [2-8]
+ nationalPrefixRule 0$1
+format (\d{4})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 9
+range general
+ lengths 6 7 8 9 10 11
+ localLengths 5
+ pattern [36-8]\d{5,8}|4\d{6,8}|59\d{6}|9\d{5,10}|(?:2\d|5[0-8])\d{6,7}
+range fixedLine
+ lengths 7 8 9
+ localLengths 5 6
+ example 212345678
+ pattern (?:3[289]|4[246-8]|61|7[1-3]|8[1-36])\d{5,7}|(?:2(?:[14-68]\d|2[4-68]|7[15]|9[1-5])|3(?:18|3[167]|4[2357]|51|[67]\d)|4(?:1\d|3[12]|5[13]|9[1-47])|5(?:[1-4]\d|5[02-4])|6(?:3[1-3]|44|7[1-8])|7(?:4[0-4]|5\d|6[1-578]|75|8[0-8])|858)\d{5,6}
+range mobile
+ lengths 9
+ example 961456789
+ pattern 9881\d{5}|9(?:51|6[129]|7[1-6]|8[1-7]|9[1-5])\d{6}
+range tollFree
+ lengths 9 10 11
+ example 98000123456
+ pattern 9800\d{5,7}
+range voip
+ lengths 9
+ example 870012345
+ pattern 8700[0-4]\d{4}
+range uan
+ lengths 6 7 8 9
+ example 201234567
+ pattern [245]0\d{6,7}|[36-9]0\d{4,7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textQA [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Qatar
+region QA
+countryCode 974
+internationalPrefix 00
+mobilePortable
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits 2[136]|8
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits [3-7]
+range general
+ lengths 7 8 9 11
+ pattern 800\d{4}|(?:2|800)\d{6}|(?:0080|[3-7])\d{7}
+range fixedLine
+ lengths 8
+ example 44123456
+ pattern 4(?:(?:[014]\d\d|999)\d|2022)\d{3}
+range mobile
+ lengths 8
+ example 33123456
+ pattern [35-7]\d{7}
+range pager
+ lengths 7
+ example 2123456
+ pattern 2[136]\d{5}
+range tollFree
+ lengths 7 9 11
+ example 8001234
+ pattern 800\d{4}|(?:0080[01]|800)\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textRE [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Réunion
+region RE
+countryCode 262
+internationalPrefix 00
+nationalPrefix 0
+format (\d{3})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [26-9]
+ nationalPrefixRule 0$1
+range general
+ lengths 9
+ pattern 709\d{6}|(?:26|[689]\d)\d{7}
+range fixedLine
+ example 262161234
+ pattern 2631[0-6]\d{4}|26(?:2\d|30|88)\d{5}
+range mobile
+ example 692123456
+ pattern (?:69(?:2\d\d|3(?:[06][0-6]|1[0-3]|2[0-2]|3[0-39]|4\d|5[0-5]|7[0-37]|8[0-8]|9[0-479]))|7092[0-3])\d{4}
+range tollFree
+ example 801234567
+ pattern 80\d{7}
+range premiumRate
+ example 891123456
+ pattern 89[1-37-9]\d{6}
+range sharedCost
+ example 810123456
+ pattern 8(?:1[019]|2[0156]|84|90)\d{6}
+range voip
+ example 939901234
+ pattern 9(?:399[0-3]|479[0-6]|76(?:2[278]|3[0-37]))\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textRO [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Romania
+region RO
+countryCode 40
+internationalPrefix 00
+nationalPrefix 0
+preferredExtensionPrefix  int 
+mobilePortable
+format (\d{3})(\d{3})
+ template $1 $2
+ leadingDigits 2[3-6]
+ leadingDigits 2[3-6]\d9
+ nationalPrefixRule 0$1
+format (\d{2})(\d{4})
+ template $1 $2
+ leadingDigits 219|31
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [23]1
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [237-9]
+ nationalPrefixRule 0$1
+range general
+ lengths 6 9
+ pattern (?:[2378]\d|90)\d{7}|[23]\d{5}
+range fixedLine
+ example 211234567
+ pattern [23][13-6]\d{7}|(?:2(?:19\d|[3-6]\d9)|31\d\d)\d\d
+range mobile
+ lengths 9
+ example 712034567
+ pattern 7020\d{5}|7(?:0[013-9]|1[0-3]|[2-7]\d|8[03-8]|9[0-39])\d{6}
+range tollFree
+ lengths 9
+ example 800123456
+ pattern 800\d{6}
+range premiumRate
+ lengths 9
+ example 900123456
+ pattern 90[0136]\d{6}
+range sharedCost
+ lengths 9
+ example 801123456
+ pattern 801\d{6}
+range uan
+ lengths 9
+ example 372123456
+ pattern (?:37\d|80[578])\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textRS [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Serbia
+region RS
+countryCode 381
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{3})(\d{3,9})
+ template $1 $2
+ leadingDigits (?:2[389]|39)0|[7-9]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{5,10})
+ template $1 $2
+ leadingDigits [1-36]
+ nationalPrefixRule 0$1
+range general
+ lengths 6 7 8 9 10 11 12
+ localLengths 4 5
+ pattern 38[02-9]\d{6,9}|6\d{7,9}|90\d{4,8}|38\d{5,6}|(?:7\d\d|800)\d{3,9}|(?:[12]\d|3[0-79])\d{5,10}
+range fixedLine
+ lengths 7 8 9 10 11 12
+ localLengths 4 5 6
+ example 10234567
+ pattern (?:11[1-9]\d|(?:2[389]|39)(?:0[2-9]|[2-9]\d))\d{3,8}|(?:1[02-9]|2[0-24-7]|3[0-8])[2-9]\d{4,9}
+range mobile
+ lengths 8 9 10
+ example 601234567
+ pattern 6(?:[0-689]|7\d)\d{6,7}
+range tollFree
+ example 80012345
+ pattern 800\d{3,9}
+range premiumRate
+ lengths 6 7 8 9 10
+ example 90012345
+ pattern (?:78\d|90[0169])\d{3,7}
+range uan
+ example 700123456
+ pattern 7[06]\d{4,10}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textRU [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Russia
+region RU
+countryCode 7
+internationalPrefix 810
+preferredInternationalPrefix 8~10
+nationalPrefix 8
+leadingDigits [3489]
+mobilePortable
+format (\d{3})(\d{2})(\d{2})
+ template $1-$2-$3
+ internationalTemplate NA
+ leadingDigits [0-79]
+format (\d{4})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 7(?:1[0-8]|2[1-9])
+ leadingDigits 7(?:1(?:[0-356]2|4[29]|7|8[27])|2(?:1[23]|[2-9]2))
+ leadingDigits 7(?:1(?:[0-356]2|4[29]|7|8[27])|2(?:13[03-69]|62[013-9]))|72[1-57-9]2
+ nationalPrefixRule 8 ($1)
+ nationalPrefixOptional
+format (\d{5})(\d)(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 7(?:1[0-68]|2[1-9])
+ leadingDigits 7(?:1(?:[06][3-6]|[18]|2[35]|[3-5][3-5])|2(?:[13][3-5]|[24-689]|7[457]))
+ leadingDigits 7(?:1(?:0(?:[356]|4[023])|[18]|2(?:3[013-9]|5)|3[45]|43[013-79]|5(?:3[1-8]|4[1-7]|5)|6(?:3[0-35-9]|[4-6]))|2(?:1(?:3[178]|[45])|[24-689]|3[35]|7[457]))|7(?:14|23)4[0-8]|71(?:33|45)[1-79]
+ nationalPrefixRule 8 ($1)
+ nationalPrefixOptional
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 7
+ nationalPrefixRule 8 ($1)
+ nationalPrefixOptional
+format (\d{3})(\d{3})(\d{2})(\d{2})
+ template $1 $2-$3-$4
+ leadingDigits [349]|8(?:[02-7]|1[1-8])
+ nationalPrefixRule 8 ($1)
+ nationalPrefixOptional
+format (\d{4})(\d{4})(\d{3})(\d{3})
+ template $1 $2 $3 $4
+ leadingDigits 8
+ nationalPrefixRule 8 ($1)
+range general
+ lengths 10 14
+ localLengths 7
+ pattern 8\d{13}|[347-9]\d{9}
+range fixedLine
+ lengths 10
+ localLengths 7
+ example 3011234567
+ pattern (?:3(?:0[12]|36|4[1-35-79]|5[1-3]|65|8[1-58]|9[0145])|4(?:01|1[1356]|2[13467]|7[1-5]|8[1-7]|9[1-689])|8(?:1[1-8]|2[01]|3[13-6]|4[0-8]|5[15-7]|6[0-35-79]|7[1-37-9]))\d{7}
+range mobile
+ lengths 10
+ example 9123456789
+ pattern 9\d{9}
+range tollFree
+ example 8001234567
+ pattern 8(?:0[04]|108\d{3})\d{7}
+range premiumRate
+ lengths 10
+ example 8091234567
+ pattern 80[39]\d{7}
+range personalNumber
+ lengths 10
+ example 8081234567
+ pattern 808\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textRW [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Rwanda
+region RW
+countryCode 250
+internationalPrefix 00
+nationalPrefix 0
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 0
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 2
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [7-9]
+ nationalPrefixRule 0$1
+range general
+ lengths 8 9
+ pattern (?:06|[27]\d\d|[89]00)\d{6}
+range fixedLine
+ example 250123456
+ pattern (?:06|2[23568]\d)\d{6}
+range mobile
+ lengths 9
+ example 720123456
+ pattern 7[237-9]\d{7}
+range tollFree
+ lengths 9
+ example 800123456
+ pattern 800\d{6}
+range premiumRate
+ lengths 9
+ example 900123456
+ pattern 900\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textSA [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Saudi Arabia
+region SA
+countryCode 966
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{4})(\d{5})
+ template $1 $2
+ leadingDigits 9
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 1
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 5
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 8
+range general
+ lengths 9 10
+ localLengths 7
+ pattern (?:[15]\d|800|92)\d{7}
+range fixedLine
+ lengths 9
+ localLengths 7
+ example 112345678
+ pattern 1(?:1\d|2[24-8]|3[35-8]|4[3-68]|6[2-5]|7[235-7])\d{6}
+range mobile
+ lengths 9
+ example 512345678
+ pattern 579[0-8]\d{5}|5(?:[013-689]\d|7[0-8])\d{6}
+range tollFree
+ lengths 10
+ example 8001234567
+ pattern 800\d{7}
+range premiumRate
+ lengths 9
+ example 925012345
+ pattern 925\d{6}
+range sharedCost
+ lengths 9
+ example 920012345
+ pattern 920\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textSB [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Solomon Islands
+region SB
+countryCode 677
+internationalPrefix 0[01]
+format (\d{2})(\d{5})
+ template $1 $2
+ leadingDigits 6[89]|7|8[4-9]|9(?:[0-8]|9[0-8])
+range general
+ lengths 5 7
+ pattern [6-9]\d{6}|[1-6]\d{4}
+range fixedLine
+ lengths 5
+ example 40123
+ pattern (?:1[4-79]|[23]\d|4[0-2]|5[03]|6[0-37])\d{3}
+range mobile
+ example 7421234
+ pattern (?:48|99[0-8]\d)\d{3}|(?:6[89]|7[1-9]|8[4-9]|9[0-8])\d{5}
+range tollFree
+ lengths 5
+ example 18123
+ pattern 1[38]\d{3}
+range voip
+ lengths 5
+ example 51123
+ pattern 5[12]\d{3}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textSC [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Seychelles
+region SC
+countryCode 248
+internationalPrefix 010|0[0-2]
+preferredInternationalPrefix 00
+format (\d)(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [246]|9[57]
+range general
+ lengths 7
+ pattern (?:[2489]\d|64)\d{5}
+range fixedLine
+ example 4217123
+ pattern 4[2-46]\d{5}
+range mobile
+ example 2510123
+ pattern 2[125-8]\d{5}
+range tollFree
+ example 8000000
+ pattern 800[08]\d{3}
+range premiumRate
+ example 8512345
+ pattern 85\d{5}
+range voip
+ example 6412345
+ pattern 971\d{4}|(?:64|95)\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textSD [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Sudan
+region SD
+countryCode 249
+internationalPrefix 00
+nationalPrefix 0
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [19]
+ nationalPrefixRule 0$1
+range general
+ lengths 9
+ pattern [19]\d{8}
+range fixedLine
+ example 153123456
+ pattern 1(?:5\d|8[35-7])\d{6}
+range mobile
+ example 911231234
+ pattern (?:1[0-2]|9[0-3569])\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textSE [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Sweden
+region SE
+countryCode 46
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{2})(\d{2,3})(\d{2})
+ template $1-$2 $3
+ internationalTemplate $1 $2 $3
+ leadingDigits 20
+ nationalPrefixRule 0$1
+format (\d{3})(\d{4})
+ template $1-$2
+ internationalTemplate $1 $2
+ leadingDigits 9(?:00|39|44|9)
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{2})
+ template $1-$2 $3
+ internationalTemplate $1 $2 $3
+ leadingDigits [12][136]|3[356]|4[0246]|6[03]|90[1-9]
+ nationalPrefixRule 0$1
+format (\d)(\d{2,3})(\d{2})(\d{2})
+ template $1-$2 $3 $4
+ internationalTemplate $1 $2 $3 $4
+ leadingDigits 8
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2,3})(\d{2})
+ template $1-$2 $3
+ internationalTemplate $1 $2 $3
+ leadingDigits 1[2457]|2(?:[247-9]|5[0138])|3[0247-9]|4[1357-9]|5[0-35-9]|6(?:[125689]|4[02-57]|7[0-2])|9(?:[125-8]|3[02-5]|4[0-3])
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2,3})(\d{3})
+ template $1-$2 $3
+ internationalTemplate $1 $2 $3
+ leadingDigits 9(?:00|39|44)
+ nationalPrefixRule 0$1
+format (\d{2})(\d{2,3})(\d{2})(\d{2})
+ template $1-$2 $3 $4
+ internationalTemplate $1 $2 $3 $4
+ leadingDigits 1[13689]|2[0136]|3[1356]|4[0246]|54|6[03]|90[1-9]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{2})(\d{2})
+ template $1-$2 $3 $4
+ internationalTemplate $1 $2 $3 $4
+ leadingDigits 10|7
+ nationalPrefixRule 0$1
+format (\d)(\d{3})(\d{3})(\d{2})
+ template $1-$2 $3 $4
+ internationalTemplate $1 $2 $3 $4
+ leadingDigits 8
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2})(\d{2})(\d{2})
+ template $1-$2 $3 $4
+ internationalTemplate $1 $2 $3 $4
+ leadingDigits [13-5]|2(?:[247-9]|5[0138])|6(?:[124-689]|7[0-2])|9(?:[125-8]|3[02-5]|4[0-3])
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2})(\d{2})(\d{3})
+ template $1-$2 $3 $4
+ internationalTemplate $1 $2 $3 $4
+ leadingDigits 9
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2})(\d{3})(\d{2})(\d{2})
+ template $1-$2 $3 $4 $5
+ internationalTemplate $1 $2 $3 $4 $5
+ leadingDigits [26]
+ nationalPrefixRule 0$1
+range general
+ lengths 6 7 8 9 10 12
+ pattern (?:[26]\d\d|9)\d{9}|[1-9]\d{8}|[1-689]\d{7}|[1-4689]\d{6}|2\d{5}
+range fixedLine
+ lengths 7 8 9
+ example 8123456
+ pattern (?:(?:[12][136]|3[356]|4[0246]|6[03]|8\d)\d|90[1-9])\d{4,6}|(?:1(?:2[0-35]|4[0-4]|5[0-25-9]|7[13-6]|[89]\d)|2(?:2[0-7]|4[0136-8]|5[0138]|7[018]|8[01]|9[0-57])|3(?:0[0-4]|1\d|2[0-25]|4[056]|7[0-2]|8[0-3]|9[023])|4(?:1[013-8]|3[0135]|5[14-79]|7[0-246-9]|8[0156]|9[0-689])|5(?:0[0-6]|[15][0-5]|2[0-68]|3[0-4]|4\d|6[03-5]|7[013]|8[0-79]|9[01])|6(?:1[1-3]|2[0-4]|4[02-57]|5[0-37]|6[0-3]|7[0-2]|8[0247]|9[0-356])|9(?:1[0-68]|2\d|3[02-5]|4[0-3]|5[0-4]|[68][01]|7[0135-8]))\d{5,6}
+range mobile
+ lengths 9
+ example 701234567
+ pattern 7[023689]\d{7}
+range pager
+ lengths 9
+ example 740123456
+ pattern 74[02-9]\d{6}
+range tollFree
+ lengths 6 7 8 9
+ example 20123456
+ pattern 20\d{4,7}
+range premiumRate
+ lengths 7 8 9 10
+ example 9001234567
+ pattern 649\d{6}|99[1-59]\d{4}(?:\d{3})?|9(?:00|39|44)[1-8]\d{3,6}
+range sharedCost
+ lengths 9
+ example 771234567
+ pattern 77[0-7]\d{6}
+range personalNumber
+ lengths 9
+ example 751234567
+ pattern 75[1-8]\d{6}
+range uan
+ lengths 9
+ example 102345678
+ pattern 10[1-8]\d{6}
+range voicemail
+ lengths 12
+ example 254123456789
+ pattern (?:25[245]|67[3-68])\d{9}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textSG [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Singapore
+region SG
+countryCode 65
+internationalPrefix 0[0-3]\d
+mobilePortable
+format (\d{4,5})
+ template $1
+ internationalTemplate NA
+ leadingDigits 1[013-9]|77
+ leadingDigits 1(?:[013-8]|9(?:0[1-9]|[1-9]))|77
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits [369]|8(?:0[1-9]|[1-9])
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 8
+format (\d{4})(\d{4})(\d{3})
+ template $1 $2 $3
+ leadingDigits 7
+format (\d{4})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 1
+range general
+ lengths 8 10 11
+ pattern (?:(?:1\d|8)\d\d|7000)\d{7}|[3689]\d{7}
+range fixedLine
+ lengths 8
+ example 61234567
+ pattern 662[0-24-9]\d{4}|6(?:[0-578]\d|6[013-57-9]|9[0-35-9])\d{5}
+range mobile
+ lengths 8
+ example 81234567
+ pattern 80[1-9]\d{5}|(?:8[1-9]|9[0-8])\d{6}
+range tollFree
+ lengths 10 11
+ example 18001234567
+ pattern (?:18|8)00\d{7}
+range premiumRate
+ lengths 11
+ example 19001234567
+ pattern 1900\d{7}
+range voip
+ lengths 8
+ example 31234567
+ pattern (?:3[12]\d|666)\d{5}
+range uan
+ lengths 11
+ example 70001234567
+ pattern 7000\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textSH [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name St. Helena, Ascension & Tristan da Cunha
+region SH
+countryCode 290
+internationalPrefix 00
+leadingDigits [2569]
+range general
+ lengths 4 5
+ pattern (?:[2569]\d|8)\d{3}
+range fixedLine
+ example 22158
+ pattern 2(?:[0-57-9]\d|6[4-9])\d\d
+range mobile
+ lengths 5
+ example 51234
+ pattern [569]\d{4}
+range voip
+ lengths 5
+ example 26212
+ pattern 262\d\d
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textSI [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Slovenia
+region SI
+countryCode 386
+internationalPrefix 00|10(?:22|66|88|99)
+preferredInternationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{2})(\d{3,6})
+ template $1 $2
+ leadingDigits 8[09]|9
+ nationalPrefixRule 0$1
+format (\d{3})(\d{5})
+ template $1 $2
+ leadingDigits 59|8
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [37][01]|4[013]|51|6
+ nationalPrefixRule 0$1
+format (\d)(\d{3})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [1-57]
+ nationalPrefixRule (0$1)
+range general
+ lengths 5 6 7 8
+ pattern [1-7]\d{7}|8\d{4,7}|90\d{4,6}
+range fixedLine
+ lengths 8
+ localLengths 7
+ example 12345678
+ pattern (?:[1-357][2-8]|4[24-8])\d{6}
+range mobile
+ lengths 8
+ example 31234567
+ pattern 65(?:[178]\d|5[56]|6[01])\d{4}|(?:[37][01]|4[013]|51|6[489])\d{6}
+range tollFree
+ lengths 6 7 8
+ example 80123456
+ pattern 80\d{4,6}
+range premiumRate
+ example 90123456
+ pattern 89[1-3]\d{2,5}|90\d{4,6}
+range voip
+ lengths 8
+ example 59012345
+ pattern (?:59\d\d|8(?:1(?:[67]\d|8[0-589])|2(?:0\d|2[0-37-9]|8[0-2489])|3[389]\d))\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textSJ [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Svalbard & Jan Mayen
+region SJ
+countryCode 47
+internationalPrefix 00
+leadingDigits 79
+range general
+ lengths 5 8
+ pattern 0\d{4}|(?:[489]\d|79)\d{6}
+range fixedLine
+ lengths 8
+ example 79123456
+ pattern 79\d{6}
+range mobile
+ lengths 8
+ example 41234567
+ pattern 45(?:[0-24-9]\d|3[0-57-9])\d{4}|(?:4[016-8]|9\d)\d{6}
+range tollFree
+ lengths 8
+ example 80012345
+ pattern 80[01]\d{5}
+range premiumRate
+ lengths 8
+ example 82012345
+ pattern 82[09]\d{5}
+range sharedCost
+ lengths 8
+ example 81021234
+ pattern 810(?:0[0-6]|[2-8]\d)\d{3}
+range personalNumber
+ lengths 8
+ example 88012345
+ pattern 880\d{5}
+range voip
+ lengths 8
+ example 85012345
+ pattern 85[0-5]\d{5}
+range uan
+ example 02000
+ pattern (?:0[235-9]|81(?:0(?:0[7-9]|1\d)|5\d\d))\d{3}
+range voicemail
+ lengths 8
+ example 81212345
+ pattern 81[23]\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textSK [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Slovakia
+region SK
+countryCode 421
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d)(\d{2})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits 21
+ nationalPrefixRule 0$1
+format (\d{2})(\d{2})(\d{2,3})
+ template $1 $2 $3
+ leadingDigits [3-5][1-8]1
+ leadingDigits [3-5][1-8]1[67]
+ nationalPrefixRule 0$1
+format (\d{4})(\d{3})
+ template $1 $2
+ internationalTemplate NA
+ leadingDigits 909
+ leadingDigits 9090
+ nationalPrefixRule 0$1
+format (\d)(\d{3})(\d{3})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 2
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [689]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [3-5]
+ nationalPrefixRule 0$1
+range general
+ lengths 6 7 9
+ pattern [2-689]\d{8}|[2-59]\d{6}|[2-5]\d{5}
+range noInternationalDialling
+ lengths 7 9
+ pattern 9090\d{3}|(?:602|8(?:00|[5-9]\d)|9(?:00|[78]\d))\d{6}
+range fixedLine
+ example 221234567
+ pattern (?:2(?:16|[2-9]\d{3})|(?:(?:[3-5][1-8]\d|819)\d|601[1-5])\d)\d{4}|(?:2|[3-5][1-8])1[67]\d{3}|[3-5][1-8]16\d\d
+range mobile
+ lengths 9
+ example 912123456
+ pattern 909[1-9]\d{5}|9(?:0[1-8]|1[0-24-9]|4[03-57-9]|5\d)\d{6}
+range pager
+ lengths 7
+ example 9090123
+ pattern 9090\d{3}
+range tollFree
+ lengths 9
+ example 800123456
+ pattern 800\d{6}
+range premiumRate
+ lengths 9
+ example 900123456
+ pattern 9(?:00|[78]\d)\d{6}
+range sharedCost
+ lengths 9
+ example 850123456
+ pattern 8[5-9]\d{7}
+range voip
+ lengths 9
+ example 690123456
+ pattern 6(?:02|5[0-4]|9[0-6])\d{6}
+range uan
+ lengths 9
+ example 961234567
+ pattern 96\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textSL [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Sierra Leone
+region SL
+countryCode 232
+internationalPrefix 00
+nationalPrefix 0
+format (\d{2})(\d{6})
+ template $1 $2
+ leadingDigits [236-9]
+ nationalPrefixRule (0$1)
+range general
+ lengths 8
+ localLengths 6
+ pattern (?:[237-9]\d|66)\d{6}
+range fixedLine
+ localLengths 6
+ example 22221234
+ pattern 22[2-4][2-9]\d{4}
+range mobile
+ example 25123456
+ pattern (?:25|3[0-5]|66|7\d|8[08]|9[09])\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textSM [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name San Marino
+region SM
+countryCode 378
+internationalPrefix 00
+nationalPrefixForParsing ([89]\d{5})$
+nationalPrefixTransformRule 0549$1
+format (\d{6})
+ template $1
+ internationalTemplate NA
+ leadingDigits [89]
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [5-7]
+format (\d{4})(\d{6})
+ template $1 $2
+ leadingDigits 0
+range general
+ lengths 8 10
+ localLengths 6
+ pattern (?:0549|[5-7]\d)\d{6}
+range fixedLine
+ lengths 10
+ localLengths 6
+ example 0549886377
+ pattern 0549(?:8[0157-9]|9\d)\d{4}
+range mobile
+ lengths 8
+ example 66661212
+ pattern 6[16]\d{6}
+range premiumRate
+ lengths 8
+ example 71123456
+ pattern 7[178]\d{6}
+range voip
+ lengths 8
+ example 58001110
+ pattern 5[158]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textSN [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Senegal
+region SN
+countryCode 221
+internationalPrefix 00
+format (\d{3})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 8
+format (\d{2})(\d{3})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [379]
+range general
+ lengths 9
+ pattern (?:[378]\d|93)\d{7}
+range fixedLine
+ example 301012345
+ pattern 3(?:[026]\d|3[89])\d{6}
+range mobile
+ example 701234567
+ pattern 7(?:[015-9]\d|21)\d{6}
+range tollFree
+ example 800123456
+ pattern 800\d{6}
+range premiumRate
+ example 884123456
+ pattern 88[4689]\d{6}
+range sharedCost
+ example 810123456
+ pattern 81[02468]\d{6}
+range voip
+ example 933301234
+ pattern (?:39|93)\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textSO [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Somalia
+region SO
+countryCode 252
+internationalPrefix 00
+nationalPrefix 0
+format (\d{2})(\d{4})
+ template $1 $2
+ leadingDigits 8[125]
+format (\d{6})
+ template $1
+ leadingDigits [134]
+format (\d)(\d{6})
+ template $1 $2
+ leadingDigits [15]|2[0-79]|3[0-46-8]|4[0-7]
+format (\d{2})(\d{5,7})
+ template $1 $2
+ leadingDigits 1|28|9[2-9]
+format (\d)(\d{7})
+ template $1 $2
+ leadingDigits [267]|904
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [346-9]
+range general
+ lengths 6 7 8 9
+ pattern [346-9]\d{8}|[12679]\d{7}|[1-5]\d{6}|[1348]\d{5}
+range fixedLine
+ lengths 6 7
+ example 4012345
+ pattern (?:1\d|2[0-79]|3[0-46-8]|4[0-7]|5[57-9])\d{5}|(?:[134]\d|8[125])\d{4}
+range mobile
+ lengths 7 8 9
+ example 71123456
+ pattern (?:(?:15|(?:3[59]|4[89]|6\d|7[0-35-9]|8[08])\d|9(?:0\d|[2-9]))\d|2(?:4\d|8))\d{5}|(?:[67]\d\d|904)\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textSR [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Suriname
+region SR
+countryCode 597
+internationalPrefix 00
+format (\d{2})(\d{2})(\d{2})
+ template $1-$2-$3
+ leadingDigits 56
+format (\d{3})(\d{3})
+ template $1-$2
+ leadingDigits [2-5]
+format (\d{3})(\d{4})
+ template $1-$2
+ leadingDigits [6-9]
+range general
+ lengths 6 7
+ pattern (?:[2-5]|[6-9]\d)\d{5}
+range fixedLine
+ lengths 6
+ example 211234
+ pattern (?:2[1-3]|3[0-7]|4\d|5[2-578])\d{4}
+range mobile
+ lengths 7
+ example 7412345
+ pattern (?:6[08]|7[1-79]|8[1-9])\d{5}
+range tollFree
+ lengths 7
+ example 8012345
+ pattern 80\d{5}
+range premiumRate
+ lengths 7
+ example 9012345
+ pattern 90\d{5}
+range voip
+ example 561234
+ pattern (?:56|91\d)\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textSS [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name South Sudan
+region SS
+countryCode 211
+internationalPrefix 00
+nationalPrefix 0
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [19]
+ nationalPrefixRule 0$1
+range general
+ lengths 9
+ pattern [19]\d{8}
+range fixedLine
+ example 181234567
+ pattern 1[89]\d{7}
+range mobile
+ example 977123456
+ pattern (?:12|9[1257-9])\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textST [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name São Tomé & Príncipe
+region ST
+countryCode 239
+internationalPrefix 00
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits [29]
+range general
+ lengths 7
+ pattern (?:22|9\d)\d{5}
+range fixedLine
+ example 2221234
+ pattern 22\d{5}
+range mobile
+ example 9812345
+ pattern 900[5-9]\d{3}|9(?:0[1-9]|[89]\d)\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textSV [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name El Salvador
+region SV
+countryCode 503
+internationalPrefix 00
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits [89]
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits [25-7]
+format (\d{3})(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits [89]
+range general
+ lengths 7 8 11
+ pattern [25-7]\d{7}|(?:80\d|900)\d{4}(?:\d{4})?
+range fixedLine
+ lengths 8
+ example 21234567
+ pattern 2(?:79(?:0[0347-9]|[1-9]\d)|89(?:0[024589]|[1-9]\d))\d{3}|2(?:[1-69]\d|[78][0-8])\d{5}
+range mobile
+ lengths 8
+ example 70123456
+ pattern [5-7]\d{7}
+range tollFree
+ lengths 7 11
+ example 8001234
+ pattern 800\d{8}|80[01]\d{4}
+range premiumRate
+ lengths 7 11
+ example 9001234
+ pattern 900\d{4}(?:\d{4})?
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textSX [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Sint Maarten
+region SX
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+nationalPrefixForParsing (5\d{6})$|1
+nationalPrefixTransformRule 721$1
+leadingDigits 721
+mobilePortable
+range general
+ lengths 10
+ localLengths 7
+ pattern 7215\d{6}|(?:[58]\d\d|900)\d{7}
+range fixedLine
+ localLengths 7
+ example 7215425678
+ pattern 7215(?:4[2-8]|8[39]|9[056])\d{4}
+range mobile
+ localLengths 7
+ example 7215205678
+ pattern 7215(?:1[02]|2\d|5[034679]|8[0-24-8])\d{4}
+range tollFree
+ example 8002123456
+ pattern 8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002123456
+ pattern 900[2-9]\d{6}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textSY [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Syria
+region SY
+countryCode 963
+internationalPrefix 00
+nationalPrefix 0
+format (\d{2})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits [1-4]|5[1-3]
+ nationalPrefixRule 0$1
+ nationalPrefixOptional
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [59]
+ nationalPrefixRule 0$1
+ nationalPrefixOptional
+range general
+ lengths 8 9
+ localLengths 6 7
+ pattern [1-359]\d{8}|[1-5]\d{7}
+range fixedLine
+ localLengths 6 7
+ example 112345678
+ pattern (?:1(?:[1478]\d|[2356])|21\d|3(?:[13]\d|4)|4[134]|5[1-3])\d{6}|2[1-5]\d{6}
+range mobile
+ lengths 9
+ example 944567890
+ pattern (?:50|9[03-689])\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textSZ [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Eswatini
+region SZ
+countryCode 268
+internationalPrefix 00
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits [0237]
+format (\d{5})(\d{4})
+ template $1 $2
+ leadingDigits 9
+range general
+ lengths 8 9
+ pattern 0800\d{4}|(?:[237]\d|900)\d{6}
+range noInternationalDialling
+ lengths 8
+ pattern 0800\d{4}
+range fixedLine
+ lengths 8
+ example 22171234
+ pattern [23][2-5]\d{6}
+range mobile
+ lengths 8
+ example 76123456
+ pattern 7[5-9]\d{6}
+range tollFree
+ lengths 8
+ example 08001234
+ pattern 0800\d{4}
+range premiumRate
+ lengths 9
+ example 900012345
+ pattern 900\d{6}
+range voip
+ lengths 8
+ example 70012345
+ pattern 70\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textTA [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Tristan da Cunha
+region TA
+countryCode 290
+internationalPrefix 00
+leadingDigits 8
+range general
+ lengths 4
+ pattern 8\d{3}
+range fixedLine
+ example 8999
+ pattern 8\d{3}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textTC [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Turks & Caicos Islands
+region TC
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+nationalPrefixForParsing ([2-479]\d{6})$|1
+nationalPrefixTransformRule 649$1
+leadingDigits 649
+mobilePortable
+range general
+ lengths 10
+ localLengths 7
+ pattern (?:[58]\d\d|649|900)\d{7}
+range fixedLine
+ localLengths 7
+ example 6497121234
+ pattern 649(?:266|712|9(?:4\d|50))\d{4}
+range mobile
+ localLengths 7
+ example 6492311234
+ pattern 649(?:2(?:3[129]|4[1-79])|3\d\d|4[34][1-3])\d{4}
+range tollFree
+ example 8002345678
+ pattern 8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002345678
+ pattern 900[2-9]\d{6}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+range voip
+ localLengths 7
+ example 6497101234
+ pattern 649(?:71[01]|966)\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textTD [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Chad
+region TD
+countryCode 235
+internationalPrefix 00|16
+preferredInternationalPrefix 00
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [236-9]
+range general
+ lengths 8
+ pattern (?:22|[3689]\d|77)\d{6}
+range fixedLine
+ example 22501234
+ pattern 22(?:[37-9]0|5[0-5]|6[89])\d{4}
+range mobile
+ example 63012345
+ pattern (?:3[01]|[69]\d|77|8[5-7])\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textTG [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Togo
+region TG
+countryCode 228
+internationalPrefix 00
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [279]
+range general
+ lengths 8
+ pattern [279]\d{7}
+range fixedLine
+ example 22212345
+ pattern 2(?:2[2-7]|3[23]|4[45]|55|6[67]|77)\d{5}
+range mobile
+ example 90112345
+ pattern (?:7[0-389]|9[0-36-9])\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textTH [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Thailand
+region TH
+countryCode 66
+internationalPrefix 00[1-9]
+nationalPrefix 0
+mobilePortable
+format (\d)(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 2
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits [13-9]
+ nationalPrefixRule 0$1
+format (\d{4})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 1
+range general
+ lengths 8 9 10 13
+ pattern (?:001800|[2-57]|[689]\d)\d{7}|1\d{7,9}
+range fixedLine
+ lengths 8
+ example 21234567
+ pattern (?:1[0689]|2\d|3[2-9]|4[2-5]|5[2-6]|7[3-7])\d{6}
+range mobile
+ lengths 9
+ example 812345678
+ pattern (?:(?:14|[89]\d)\d\d|6(?:[1-6]\d\d|7(?:1[0-8]|2[4-7]|3[1-6])))\d{5}
+range tollFree
+ lengths 10 13
+ example 1800123456
+ pattern (?:001800\d|1800)\d{6}
+range premiumRate
+ lengths 10
+ example 1900123456
+ pattern 1900\d{6}
+range voip
+ lengths 9
+ example 601234567
+ pattern 6[08]\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textTJ [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Tajikistan
+region TJ
+countryCode 992
+internationalPrefix 810
+preferredInternationalPrefix 8~10
+format (\d{6})(\d)(\d{2})
+ template $1 $2 $3
+ leadingDigits 331
+ leadingDigits 3317
+format (\d{3})(\d{2})(\d{4})
+ template $1 $2 $3
+ leadingDigits 44[02-479]|[34]7
+format (\d{4})(\d)(\d{4})
+ template $1 $2 $3
+ leadingDigits 3(?:[1245]|3[12])
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits \d
+range general
+ lengths 9
+ localLengths 3 5 6 7
+ pattern (?:[0-57-9]\d|66)\d{7}
+range fixedLine
+ localLengths 3 5 6 7
+ example 372123456
+ pattern (?:3(?:1[3-5]|2[245]|3[12]|4[24-7]|5[25]|72)|4(?:46|74|87))\d{6}
+range mobile
+ example 917123456
+ pattern (?:33[03-9]|4(?:1[18]|4[02-479])|81[1-9])\d{6}|(?:[09]\d|1[0-27-9]|2[0-27]|3[08]|40|5[05]|66|7[0157-9]|8[07-9])\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textTK [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Tokelau
+region TK
+countryCode 690
+internationalPrefix 00
+range general
+ lengths 4 5 6 7
+ pattern [2-47]\d{3,6}
+range fixedLine
+ example 3101
+ pattern (?:2[2-4]|[34]\d)\d{2,5}
+range mobile
+ example 7290
+ pattern 7[2-4]\d{2,5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textTL [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Timor-Leste
+region TL
+countryCode 670
+internationalPrefix 00
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits [2-489]|70
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits 7
+range general
+ lengths 7 8
+ pattern 7\d{7}|(?:[2-47]\d|[89]0)\d{5}
+range fixedLine
+ lengths 7
+ example 2112345
+ pattern (?:2[1-5]|3[1-9]|4[1-4])\d{5}
+range mobile
+ lengths 8
+ example 77212345
+ pattern 7[2-8]\d{6}
+range tollFree
+ lengths 7
+ example 8012345
+ pattern 80\d{5}
+range premiumRate
+ lengths 7
+ example 9012345
+ pattern 90\d{5}
+range personalNumber
+ lengths 7
+ example 7012345
+ pattern 70\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textTM [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Turkmenistan
+region TM
+countryCode 993
+internationalPrefix 810
+preferredInternationalPrefix 8~10
+nationalPrefix 8
+format (\d{2})(\d{2})(\d{2})(\d{2})
+ template $1 $2-$3-$4
+ leadingDigits 12
+ nationalPrefixRule (8 $1)
+format (\d{3})(\d)(\d{2})(\d{2})
+ template $1 $2-$3-$4
+ leadingDigits [1-5]
+ nationalPrefixRule (8 $1)
+format (\d{2})(\d{6})
+ template $1 $2
+ leadingDigits [67]
+ nationalPrefixRule 8 $1
+range general
+ lengths 8
+ pattern [1-7]\d{7}
+range fixedLine
+ example 12345678
+ pattern (?:1(?:2\d|3[1-9])|2(?:22|4[0-35-8])|3(?:22|4[03-9])|4(?:22|3[128]|4\d|6[15])|5(?:22|5[7-9]|6[014-689]))\d{5}
+range mobile
+ example 66123456
+ pattern (?:6\d|7[12])\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textTN [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Tunisia
+region TN
+countryCode 216
+internationalPrefix 00
+format (\d{2})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [2-57-9]
+range general
+ lengths 8
+ pattern [2-57-9]\d{7}
+range fixedLine
+ example 30010123
+ pattern 81200\d{3}|(?:3[0-2]|7\d)\d{6}
+range mobile
+ example 20123456
+ pattern 3(?:001|[12]40)\d{4}|(?:(?:[259]\d|4[0-8])\d|3(?:1[1-35]|6[0-4]|91))\d{5}
+range tollFree
+ example 80101234
+ pattern 8010\d{4}
+range premiumRate
+ example 88123456
+ pattern 88\d{6}
+range sharedCost
+ example 81101234
+ pattern 8[12]10\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textTO [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Tonga
+region TO
+countryCode 676
+internationalPrefix 00
+format (\d{2})(\d{3})
+ template $1-$2
+ leadingDigits [2-4]|50|6[09]|7[0-24-69]|8[05]
+format (\d{4})(\d{3})
+ template $1 $2
+ leadingDigits 0
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits [5-9]
+range general
+ lengths 5 7
+ pattern (?:0800|(?:[5-8]\d\d|999)\d)\d{3}|[2-8]\d{4}
+range fixedLine
+ lengths 5
+ example 20123
+ pattern (?:2\d|3[0-8]|4[0-4]|50|6[09]|7[0-24-69]|8[05])\d{3}
+range mobile
+ lengths 7
+ example 7715123
+ pattern (?:5(?:4[0-5]|5[4-6])|6(?:[09]\d|3[02]|8[15-9])|(?:7\d|8[46-9])\d|999)\d{4}
+range tollFree
+ lengths 7
+ example 0800222
+ pattern 0800\d{3}
+range voip
+ lengths 7
+ example 5510123
+ pattern 55[0-37-9]\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textTR [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Türkiye
+region TR
+countryCode 90
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{3})(\d)(\d{3})
+ template $1 $2 $3
+ internationalTemplate NA
+ leadingDigits 444
+ nationalPrefixOptional
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 512|8[01589]|90
+ nationalPrefixRule 0$1
+ nationalPrefixOptional
+format (\d{3})(\d{3})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 5
+ nationalPrefixRule 0$1
+ nationalPrefixOptional
+format (\d{3})(\d{3})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [24][1-8]|3[1-9]
+ nationalPrefixRule (0$1)
+ nationalPrefixOptional
+format (\d{3})(\d{3})(\d{6,7})
+ template $1 $2 $3
+ leadingDigits 80
+ nationalPrefixRule 0$1
+ nationalPrefixOptional
+range general
+ lengths 7 10 12 13
+ pattern 4\d{6}|8\d{11,12}|(?:[2-58]\d\d|900)\d{7}
+range noInternationalDialling
+ lengths 7 10
+ pattern (?:444|811\d{3})\d{4}
+range fixedLine
+ lengths 10
+ example 2123456789
+ pattern (?:2(?:1[26]|[28][2468]|[3-5][268]|[67][246])|3(?:[13][28]|[24-6][2468]|[78][02468]|92)|4(?:[16][246]|[23578][2468]|4[26]))\d{7}
+range mobile
+ lengths 10
+ example 5012345678
+ pattern 561(?:011|61\d)\d{4}|5(?:7(?:2[4-9]|5[0-3689])|82[2-5])\d{6}|5(?:[03-5]\d|1[06]|[27]4|6[24]|9[46])\d{7}
+range pager
+ lengths 10
+ example 5123456789
+ pattern 512\d{7}
+range tollFree
+ lengths 10 12 13
+ example 8001234567
+ pattern 8(?:00\d{7}(?:\d{2,3})?|11\d{7})
+range premiumRate
+ lengths 10
+ example 9001234567
+ pattern (?:8[89]8|900)\d{7}
+range personalNumber
+ lengths 10
+ example 5922121234
+ pattern 592(?:21[12]|461)\d{4}
+range voip
+ lengths 10
+ example 8500123456
+ pattern 850\d{7}
+range uan
+ lengths 7
+ example 4441444
+ pattern 444\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textTT [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Trinidad & Tobago
+region TT
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+nationalPrefixForParsing ([2-46-8]\d{6})$|1
+nationalPrefixTransformRule 868$1
+leadingDigits 868
+mobilePortable
+range general
+ lengths 10
+ localLengths 7
+ pattern (?:[58]\d\d|900)\d{7}
+range fixedLine
+ localLengths 7
+ example 8682211234
+ pattern 868(?:2(?:01|1[5-9]|[23]\d|4[0-2])|6(?:0[7-9]|1[02-8]|2[1-9]|[3-69]\d|7[0-79])|82[124])\d{4}
+range mobile
+ localLengths 7
+ example 8682911234
+ pattern 868(?:(?:2[5-9]|3\d)\d|4(?:3[0-6]|[6-9]\d)|6(?:20|78|8\d)|7(?:0[1-9]|1[02-9]|[2-9]\d))\d{4}
+range tollFree
+ example 8002345678
+ pattern 868800\d{4}|8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002345678
+ pattern 900[2-9]\d{6}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+range voicemail
+ localLengths 7
+ example 8686191234
+ pattern 868619\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textTV [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Tuvalu
+region TV
+countryCode 688
+internationalPrefix 00
+format (\d{2})(\d{3})
+ template $1 $2
+ leadingDigits 2
+format (\d{2})(\d{4})
+ template $1 $2
+ leadingDigits 90
+format (\d{2})(\d{5})
+ template $1 $2
+ leadingDigits 7
+range general
+ lengths 5 6 7
+ pattern (?:2|7\d\d|90)\d{4}
+range fixedLine
+ lengths 5
+ example 20123
+ pattern 2[02-9]\d{3}
+range mobile
+ lengths 6 7
+ example 901234
+ pattern (?:7[01]\d|90)\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textTW [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Taiwan
+region TW
+countryCode 886
+internationalPrefix 0(?:0[25-79]|19)
+nationalPrefix 0
+preferredExtensionPrefix #
+mobilePortable
+format (\d{2})(\d)(\d{4})
+ template $1 $2 $3
+ leadingDigits 202
+ nationalPrefixRule 0$1
+format (\d{3})(\d{5})
+ template $1 $2
+ leadingDigits 826
+ nationalPrefixRule 0$1
+format (\d{3})(\d{2})(\d{3})
+ template $1 $2 $3
+ leadingDigits 83
+ nationalPrefixRule 0$1
+format (\d{2})(\d{2})(\d{4})
+ template $1 $2 $3
+ leadingDigits 82
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits [25]0|37|49|8[09]
+ nationalPrefixRule 0$1
+format (\d)(\d{3,4})(\d{4})
+ template $1 $2 $3
+ leadingDigits [23568]|4(?:0[02-48]|[1-478])|7[1-9]
+ leadingDigits [23568]|4(?:0[2-48]|[1-478])|(?:400|7)[1-9]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [49]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{4})(\d{4,5})
+ template $1 $2 $3
+ leadingDigits 7
+ nationalPrefixRule 0$1
+format (\d{5})(\d{2})(\d{4})
+ template $1 $2 $3
+ internationalTemplate NA
+ leadingDigits 0
+range general
+ lengths 7 8 9 10 11
+ pattern (?:00801|[2-689]\d\d)\d{6}|7\d{9,10}|[2-8]\d{7}|2\d{6}
+range noInternationalDialling
+ lengths 11
+ pattern 00801\d{6}
+range fixedLine
+ lengths 8 9
+ example 221234567
+ pattern (?:2[2-8]\d|370|55[01]|7[1-9])\d{6}|4(?:(?:0(?:0[1-9]|[2-48]\d)|1[023]\d)\d{4,5}|(?:[239]\d\d|4(?:0[56]|12|49))\d{5})|6(?:[01]\d{7}|4(?:0[56]|12|24|4[09])\d{4,5})|8(?:(?:2(?:3\d|4[0-269]|[578]0|66)|36[24-9]|90\d\d)\d{4}|4(?:0[56]|12|24|4[09])\d{4,5})|(?:2(?:2(?:0\d\d|4(?:0[68]|[249]0|3[0-467]|5[0-25-9]|6[0235689]))|(?:3(?:[09]\d|1[0-4])|(?:4\d|5[0-49]|6[0-29]|7[0-5])\d)\d)|(?:(?:3[2-9]|5[2-8]|6[0-35-79]|8[7-9])\d\d|4(?:2(?:[089]\d|7[1-9])|(?:3[0-4]|[78]\d|9[01])\d))\d)\d{3}
+range mobile
+ lengths 9
+ example 912345678
+ pattern (?:40001[0-2]|9[0-8]\d{4})\d{3}
+range tollFree
+ lengths 8 9 11
+ example 800123456
+ pattern (?:00801|80[0-79])\d{6}|800\d{5}
+range premiumRate
+ lengths 7 9
+ example 203123456
+ pattern 20(?:[013-9]\d\d|2)\d{4}
+range personalNumber
+ lengths 9
+ example 990123456
+ pattern 99\d{7}
+range voip
+ lengths 10 11
+ example 7012345678
+ pattern 7010(?:[0-2679]\d|3[0-7]|8[0-5])\d{5}|70\d{8}
+range uan
+ lengths 9
+ example 500123456
+ pattern 50[0-46-9]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textTZ [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Tanzania
+region TZ
+countryCode 255
+internationalPrefix 00[056]
+nationalPrefix 0
+format (\d{3})(\d{2})(\d{4})
+ template $1 $2 $3
+ leadingDigits [89]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [24]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{7})
+ template $1 $2
+ leadingDigits 5
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [67]
+ nationalPrefixRule 0$1
+range general
+ lengths 9
+ pattern (?:[25-8]\d|41|90)\d{7}
+range noInternationalDialling
+ pattern (?:8(?:[04]0|6[01])|90\d)\d{6}
+range fixedLine
+ example 222345678
+ pattern 2[2-8]\d{7}
+range mobile
+ example 621234567
+ pattern (?:6[0-35-9]|7\d)\d{7}
+range tollFree
+ example 800123456
+ pattern 80[08]\d{6}
+range premiumRate
+ example 900123456
+ pattern 90\d{7}
+range sharedCost
+ example 840123456
+ pattern 8(?:40|6[01])\d{6}
+range voip
+ example 412345678
+ pattern 41\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textUA [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Ukraine
+region UA
+countryCode 380
+internationalPrefix 00
+preferredInternationalPrefix 0~0
+nationalPrefix 0
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 6[12][29]|(?:3[1-8]|4[136-8]|5[12457]|6[49])2|(?:56|65)[24]
+ leadingDigits 6[12][29]|(?:35|4[1378]|5[12457]|6[49])2|(?:56|65)[24]|(?:3[1-46-8]|46)2[013-9]
+ nationalPrefixRule 0$1
+format (\d{4})(\d{5})
+ template $1 $2
+ leadingDigits 3[1-8]|4(?:[1367]|[45][6-9]|8[4-6])|5(?:[1-5]|6[0135689]|7[4-6])|6(?:[12][3-7]|[459])
+ leadingDigits 3[1-8]|4(?:[1367]|[45][6-9]|8[4-6])|5(?:[1-5]|6(?:[015689]|3[02389])|7[4-6])|6(?:[12][3-7]|[459])
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [3-7]|89|9[1-9]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits [89]
+ nationalPrefixRule 0$1
+range general
+ lengths 9 10
+ localLengths 5 6 7
+ pattern [89]\d{9}|[3-9]\d{8}
+range fixedLine
+ lengths 9
+ localLengths 5 6 7
+ example 311234567
+ pattern (?:3[1-8]|4[13-8]|5[1-7]|6[12459])\d{7}
+range mobile
+ lengths 9
+ example 501234567
+ pattern 790\d{6}|(?:39|50|6[36-8]|7[1-357]|9[1-9])\d{7}
+range tollFree
+ example 800123456
+ pattern 800[1-8]\d{5,6}
+range premiumRate
+ example 900212345
+ pattern 900[239]\d{5,6}
+range voip
+ lengths 9
+ example 891234567
+ pattern 89[1-579]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textUG [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Uganda
+region UG
+countryCode 256
+internationalPrefix 00[057]
+nationalPrefix 0
+format (\d{4})(\d{5})
+ template $1 $2
+ leadingDigits 202
+ leadingDigits 2024
+ leadingDigits 20240
+ nationalPrefixRule 0$1
+format (\d{3})(\d{6})
+ template $1 $2
+ leadingDigits 20[0-35-7]|4(?:6[45]|[7-9])|[7-9]
+ leadingDigits 20(?:[0135-7]|2[5-9])|4(?:6[45]|[7-9])|[7-9]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{7})
+ template $1 $2
+ leadingDigits [2-4]
+ nationalPrefixRule 0$1
+range general
+ lengths 9
+ localLengths 5 6 7
+ pattern 800\d{6}|(?:[29]0|[347]\d)\d{7}
+range fixedLine
+ localLengths 5 6 7
+ example 312345678
+ pattern 20(?:(?:24[09]|30[67])\d|6(?:00[0-2]|30[0-4]))\d{3}|(?:20(?:[017]\d|2[5-9]|3[1-4]|5[0-4]|6[15-9])|[34]\d{3})\d{5}
+range mobile
+ example 712345678
+ pattern 7(?:28|34)0\d{5}|7(?:[014-8]\d|2[01467]|3[0-267]|9[0-589])\d{6}
+range tollFree
+ example 800123456
+ pattern 800[1-3]\d{5}
+range premiumRate
+ example 901123456
+ pattern 90[1-3]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textUS [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name United States
+region US
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+mobilePortable
+format (\d{3})(\d{4})
+ template $1-$2
+ leadingDigits 310
+ nationalPrefixOptional
+format (\d{3})(\d{4})
+ template $1-$2
+ internationalTemplate NA
+ leadingDigits [24-9]|3(?:[02-9]|1[1-9])
+format (\d{3})(\d{3})(\d{4})
+ template ($1) $2-$3
+ internationalTemplate $1-$2-$3
+ leadingDigits [2-9]
+ nationalPrefixOptional
+range general
+ lengths 10
+ localLengths 7
+ pattern [2-9]\d{9}|3\d{6}
+range fixedLine
+ localLengths 7
+ example 2015550123
+ pattern 983[2-57-9]\d{6}|(?:2(?:0[1-35-9]|1[02-9]|2[03-57-9]|3[1459]|4[08]|5[1-46]|6[0279]|7[02469]|8[13])|3(?:0[1-57-9]|1[02-9]|2[013-79]|3[0-24679]|4[167]|5[0-3]|6[01349]|8[056])|4(?:0[124-9]|1[02-579]|2[3-5]|3[0245]|4[023578]|58|6[349]|7[02589]|8[04])|5(?:0[1-57-9]|1[0235-8]|20|3[0149]|4[01]|5[179]|6[1-47]|7[0-5]|8[0256])|6(?:0[1-35-9]|1[024-9]|2[03689]|3[016]|4[0156]|5[01679]|6[0-279]|78|8[0-269])|7(?:0[1-46-8]|1[2-9]|2[04-8]|3[0-2478]|4[0378]|5[47]|6[02359]|7[0-59]|8[156])|8(?:0[1-68]|1[02-8]|2[0168]|3[0-2589]|4[03578]|5[046-9]|6[02-5]|7[028])|9(?:0[1346-9]|1[02-9]|2[0589]|3[0146-8]|4[01357-9]|5[12469]|7[0-3589]|8[04-69]))[2-9]\d{6}
+range mobile
+ localLengths 7
+ example 2015550123
+ pattern 983[2-57-9]\d{6}|(?:2(?:0[1-35-9]|1[02-9]|2[03-57-9]|3[1459]|4[08]|5[1-46]|6[0279]|7[02469]|8[13])|3(?:0[1-57-9]|1[02-9]|2[013-79]|3[0-24679]|4[167]|5[0-3]|6[01349]|8[056])|4(?:0[124-9]|1[02-579]|2[3-5]|3[0245]|4[023578]|58|6[349]|7[02589]|8[04])|5(?:0[1-57-9]|1[0235-8]|20|3[0149]|4[01]|5[179]|6[1-47]|7[0-5]|8[0256])|6(?:0[1-35-9]|1[024-9]|2[03689]|3[016]|4[0156]|5[01679]|6[0-279]|78|8[0-269])|7(?:0[1-46-8]|1[2-9]|2[04-8]|3[0-2478]|4[0378]|5[47]|6[02359]|7[0-59]|8[156])|8(?:0[1-68]|1[02-8]|2[0168]|3[0-2589]|4[03578]|5[046-9]|6[02-5]|7[028])|9(?:0[1346-9]|1[02-9]|2[0589]|3[0146-8]|4[01357-9]|5[12469]|7[0-3589]|8[04-69]))[2-9]\d{6}
+range tollFree
+ example 8002345678
+ pattern 8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002345678
+ pattern 900[2-9]\d{6}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textUY [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Uruguay
+region UY
+countryCode 598
+internationalPrefix 0(?:0|1[3-9]\d)
+preferredInternationalPrefix 00
+nationalPrefix 0
+preferredExtensionPrefix  int. 
+format (\d{4,5})
+ template $1
+ leadingDigits 21
+format (\d{3})(\d{3,4})
+ template $1 $2
+ leadingDigits 0
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits [49]0|8
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 9
+ nationalPrefixRule 0$1
+format (\d{4})(\d{4})
+ template $1 $2
+ leadingDigits [124]
+format (\d{3})(\d{3})(\d{2,4})
+ template $1 $2 $3
+ leadingDigits 0
+format (\d{3})(\d{3})(\d{3})(\d{2,4})
+ template $1 $2 $3 $4
+ leadingDigits 0
+range general
+ lengths 4 5 6 7 8 9 10 11 12 13
+ pattern 0004\d{2,9}|[1249]\d{7}|2\d{3,4}|(?:[49]\d|80)\d{5}
+range fixedLine
+ lengths 8
+ localLengths 7
+ example 21231234
+ pattern (?:1(?:770|9(?:20|[89]7))|(?:2\d|4[2-7])\d\d)\d{4}
+range mobile
+ lengths 8
+ example 94231234
+ pattern 9[1-9]\d{6}
+range tollFree
+ lengths 6 7 8 9 10 11 12 13
+ example 8001234
+ pattern 0004\d{2,9}|(?:405|80[05])\d{4}
+range premiumRate
+ lengths 7
+ example 9001234
+ pattern 90[0-8]\d{4}
+range uan
+ lengths 4 5
+ example 21123
+ pattern 21\d{2,3}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textUZ [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Uzbekistan
+region UZ
+countryCode 998
+internationalPrefix 00
+format (\d{2})(\d{3})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits [235-9]
+range general
+ lengths 9
+ pattern (?:20|33|[5-9]\d)\d{7}
+range fixedLine
+ example 669050123
+ pattern (?:55\d\d|6(?:1(?:22|3[124]|4[1-4]|5[1-3578]|64)|2(?:22|3[0-57-9]|41)|5(?:22|3[3-7]|5[024-8])|[69]\d\d|7(?:[23]\d|7[69]))|7(?:[168]\d\d|2(?:22|3[13-57-9]|4[1-3579]|5[14])|3(?:2\d|3[1578]|4[1-35-7]|5[1-57]|61)|4(?:2\d|3[1-579]|7[1-79])|5(?:22|5[1-9]|6[1457])|9(?:22|5[1-9])))\d{5}
+range mobile
+ example 912345678
+ pattern (?:(?:[25]0|33|8[078]|9[0-57-9])\d{3}|6(?:1(?:2(?:2[01]|98)|35[0-4]|50\d|61[23]|7(?:[01][017]|4\d|55|9[5-9]))|2(?:(?:11|7\d)\d|2(?:[12]1|9[01379])|5(?:[126]\d|3[0-4]))|5(?:19[01]|2(?:27|9[26])|(?:30|59|7\d)\d)|6(?:2(?:1[5-9]|2[0367]|38|41|52|60)|(?:3[79]|9[0-3])\d|4(?:56|83)|7(?:[07]\d|1[017]|3[07]|4[047]|5[057]|67|8[0178]|9[79]))|7(?:2(?:24|3[237]|4[5-9]|7[15-8])|5(?:7[12]|8[0589])|7(?:0\d|[39][07])|9(?:0\d|7[079])))|7(?:[07]\d{3}|2(?:2(?:2[79]|95)|3(?:2[5-9]|6[0-6])|57\d|7(?:0\d|1[17]|2[27]|3[37]|44|5[057]|66|88))|3(?:2(?:1[0-6]|21|3[469]|7[159])|(?:33|9[4-6])\d|5(?:0[0-4]|5[579]|9\d)|7(?:[0-3579]\d|4[0467]|6[67]|8[078]))|4(?:2(?:29|5[0257]|6[0-7]|7[1-57])|5(?:1[0-4]|8\d|9[5-9])|7(?:0\d|1[024589]|2[0-27]|3[0137]|[46][07]|5[01]|7[5-9]|9[079])|9(?:7[015-9]|[89]\d))|5(?:112|2(?:0\d|2[29]|[49]4)|3[1568]\d|52[6-9]|7(?:0[01578]|1[017]|[23]7|4[047]|[5-7]\d|8[78]|9[079]))|9(?:22[128]|3(?:2[0-4]|7\d)|57[02569]|7(?:2[05-9]|3[37]|4\d|60|7[2579]|87|9[07]))))\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textVA [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Vatican City
+region VA
+countryCode 39
+internationalPrefix 00
+leadingDigits 06698
+mobilePortable
+range general
+ lengths 6 7 8 9 10 11 12
+ pattern 0\d{5,10}|3[0-8]\d{7,10}|55\d{8}|8\d{5}(?:\d{2,4})?|(?:1\d|39)\d{7,8}
+range fixedLine
+ lengths 6 7 8 9 10 11
+ example 0669812345
+ pattern 06698\d{1,6}
+range mobile
+ lengths 9 10
+ example 3123456789
+ pattern 3[1-9]\d{8}|3[2-9]\d{7}
+range tollFree
+ lengths 6 9
+ example 800123456
+ pattern 80(?:0\d{3}|3)\d{3}
+range premiumRate
+ lengths 6 8 9 10
+ example 899123456
+ pattern (?:0878\d{3}|89(?:2\d|3[04]|4(?:[0-4]|[5-9]\d\d)|5[0-4]))\d\d|(?:1(?:44|6[346])|89(?:38|5[5-9]|9))\d{6}
+range sharedCost
+ lengths 6 9
+ example 848123456
+ pattern 84(?:[08]\d{3}|[17])\d{3}
+range personalNumber
+ lengths 9 10
+ example 1781234567
+ pattern 1(?:78\d|99)\d{6}
+range voip
+ lengths 10
+ example 5512345678
+ pattern 55\d{8}
+range voicemail
+ lengths 11 12
+ example 33101234501
+ pattern 3[2-8]\d{9,10}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textVC [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name St. Vincent & Grenadines
+region VC
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+nationalPrefixForParsing ([2-7]\d{6})$|1
+nationalPrefixTransformRule 784$1
+leadingDigits 784
+mobilePortable
+range general
+ lengths 10
+ localLengths 7
+ pattern (?:[58]\d\d|784|900)\d{7}
+range fixedLine
+ localLengths 7
+ example 7842661234
+ pattern 784(?:266|3(?:6[6-9]|7\d|8[0-6])|4(?:38|5[0-36-8]|8[0-8])|5(?:55|7[0-2]|93)|638|784)\d{4}
+range mobile
+ localLengths 7
+ example 7844301234
+ pattern 784(?:4(?:3[0-5]|5[45]|89|9[0-8])|5(?:2[6-9]|3[0-4])|720)\d{4}
+range tollFree
+ example 8002345678
+ pattern 8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002345678
+ pattern 900[2-9]\d{6}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+range voip
+ localLengths 7
+ example 7845101234
+ pattern 78451[0-2]\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textVE [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Venezuela
+region VE
+countryCode 58
+internationalPrefix 00
+nationalPrefix 0
+format (\d{3})(\d{7})
+ template $1-$2
+ leadingDigits [24-689]
+ nationalPrefixRule 0$1
+ carrierRule $CC $1
+range general
+ lengths 10
+ localLengths 7
+ pattern [68]00\d{7}|(?:[24]\d|[59]0)\d{8}
+range fixedLine
+ localLengths 7
+ example 2121234567
+ pattern (?:2(?:12|3[457-9]|[467]\d|[58][1-9]|9[1-6])|[4-6]00)\d{7}
+range mobile
+ example 4121234567
+ pattern 4(?:1[24-8]|2[246])\d{7}
+range tollFree
+ example 8001234567
+ pattern 800\d{7}
+range premiumRate
+ example 9001234567
+ pattern 90[01]\d{7}
+range uan
+ localLengths 7
+ example 5010123456
+ pattern 501\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textVG [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name British Virgin Islands
+region VG
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+nationalPrefixForParsing ([2-578]\d{6})$|1
+nationalPrefixTransformRule 284$1
+leadingDigits 284
+mobilePortable
+range general
+ lengths 10
+ localLengths 7
+ pattern (?:284|[58]\d\d|900)\d{7}
+range fixedLine
+ localLengths 7
+ example 2842291234
+ pattern 284(?:229|4(?:22|9[45])|774|8(?:52|6[459]))\d{4}
+range mobile
+ localLengths 7
+ example 2843001234
+ pattern 284(?:245|3(?:0[0-3]|4[0-7]|68|9[34])|4(?:4[0-6]|68|9[69])|5(?:4[0-7]|68|9[69]))\d{4}
+range tollFree
+ example 8002345678
+ pattern 8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002345678
+ pattern 900[2-9]\d{6}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textVI [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name U.S. Virgin Islands
+region VI
+countryCode 1
+internationalPrefix 011
+nationalPrefix 1
+nationalPrefixForParsing ([2-9]\d{6})$|1
+nationalPrefixTransformRule 340$1
+leadingDigits 340
+range general
+ lengths 10
+ localLengths 7
+ pattern [58]\d{9}|(?:34|90)0\d{7}
+range fixedLine
+ localLengths 7
+ example 3406421234
+ pattern 340(?:2(?:0\d|10|2[06-8]|4[49]|77)|3(?:32|44)|4(?:2[23]|44|7[34]|89)|5(?:1[34]|55)|6(?:2[56]|4[23]|77|9[023])|7(?:1[2-57-9]|2[57]|7\d)|884|998)\d{4}
+range mobile
+ localLengths 7
+ example 3406421234
+ pattern 340(?:2(?:0\d|10|2[06-8]|4[49]|77)|3(?:32|44)|4(?:2[23]|44|7[34]|89)|5(?:1[34]|55)|6(?:2[56]|4[23]|77|9[023])|7(?:1[2-57-9]|2[57]|7\d)|884|998)\d{4}
+range tollFree
+ example 8002345678
+ pattern 8(?:00|33|44|55|66|77|88)[2-9]\d{6}
+range premiumRate
+ example 9002345678
+ pattern 900[2-9]\d{6}
+range personalNumber
+ example 5002345678
+ pattern 52(?:3(?:[2-46-9][02-9]\d|5(?:[02-46-9]\d|5[0-46-9]))|4(?:[2-478][02-9]\d|5(?:[034]\d|2[024-9]|5[0-46-9])|6(?:0[1-9]|[2-9]\d)|9(?:[05-9]\d|2[0-5]|49)))\d{4}|52[34][2-9]1[02-9]\d{4}|5(?:00|2[125-9]|3[23]|44|66|77|88)[2-9]\d{6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textVN [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Vietnam
+region VN
+countryCode 84
+internationalPrefix 00
+nationalPrefix 0
+format (\d{3})(\d{4})
+ template $1 $2
+ internationalTemplate NA
+ leadingDigits [17]99
+ nationalPrefixRule 0$1
+ nationalPrefixOptional
+format (\d{3})(\d{4,5})
+ template $1 $2
+ internationalTemplate NA
+ leadingDigits 69
+ nationalPrefixRule 0$1
+ nationalPrefixOptional
+format (\d{4})(\d{4,6})
+ template $1 $2
+ leadingDigits 1(?:2[02]|[89])
+ nationalPrefixOptional
+format (\d{2})(\d{3})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 1[26]|6
+ nationalPrefixRule 0$1
+ nationalPrefixOptional
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [1357-9]
+ nationalPrefixRule 0$1
+ nationalPrefixOptional
+format (\d{2})(\d{4})(\d{4})
+ template $1 $2 $3
+ leadingDigits 2[48]
+ nationalPrefixRule 0$1
+ nationalPrefixOptional
+format (\d{3})(\d{4})(\d{3})
+ template $1 $2 $3
+ leadingDigits 2
+ nationalPrefixRule 0$1
+ nationalPrefixOptional
+range general
+ lengths 7 8 9 10
+ pattern [12]\d{9}|[135-9]\d{8}|[16]\d{6,7}|7\d{6}
+range noInternationalDialling
+ lengths 7 8
+ pattern [17]99\d{4}|69\d{5,6}
+range fixedLine
+ lengths 10
+ example 2101234567
+ pattern 2(?:0[3-9]|1[0-689]|2[0-25-9]|[38][2-9]|4[2-8]|5[124-9]|6[0-39]|7[0-7]|9[0-4679])\d{7}
+range mobile
+ lengths 9
+ example 912345678
+ pattern 121[0-3]\d{5}|(?:1[46]0|(?:3\d|7[06-9])\d|5(?:[1689]\d|2[238]|59)|8(?:[1-8]\d|9[6-9])|9(?:[0-8]\d|9[013-9]))\d{6}
+range tollFree
+ lengths 8 9 10
+ example 1800123456
+ pattern 1800\d{4,6}|12(?:0[13]|28)\d{4}
+range premiumRate
+ lengths 8 9 10
+ example 1900123456
+ pattern 1900\d{4,6}
+range voip
+ lengths 9
+ example 672012345
+ pattern 672\d{6}
+range uan
+ lengths 7 8
+ example 1992000
+ pattern [17]99\d{4}|69\d{5,6}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textVU [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Vanuatu
+region VU
+countryCode 678
+internationalPrefix 00
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits [57-9]
+range general
+ lengths 5 7
+ pattern [57-9]\d{6}|(?:[238]\d|48)\d{3}
+range fixedLine
+ lengths 5
+ example 22123
+ pattern (?:38[0-8]|48[4-9])\d\d|(?:2[02-9]|3[4-7]|88)\d{3}
+range mobile
+ lengths 7
+ example 5912345
+ pattern (?:[58]\d|7[0-7])\d{5}
+range tollFree
+ lengths 5
+ example 81123
+ pattern 81[18]\d\d
+range voip
+ lengths 7
+ example 9010123
+ pattern 9(?:0[1-9]|1[01])\d{4}
+range uan
+ example 30123
+ pattern (?:3[03]|900\d)\d{3}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textWF [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Wallis & Futuna
+region WF
+countryCode 681
+internationalPrefix 00
+format (\d{2})(\d{2})(\d{2})
+ template $1 $2 $3
+ leadingDigits [47-9]
+format (\d{3})(\d{2})(\d{2})(\d{2})
+ template $1 $2 $3 $4
+ leadingDigits 8
+range general
+ lengths 6 9
+ pattern (?:40|72|8\d{4})\d{4}|[89]\d{5}
+range fixedLine
+ lengths 6
+ example 721234
+ pattern 72\d{4}
+range mobile
+ lengths 6
+ example 821234
+ pattern (?:72|8[23])\d{4}
+range tollFree
+ lengths 9
+ example 800012345
+ pattern 80[0-5]\d{6}
+range voip
+ lengths 6
+ example 921234
+ pattern 9[23]\d{4}
+range voicemail
+ lengths 6
+ example 401234
+ pattern [48]0\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textWS [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Samoa
+region WS
+countryCode 685
+internationalPrefix 0
+format (\d{5})
+ template $1
+ leadingDigits [2-5]|6[1-9]
+format (\d{3})(\d{3,7})
+ template $1 $2
+ leadingDigits [68]
+format (\d{2})(\d{5})
+ template $1 $2
+ leadingDigits 7
+range general
+ lengths 5 6 7 10
+ pattern (?:[2-6]|8\d{5})\d{4}|[78]\d{6}|[68]\d{5}
+range fixedLine
+ lengths 5 6
+ example 22123
+ pattern 6[1-9]\d{3}|(?:[2-5]|60)\d{4}
+range mobile
+ lengths 7 10
+ example 7212345
+ pattern (?:7[1-35-8]|8(?:[3-7]|9\d{3}))\d{5}
+range tollFree
+ lengths 6
+ example 800123
+ pattern 800\d{3}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textXK [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Kosovo
+region XK
+countryCode 383
+internationalPrefix 00
+nationalPrefix 0
+format (\d{3})(\d{5})
+ template $1 $2
+ leadingDigits [89]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [2-4]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 2|39
+ nationalPrefixRule 0$1
+format (\d{2})(\d{7,10})
+ template $1 $2
+ leadingDigits 3
+ nationalPrefixRule 0$1
+range general
+ lengths 8 9 10 11 12
+ pattern 2\d{7,8}|3\d{7,11}|(?:4\d\d|[89]00)\d{5}
+range fixedLine
+ example 28012345
+ pattern 38\d{6,10}|(?:2[89]|39)(?:0\d{5,6}|[1-9]\d{5})
+range mobile
+ lengths 8
+ example 43201234
+ pattern 4[3-9]\d{6}
+range tollFree
+ lengths 8
+ example 80001234
+ pattern 800\d{5}
+range premiumRate
+ lengths 8
+ example 90001234
+ pattern 900\d{5}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textYE [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Yemen
+region YE
+countryCode 967
+internationalPrefix 00
+nationalPrefix 0
+format (\d)(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits [1-6]|7(?:[24-6]|8[0-7])
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 7
+ nationalPrefixRule 0$1
+range general
+ lengths 7 8 9
+ localLengths 6
+ pattern (?:1|7\d)\d{7}|[1-7]\d{6}
+range fixedLine
+ lengths 7 8
+ localLengths 6
+ example 1234567
+ pattern 78[0-7]\d{4}|17\d{6}|(?:[12][2-68]|3[2358]|4[2-58]|5[2-6]|6[3-58]|7[24-6])\d{5}
+range mobile
+ lengths 9
+ example 712345678
+ pattern 7[0-378]\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textYT [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Mayotte
+region YT
+countryCode 262
+internationalPrefix 00
+nationalPrefix 0
+range general
+ lengths 9
+ pattern (?:639\d|7093)\d{5}|(?:26|80|9\d)\d{7}
+range fixedLine
+ example 269601234
+ pattern 26(?:89\d|9(?:0[0-467]|15|5[0-4]|6\d|[78]0))\d{4}
+range mobile
+ example 639012345
+ pattern (?:639(?:0[0-79]|1[019]|[267]\d|3[09]|40|5[05-9]|9[04-79])|7093[5-7])\d{4}
+range tollFree
+ example 801234567
+ pattern 80\d{7}
+range voip
+ example 939801234
+ pattern 9(?:(?:39|47)8[01]|769\d)\d{4}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textZA [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name South Africa
+region ZA
+countryCode 27
+internationalPrefix 00
+nationalPrefix 0
+mobilePortable
+format (\d{2})(\d{3,4})
+ template $1 $2
+ leadingDigits 8[1-4]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{2,3})
+ template $1 $2 $3
+ leadingDigits 8[1-4]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits 860
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits [1-9]
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 8
+ nationalPrefixRule 0$1
+range general
+ lengths 5 6 7 8 9 10
+ pattern [1-79]\d{8}|8\d{4,9}
+range fixedLine
+ lengths 9
+ example 101234567
+ pattern (?:2(?:0330|4302)|52087)0\d{3}|(?:1[0-8]|2[1-378]|3[1-69]|4\d|5[1346-8])\d{7}
+range mobile
+ lengths 5 6 7 8 9
+ example 711234567
+ pattern (?:1(?:3492[0-25]|4495[0235]|549(?:20|5[01]))|4[34]492[01])\d{3}|8[1-4]\d{3,7}|(?:2[27]|47|54)4950\d{3}|(?:1(?:049[2-4]|9[12]\d\d)|(?:50[0-2]|[67]\d\d)\d\d|8(?:5\d{3}|7(?:08[67]|158|28[5-9]|310)))\d{4}|(?:1[6-8]|28|3[2-69]|4[025689]|5[36-8])4920\d{3}|(?:12|[2-5]1)492\d{4}
+range tollFree
+ lengths 9
+ example 801234567
+ pattern 80\d{7}
+range premiumRate
+ lengths 9
+ example 862345678
+ pattern (?:86[2-9]|9[0-2]\d)\d{6}
+range sharedCost
+ lengths 9
+ example 860123456
+ pattern 860\d{6}
+range voip
+ lengths 9
+ example 871234567
+ pattern 87(?:08[0-589]|15[0-79]|28[0-4]|31[1-9])\d{4}|87(?:[02][0-79]|1[0-46-9]|3[02-9]|[4-9]\d)\d{5}
+range uan
+ lengths 9 10
+ example 861123456
+ pattern 861\d{6,7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textZM [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Zambia
+region ZM
+countryCode 260
+internationalPrefix 00
+nationalPrefix 0
+format (\d{3})(\d{3})
+ template $1 $2
+ internationalTemplate NA
+ leadingDigits [1-9]
+format (\d{3})(\d{3})(\d{3})
+ template $1 $2 $3
+ leadingDigits [28]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{7})
+ template $1 $2
+ leadingDigits [579]
+ nationalPrefixRule 0$1
+range general
+ lengths 9
+ localLengths 6
+ pattern 800\d{6}|(?:21|[579]\d|63)\d{7}
+range fixedLine
+ localLengths 6
+ example 211234567
+ pattern 21[1-8]\d{6}
+range mobile
+ example 955123456
+ pattern (?:[59][5-8]|7[5-9])\d{7}
+range tollFree
+ example 800123456
+ pattern 800\d{6}
+range voip
+ example 630123456
+ pattern 63\d{7}
+'
+]
+
+{ #category : 'generated data' }
+PhoneTerritoryData >> textZW [
+	"PhoneDataGenerator writes this method."
+
+	^ 'name Zimbabwe
+region ZW
+countryCode 263
+internationalPrefix 00
+nationalPrefix 0
+format (\d{3})(\d{4})
+ template $1 $2
+ leadingDigits 80
+ nationalPrefixRule 0$1
+format (\d{2})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits 29[013-9]
+ nationalPrefixRule 0$1
+format (\d{2})(\d{7})
+ template $1 $2
+ leadingDigits [256]|39|8[13-59]
+ nationalPrefixRule (0$1)
+format (\d{2})(\d{3})(\d{4})
+ template $1 $2 $3
+ leadingDigits 7
+ nationalPrefixRule 0$1
+format (\d{3})(\d{3})(\d{3,4})
+ template $1 $2 $3
+ leadingDigits 3
+ nationalPrefixRule 0$1
+format (\d{4})(\d{6})
+ template $1 $2
+ leadingDigits 8
+ nationalPrefixRule 0$1
+range general
+ lengths 7 9 10
+ localLengths 6
+ pattern 8\d{6}(?:\d{3})?|[235-8]\d{8}
+range fixedLine
+ lengths 9
+ localLengths 6 7
+ example 202012345
+ pattern (?:2(?:02[014]|(?:42|9\d)\d|[56]20|72[03])|3(?:123|92\d)|5(?:42\d|525)|6(?:[16-8]21|52[013])|8(?:[1349]28|523))\d{5}
+range mobile
+ lengths 9
+ example 712345678
+ pattern 7(?:[1278]\d|3[1-9]|51|9[01])\d{6}
+range tollFree
+ lengths 7
+ example 8001234
+ pattern 80(?:[01]\d|20|8[0-8])\d{3}
+range voip
+ lengths 10
+ example 8686123456
+ pattern 86(?:1[12]|22|30|44|55|77|8[368])\d{6}
+'
+]
