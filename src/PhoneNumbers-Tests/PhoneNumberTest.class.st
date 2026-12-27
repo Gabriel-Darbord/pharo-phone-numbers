@@ -97,12 +97,41 @@ PhoneNumberTest >> testOnlyZerosHaveNoDestinationCode [
 ]
 
 { #category : 'tests' }
+PhoneNumberTest >> testPartsOfAnAddressInAnyOrder [
+	"A text that cannot be read has a reason, and never another error."
+
+	| parts |
+	parts := #( 'tel:' ';phone-context=' ';isub=' ';ext=' '+33' '612345678' ).
+	self
+		assert: (PhoneNumber fromString: ';phone-context=+33;tel:612345678' region: 'FR' ifUnreadable: [ :error | error reason ])
+		equals: #notANumber.
+	parts permutationsDo: [ :some |
+			| text reason |
+			text := ''.
+			some do: [ :part |
+					text := text , part.
+					reason := nil.
+					PhoneNumber fromString: text region: 'FR' ifUnreadable: [ :error | reason := error reason ].
+					self assert: (reason isNil or: [ (PhoneNumberError explanationOf: reason) isNotEmpty ]) description: text ] ]
+]
+
+{ #category : 'tests' }
 PhoneNumberTest >> testPrintString [
 
 	self
 		assert: (PhoneNumber fromString: '0612345678 ext. 12' region: 'FR') printString
 		equals: 'PhoneNumber(+33 6 12 34 56 78 ext. 12)'.
 	self assert: PhoneNumber new printString equals: 'PhoneNumber(empty)'
+]
+
+{ #category : 'tests' }
+PhoneNumberTest >> testRegionOfANumberThatIsNotValid [
+	"For some regions with a shared country code, the first digits are enough."
+
+	self assert: (PhoneNumber fromString: '+1242') region equals: 'BS'.
+	self assert: (PhoneNumber fromString: '+1 242 123 4567') region equals: 'BS'.
+	self assert: (PhoneNumber fromString: '+1 242 123 4567') validity equals: #unknownRange.
+	self assert: (PhoneNumber fromString: '+1 201 055 0123') region equals: nil
 ]
 
 { #category : 'tests' }
@@ -118,6 +147,20 @@ PhoneNumberTest >> testThreeWaysToTypeOneNumber [
 			self assert: each national equals: '06 12 34 56 78'.
 			self assert: each international equals: '+33 6 12 34 56 78'.
 			self assert: each type equals: #mobile ]
+]
+
+{ #category : 'tests' }
+PhoneNumberTest >> testTurkishLetters [
+	"The capital i with a dot and the small one without a dot are letters i, as in Java."
+
+	| dotted dotless |
+	dotted := (Character value: 16r130) asString.
+	dotless := (Character value: 16r131) asString.
+	{
+		('+902123456789 ' , dotted , 'NT 12').
+		('+902123456789 ' , dotless , 'nt 12') } do: [ :text |
+		self assert: (PhoneNumber fromString: text region: 'TR') equals: (PhoneNumber fromString: '+902123456789 int 12' region: 'TR') ].
+	self assert: (PhoneNumber fromString: '1 800 M' , dotless , 'CROSOFT' region: 'US') e164 equals: '+1800642767638'
 ]
 
 { #category : 'tests' }

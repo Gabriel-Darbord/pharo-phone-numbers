@@ -64,6 +64,7 @@ PhoneNumberFieldPresenter class >> explanations [
 PhoneNumberFieldPresenter >> canBeFinished [
 	"Answer whether more digits can make the number valid."
 
+	problem = #tooLong ifTrue: [ ^ false ].
 	^ candidate
 		  ifNil: [ (PhoneNumberSyntax digitsOf: self text) size < 5 ]
 		  ifNotNil: [ (candidate withNationalNumber: candidate nationalNumber , '0') possibility ~= #tooLong ]
@@ -225,7 +226,7 @@ PhoneNumberFieldPresenter >> text [
 { #category : 'api' }
 PhoneNumberFieldPresenter >> text: aString [
 
-	formatter change: aString cursor: aString size.
+	formatter replaceWith: aString.
 	self showText
 ]
 

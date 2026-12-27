@@ -64,7 +64,9 @@ PhonePatternCharacterSet >> hasTestFor: aCharacter [
 { #category : 'private' }
 PhonePatternCharacterSet >> hasTestForOtherCaseOf: aCharacter [
 
-	^ (self hasTestFor: aCharacter asUppercase) or: [ self hasTestFor: aCharacter asUppercase asLowercase ]
+	| capital |
+	capital := PhonePattern capitalOf: aCharacter.
+	^ (self hasTestFor: capital) or: [ self hasTestFor: (PhonePattern smallFormOf: capital) ]
 ]
 
 { #category : 'building' }

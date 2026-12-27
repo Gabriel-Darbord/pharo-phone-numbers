@@ -107,6 +107,35 @@ PhoneNumberFieldTest >> testInAWindow [
 ]
 
 { #category : 'tests' }
+PhoneNumberFieldTest >> testLongExtension [
+	"In some countries an x stands before the extension, and no more than nine digits are read after it."
+
+	| number |
+	number := PhoneNumber fromString: '020 7031 3000 ext. 1234567890' region: 'GB'.
+	field number: number.
+	self assert: field text equals: '+44 20 7031 3000 ext. 1234567890'.
+	self assert: field number equals: number.
+	self assert: field check.
+	field
+		region: 'GB';
+		text: '020 7031 3000 ext. 1234567890'.
+	self assert: field text equals: '020 7031 3000 ext. 1234567890'.
+	self assert: field number equals: number.
+	field number: (number withExtension: '123').
+	self assert: field text equals: '020 7031 3000 x123'
+]
+
+{ #category : 'tests' }
+PhoneNumberFieldTest >> testMalformedAddress [
+
+	field text: '0612345678'.
+	field textInput text: ';phone-context=+33;tel:123456789'.
+	self assert: field number equals: nil.
+	self assert: field problem equals: #notANumber.
+	self deny: field check
+]
+
+{ #category : 'tests' }
 PhoneNumberFieldTest >> testNumber [
 
 	self assert: field number equals: nil.
@@ -166,6 +195,19 @@ PhoneNumberFieldTest >> testPastedNumber [
 		cursor: 14
 		shows: '06 12 34 56 78'
 		cursor: 14
+]
+
+{ #category : 'tests' }
+PhoneNumberFieldTest >> testPastingTheSameNumberAgain [
+	"The new text is the old one without its space, but the cursor is not where a space was removed."
+
+	formatter region: 'AT'.
+	formatter change: '01 234567890' cursor: 12.
+	self
+		change: '01234567890'
+		cursor: 11
+		shows: '01 234567890'
+		cursor: 12
 ]
 
 { #category : 'tests' }
@@ -233,6 +275,19 @@ PhoneNumberFieldTest >> testRemovingEverything [
 ]
 
 { #category : 'tests' }
+PhoneNumberFieldTest >> testSameTextTwice [
+
+	| numbers |
+	numbers := OrderedCollection new.
+	field region: 'AT'.
+	field whenNumberChangedDo: [ :number | numbers add: number e164 ].
+	3 timesRepeat: [
+			field text: '01234567890'.
+			self assert: field text equals: '01 234567890' ].
+	self assert: numbers asArray equals: #( '+431234567890' )
+]
+
+{ #category : 'tests' }
 PhoneNumberFieldTest >> testSetNumber [
 
 	field number: (PhoneNumber fromString: '06 12 34 56 78' region: 'FR').
@@ -282,6 +337,48 @@ PhoneNumberFieldTest >> testSetNumberOfAnotherRegion [
 	self assert: field text equals: '+33 6 12 34 56 78'.
 	self assert: field number equals: number.
 	self assert: field check
+]
+
+{ #category : 'tests' }
+PhoneNumberFieldTest >> testTextReplacesTheOldOne [
+	"A program sets a text. It is no key that a person has pressed, although it can look like the old text without one of its spaces."
+
+	| plan |
+	plan := PhoneNumberPlan default.
+	plan regions do: [ :region |
+			| other |
+			field region: region.
+			other := PhoneNumberFieldPresenter new.
+			(plan exampleFor: region) national in: [ :text |
+					text withIndexDo: [ :each :index |
+							each isDigit ifFalse: [
+									| shorter |
+									shorter := text copyReplaceFrom: index to: index with: ''.
+									other
+										region: region;
+										text: '';
+										text: shorter.
+									field
+										text: text;
+										text: shorter.
+									self assert: field number equals: other number ] ] ] ]
+]
+
+{ #category : 'tests' }
+PhoneNumberFieldTest >> testTooLongTextStays [
+	"The reader refuses such a text. Without its signs it would be short enough."
+
+	| text time |
+	text := '06' , (String new: 241 withAll: $-) , '12345678'.
+	field text: text.
+	self assert: field text equals: text.
+	self assert: field number equals: nil.
+	self assert: field problem equals: #tooLong.
+	self assert: field shownProblem equals: 'There are too many digits.'.
+	self deny: field check.
+	time := [ field text: (String new: 1000000 withAll: $6) ] timeToRun.
+	self assert: field problem equals: #tooLong.
+	self assert: time < 2 seconds
 ]
 
 { #category : 'tests' }

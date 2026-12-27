@@ -46,14 +46,14 @@ PhoneNumberReader >> candidate [
 
 { #category : 'reading - addresses' }
 PhoneNumberReader >> candidateBefore: aPosition context: aContext [
-	"A context that is not the start of a number is the name of a place. It says nothing about the digits."
+	"A context that is not the start of a number is the name of a place. It says nothing about the digits. The digits stand before it, after the scheme when there is one."
 
-	| schemeStart start digits |
-	schemeStart := text findString: 'tel:'.
-	start := schemeStart = 0
-		         ifTrue: [ 1 ]
-		         ifFalse: [ schemeStart + 4 ].
-	digits := text copyFrom: start to: aPosition - 1.
+	| start schemeStart digits |
+	start := text first: aPosition - 1.
+	schemeStart := start findString: 'tel:'.
+	digits := schemeStart = 0
+		          ifTrue: [ start ]
+		          ifFalse: [ start allButFirst: schemeStart + 3 ].
 	^ (aContext beginsWith: '+')
 		  ifTrue: [ aContext , digits ]
 		  ifFalse: [ digits ]

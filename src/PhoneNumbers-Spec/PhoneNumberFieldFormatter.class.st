@@ -13,7 +13,8 @@ formatter cursor ""5""
 - The cursor stays after the same digit.
 - When a person removes a space or a hyphen that I have written, I remove the digit before it. Otherwise the sign would come back, and the person could not go on.
 - When a whole number is pasted, I read it and write it in its usual form.
-- I do not touch a text with other characters, such as letters.
+- I do not touch a text with other characters, such as letters, or a text that is too long for the reader.
+- A text or a number that a program gives me replaces the old one: it is no change that a person makes.
 
 region: the region where the person types.
 plan: a `PhoneNumberPlan`.
@@ -59,12 +60,13 @@ PhoneNumberFieldFormatter >> canFormat: aString [
 
 { #category : 'changing' }
 PhoneNumberFieldFormatter >> change: aString cursor: anInteger [
-	"The text of the field is now this one, with so many characters before the cursor. Compute what to show."
+	"A person has changed the text of the field to this one, with so many characters before the cursor. Compute what to show. A text that is too long for the reader stays as it is."
 
 	| old |
 	old := text.
 	text := aString.
 	cursor := anInteger min: aString size.
+	aString size > PhoneNumberSyntax maximumTextSize ifTrue: [ ^ self ].
 	aString size > (old size + 1) ifTrue: [ (self pastedNumberIn: aString) ifNotNil: [ :number | ^ self show: number ] ].
 	(self canFormat: aString) ifTrue: [ self formatAfter: old ]
 ]
@@ -81,8 +83,7 @@ PhoneNumberFieldFormatter >> formatAfter: oldText [
 	| before after typing |
 	before := self withoutSigns: (text first: cursor).
 	after := self withoutSigns: (text allButFirst: cursor).
-	(text size + 1 = oldText size and: [ before , after = (self withoutSigns: oldText) ]) ifTrue: [
-		before := before allButLast: (1 min: before size) ].
+	(self hasLostSignOf: oldText) ifTrue: [ before := before allButLast: (1 min: before size) ].
 	typing := PhoneNumberTyping plan: plan region: region.
 	before ifNotEmpty: [
 			typing typeAll: before allButLast.
@@ -92,6 +93,25 @@ PhoneNumberFieldFormatter >> formatAfter: oldText [
 	cursor := after isEmpty
 		          ifTrue: [ text size ]
 		          ifFalse: [ typing rememberedPosition ]
+]
+
+{ #category : 'private' }
+PhoneNumberFieldFormatter >> formsOf: aNumber [
+	"Answer the texts for this number, the best one first. In some countries an x stands before the extension, and the reader takes no more than nine digits after it. A longer extension needs a clearer sign."
+
+	| forms |
+	forms := self usualFormsOf: aNumber.
+	aNumber extension ifNil: [ ^ forms ].
+	^ forms , ((self usualFormsOf: (aNumber withExtension: nil)) collect: [ :each | each , ' ext. ' , aNumber extension ])
+]
+
+{ #category : 'testing' }
+PhoneNumberFieldFormatter >> hasLostSignOf: oldText [
+	"Answer whether my text is the old one without a sign that stood at the cursor."
+
+	^ text size + 1 = oldText size and: [
+		  (self class signs includes: (oldText at: cursor + 1)) and: [
+			  text = (oldText copyReplaceFrom: cursor + 1 to: cursor + 1 with: '') ] ]
 ]
 
 { #category : 'initialization' }
@@ -119,10 +139,10 @@ PhoneNumberFieldFormatter >> prefersNationalFormOf: aNumber [
 ]
 
 { #category : 'testing' }
-PhoneNumberFieldFormatter >> readsNationalFormOf: aNumber [
-	"Answer whether the national form, typed in my region, is this number again."
+PhoneNumberFieldFormatter >> reads: aNumber in: aString [
+	"Answer whether this text, typed in my region, is the number."
 
-	^ aNumber = (plan numberFrom: aNumber national region: region ifUnreadable: [ ^ false ])
+	^ aNumber = (plan numberFrom: aString region: region ifUnreadable: [ ^ false ])
 ]
 
 { #category : 'initialization' }
@@ -132,12 +152,18 @@ PhoneNumberFieldFormatter >> region: aRegion [
 ]
 
 { #category : 'changing' }
-PhoneNumberFieldFormatter >> show: aNumber [
-	"Write the number in the national form when it was typed without a country code, or when it belongs to my region. The field reads its text in my region, so write the international form where the national one would be another number there."
+PhoneNumberFieldFormatter >> replaceWith: aString [
+	"A program gives this text to the field. It has nothing to do with the text before it."
 
-	text := ((self prefersNationalFormOf: aNumber) and: [ self readsNationalFormOf: aNumber ])
-		        ifTrue: [ aNumber national ]
-		        ifFalse: [ aNumber international ].
+	text := ''.
+	self change: aString cursor: aString size
+]
+
+{ #category : 'changing' }
+PhoneNumberFieldFormatter >> show: aNumber [
+	"Write the number in the first of its forms that is this number again when it is read in my region."
+
+	text := (self formsOf: aNumber) detect: [ :each | self reads: aNumber in: each ] ifNone: [ aNumber international ].
 	cursor := text size
 ]
 
@@ -145,6 +171,18 @@ PhoneNumberFieldFormatter >> show: aNumber [
 PhoneNumberFieldFormatter >> text [
 
 	^ text
+]
+
+{ #category : 'private' }
+PhoneNumberFieldFormatter >> usualFormsOf: aNumber [
+	"The national form comes first when the number was typed without a country code, or when it belongs to my region."
+
+	^ (self prefersNationalFormOf: aNumber)
+		  ifTrue: [
+				  {
+					  aNumber national.
+					  aNumber international } ]
+		  ifFalse: [ { aNumber international } ]
 ]
 
 { #category : 'private' }

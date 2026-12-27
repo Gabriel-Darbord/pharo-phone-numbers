@@ -18,11 +18,11 @@ final class Texts {
     " ext. 12", " x3", "x123456", "#7", ";ext=45", " extension 7#", ",,123#", ", 5", " - 503#", "/x2",
     "/x2/x3", ";phone-context=+33", ";phone-context=example.com", ";isub=12", " doc", ".", " )", "#",
     " anexo 8", " \u0434\u043E\u0431 12", " \uFF58\uFF54\uFF4E 9", " int 4", " or 5", "\n", ":", " ~12",
-    " extensi\u00F3n 77", "ABC", " 000"
+    " extensi\u00F3n 77", "ABC", " 000", " \u0130NT 12", " \u0131nt 4"
   };
   private static final String SIGNS =
       "0123456789 -./()[]+x*#~,;:aBcZ\u00A0\u2010\u2013\u2015\u2212\u3000\u200B\u2060\u00AD\uFF08\uFF09\uFF0E\uFF0F"
-          + "\u0661\u06F2\uFF13\u0967\u30FC\u2053";
+          + "\u0661\u06F2\uFF13\u0967\u30FC\u2053\u0130\u0131\u017F\u212A";
   private static final char[] ZEROS = {'\u0660', '\u06F0', '\uFF10', '\u0966', '\u0E50'};
 
   final Random random;

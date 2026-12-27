@@ -54,7 +54,7 @@ To work in an image, load the group `Generator` and give the folder of a release
 to `PhoneDataGenerator`:
 
 ```smalltalk
-PhoneDataGenerator new
+PhoneDataGenerator
 	updateFrom: '/path/to/libphonenumber/resources' asFileReference
 	version: '9.0.46'
 	into: '/path/to/this/repository/src' asFileReference

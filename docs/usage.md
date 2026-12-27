@@ -112,8 +112,16 @@ mobile: the type is then `#fixedLineOrMobile`.
 
 Several regions can share a country code: `+1` is the United States, Canada and
 others, and `+44` is the United Kingdom, Guernsey, Jersey and the Isle of Man.
-Only a valid number has a region there. The services of the whole world, such as
-`+800`, have the region `001`.
+There, some regions are known by their first digits alone. So a number that is
+not valid can have a region too. In the other regions only a valid number has
+one. The services of the whole world, such as `+800`, have the region `001`.
+
+```smalltalk
+| number |
+number := PhoneNumber fromString: '+1 242 123 4567'.
+number region. "'BS'"
+number isValid. "false"
+```
 
 `isValidForRegion:` asks for one region only. `isPossibleAs:` asks for one type:
 

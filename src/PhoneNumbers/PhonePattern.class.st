@@ -38,6 +38,16 @@ Class {
 	#tag : 'Patterns'
 }
 
+{ #category : 'letters' }
+PhonePattern class >> capitalOf: aCharacter [
+	"Pharo does not know the capitals of these small letters: the i without a dot, and two old forms of Cyrillic letters."
+
+	aCharacter charCode = 16r131 ifTrue: [ ^ $I ].
+	aCharacter charCode = 16r1C81 ifTrue: [ ^ Character value: 16r414 ].
+	aCharacter charCode = 16r1C82 ifTrue: [ ^ Character value: 16r41E ].
+	^ aCharacter asUppercase
+]
+
 { #category : 'instance creation' }
 PhonePattern class >> ignoringCaseOn: aString [
 	"Answer a pattern whose letters stand for their small and their capital form."
@@ -49,6 +59,14 @@ PhonePattern class >> ignoringCaseOn: aString [
 PhonePattern class >> on: aString [
 
 	^ self new setSource: aString ignoringCase: false
+]
+
+{ #category : 'letters' }
+PhonePattern class >> smallFormOf: aCharacter [
+	"Pharo does not know the small form of the capital i with a dot."
+
+	aCharacter charCode = 16r130 ifTrue: [ ^ $i ].
+	^ aCharacter asLowercase
 ]
 
 { #category : 'comparing' }

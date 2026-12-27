@@ -9,7 +9,8 @@ There are three kinds of tests, and CI runs them all:
 | Random texts, compared with the Java library | `PhoneRandomComparisonTest` | 14 |
 
 The examples of the README and of these pages run too, in
-`PhoneDocumentationTest`. It needs the folder of the repository in the
+`PhoneDocumentationTest`. An example that says no result is only compiled, and
+its messages to classes are checked. It needs the folder of the repository in the
 environment variable `PHONE_NUMBERS_REPOSITORY`, and is skipped without it.
 
 Pharo 15 is in development. Its jobs are in another workflow, `Optional CI`, and
@@ -40,7 +41,7 @@ are not in the repository. Without them these tests are skipped. Load the group
 
 | File | What it holds |
 | --- | --- |
-| `examples.tsv` | The example number of each territory and type, and numbers with many zeros in each region. |
+| `examples.tsv` | The example number of each territory and type, also of the services of the whole world, and numbers with many zeros in each region. |
 | `random.tsv` | 200,000 random texts. |
 | `typed.tsv` | 2,000 random texts, typed one character after the other, with a cursor. |
 | `texts.tsv` | 500 long texts with numbers in them, searched with each of the four checks. |
@@ -86,6 +87,9 @@ Coast, and a wrong region for `+1` and for `+44`.
 - **More than ten zeros at the start.** Both libraries write only ten of them.
   Java still remembers how many were typed, so it says that a number with ten
   zeros and one with eleven are not exactly the same. Here they are equal.
+- **An address with its parts in the wrong order**, such as
+  `;phone-context=+33;tel:612345678`, is not a number here. Java fails on it
+  with an error that is not one of its own.
 - **A wide plus** (`U+FF0B`) while one types is a plus here. Java loses it.
 
 Some answers look strange, and are the same in both libraries. In

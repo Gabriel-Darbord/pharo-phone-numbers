@@ -132,7 +132,7 @@ PhoneNumberSyntax class >> globalDigitsPattern [
 PhoneNumberSyntax class >> groupCharacterFor: aCharacter [
 
 	| code |
-	(self isLatinLetter: aCharacter) ifTrue: [ ^ aCharacter asUppercase ].
+	(self latinCapitalOf: aCharacter) ifNotNil: [ :capital | ^ capital ].
 	((aCharacter between: $0 and: $9) or: [ '-/ .' includes: aCharacter ]) ifTrue: [ ^ aCharacter ].
 	code := aCharacter charCode.
 	((code between: 16r2010 and: 16r2015) or: [ code = 16r2212 or: [ code = 16rFF0D ] ]) ifTrue: [ ^ $- ].
@@ -180,7 +180,16 @@ PhoneNumberSyntax class >> isViable: aString [
 PhoneNumberSyntax class >> keyFor: aCharacter [
 	"Answer the digit of the key that has this Latin letter on a phone, or nil."
 
-	^ (self isLatinLetter: aCharacter) ifTrue: [ '22233344455566677778889999' at: aCharacter asUppercase charCode - 64 ]
+	^ (self latinCapitalOf: aCharacter) ifNotNil: [ :capital | '22233344455566677778889999' at: capital charCode - 64 ]
+]
+
+{ #category : 'normalizing' }
+PhoneNumberSyntax class >> latinCapitalOf: aCharacter [
+	"Answer a letter from A to Z, or nil. A few letters outside ASCII have such a capital, as the Turkish i without a dot."
+
+	| capital |
+	capital := PhonePattern capitalOf: aCharacter.
+	^ (capital between: $A and: $Z) ifTrue: [ capital ]
 ]
 
 { #category : 'accessing' }

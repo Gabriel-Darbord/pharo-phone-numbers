@@ -21,6 +21,25 @@ PhoneExampleComparisonTest >> assertFaultIn: aFieldName of: aPlan [
 	self assert: (comparison differences anySatisfy: [ :each | each includesSubstring: (' {1} expected: ' format: { aFieldName }) ])
 ]
 
+{ #category : 'accessing' }
+PhoneExampleComparisonTest >> examples [
+	"Answer the type, the text and the region of every example of the data. The number of a service of the whole world has its country code."
+
+	| plan |
+	plan := PhoneNumberPlan default.
+	^ Array streamContents: [ :stream |
+			  plan countryCodes do: [ :code |
+					  (plan territoriesForCountryCode: code) do: [ :territory |
+							  PhoneTerritory exampleTypes do: [ :type |
+									  (territory exampleOf: type) ifNotNil: [ :example |
+											  stream nextPut: {
+													  type asString.
+													  (territory isNonGeographical
+														   ifTrue: [ '+' , code printString , example ]
+														   ifFalse: [ example ]).
+													  territory region } ] ] ] ] ]
+]
+
 { #category : 'running' }
 PhoneExampleComparisonTest >> exchange: aRegion and: anotherRegion in: someTerritories [
 	"Give to each of the two territories the region of the other."
@@ -37,6 +56,16 @@ PhoneExampleComparisonTest >> planWith: aBlock [
 	territories := PhoneTerritoryData new.
 	aBlock value: territories.
 	^ PhoneNumberPlan territories: territories shortNumbers: PhoneShortNumberData new alternateFormats: PhoneAlternateFormatData new
+]
+
+{ #category : 'tests' }
+PhoneExampleComparisonTest >> testEveryExampleIsCompared [
+	"The file must have the example of each type of each territory, and also of the services of the whole world."
+
+	| compared |
+	compared := Set new.
+	(PhoneReferenceFile named: 'examples.tsv') recordsDo: [ :record | compared add: (record first: 3) ].
+	self assertCollection: compared includesAll: self examples
 ]
 
 { #category : 'tests' }

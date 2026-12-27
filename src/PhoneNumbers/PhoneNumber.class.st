@@ -413,7 +413,7 @@ PhoneNumber >> printOn: aStream [
 
 { #category : 'judging' }
 PhoneNumber >> region [
-	"Answer the region that I belong to, such as FR, 001 for a service of the whole world, or nil. When several regions share my country code, only a valid number has a region."
+	"Answer the region that I belong to, such as FR, 001 for a service of the whole world, or nil. When several regions share my country code, some are known by the first digits alone, also when I am not valid. The others need a valid number."
 
 	| territories |
 	territories := plan territoriesForCountryCode: countryCode.

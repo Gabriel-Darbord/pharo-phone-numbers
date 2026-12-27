@@ -52,6 +52,19 @@ PhonePatternTest >> testIgnoringCase [
 ]
 
 { #category : 'tests' }
+PhonePatternTest >> testIgnoringCaseOfRareLetters [
+	"Java compares the small forms of the capitals. These letters have the capital or the small form of a usual one."
+
+	#( #( 16r130 16r69 ) #( 16r131 16r69 ) #( 16r17F 16r73 ) #( 16r212A 16r6B ) #( 16r1C81 16r434 ) #( 16r1C82 16r43E ) ) do: [ :each |
+			| rare usual |
+			rare := (Character value: each first) asString.
+			usual := (Character value: each second) asString.
+			self assert: ((PhonePattern ignoringCaseOn: usual) matches: rare) description: each printString.
+			self deny: ((PhonePattern on: usual) matches: rare) ].
+	self assert: ((PhonePattern ignoringCaseOn: '[a-j]') matches: (Character value: 16r130) asString)
+]
+
+{ #category : 'tests' }
 PhonePatternTest >> testMatchesReadsTheWholeText [
 
 	| pattern |

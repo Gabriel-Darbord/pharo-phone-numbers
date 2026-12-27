@@ -15,8 +15,9 @@ PhoneNumberFieldPresenter new
 Put it in a form as any other presenter:
 
 - `number` answers the `PhoneNumber`, or nil when the text is not a valid one.
-- `number:` shows a number, and `text:` shows a text. A number of another region
-  is shown with its country code, so that the field still has the same number.
+- `number:` shows a number, and `text:` shows a text. The field then has the
+  number that it was given. So a number of another region is shown with its
+  country code, and a long extension with `ext.` before it.
 - `check` shows the problem and answers whether there is none. A form sends it
   before it accepts what the person typed. An empty field has no problem: the
   form decides whether it needs a number.
@@ -39,7 +40,8 @@ PhoneNumberFieldPresenter new
 
 The cursor stays beside the digit after which it was, also when a person inserts
 or removes digits in the middle. A valid number that is pasted is shown in its
-usual form.
+usual form. A text of more than 250 characters is not formatted: the field says
+that it is too long.
 
 ## Without Spec
 

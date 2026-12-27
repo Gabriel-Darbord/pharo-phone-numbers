@@ -3,6 +3,7 @@ import com.google.i18n.phonenumbers.PhoneNumberUtil;
 import com.google.i18n.phonenumbers.PhoneNumberUtil.PhoneNumberFormat;
 import com.google.i18n.phonenumbers.PhoneNumberUtil.PhoneNumberType;
 import com.google.i18n.phonenumbers.Phonenumber.PhoneNumber;
+import com.google.i18n.phonenumbers.ServiceExamples;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.TreeSet;
@@ -14,7 +15,7 @@ final class Numbers {
   /** The random texts rarely have so many zeros: only zeros, and more than the ten that the library writes. */
   private static final String[] ZEROS = {"0000000000", "00000000000", "00000000001", "000000000001", "0000000000000097"};
 
-  static void writeExamples(Path file) throws IOException {
+  static void writeExamples(Path file) throws IOException, NumberParseException {
     try (Lines lines = new Lines(file)) {
       for (String region : new TreeSet<>(UTIL.getSupportedRegions())) {
         for (PhoneNumberType type : PhoneNumberType.values()) {
@@ -27,7 +28,7 @@ final class Numbers {
       }
       for (int code : new TreeSet<>(UTIL.getSupportedGlobalNetworkCallingCodes())) {
         for (PhoneNumberType type : UTIL.getSupportedTypesForNonGeoEntity(code)) {
-          writeExample(lines, "001", type, UTIL.getExampleNumberForNonGeoEntity(code));
+          writeExample(lines, "001", type, ServiceExamples.example(UTIL, code, type));
         }
       }
     }
