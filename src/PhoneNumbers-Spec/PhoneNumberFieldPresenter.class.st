@@ -23,7 +23,6 @@ plan: a `PhoneNumberPlan`.
 formatter: the `PhoneNumberFieldFormatter` that says what to show.
 textInput, problemLabel: my parts.
 problem: a symbol, or nil when the field is empty or its number is valid.
-candidate: the number that the text gives, even when it is not valid, or nil.
 number: the valid number, or nil.
 explanations: the block that translates the problems.
 "
@@ -37,7 +36,6 @@ Class {
 		'#textInput',
 		'#problemLabel',
 		'#problem',
-		'#candidate',
 		'#number => ObservableSlot',
 		'#explanations'
 	],
@@ -62,12 +60,17 @@ PhoneNumberFieldPresenter class >> explanations [
 
 { #category : 'private' }
 PhoneNumberFieldPresenter >> canBeFinished [
-	"Answer whether more digits can make the number valid."
+	"Answer whether more digits after my text can make a number that is not too long. The text is read again with them, because they also decide where a country code or a national prefix ends. Which digits come matters little: the same one again and again is enough."
 
-	problem = #tooLong ifTrue: [ ^ false ].
-	^ candidate
-		  ifNil: [ (PhoneNumberSyntax digitsOf: self text) size < 5 ]
-		  ifNotNil: [ (candidate withNationalNumber: candidate nationalNumber , '0') possibility ~= #tooLong ]
+	self text size > PhoneNumberSyntax maximumTextSize ifTrue: [ ^ false ].
+	^ (1 to: PhoneNumberSyntax maximumSize) anySatisfy: [ :count |
+		  '0123456789' anySatisfy: [ :digit | self canBeFinishedWith: (String new: count withAll: digit) ] ]
+]
+
+{ #category : 'private' }
+PhoneNumberFieldPresenter >> canBeFinishedWith: someDigits [
+
+	^ (plan numberFrom: self text , someDigits region: region ifUnreadable: [ ^ false ]) possibility ~= #tooLong
 ]
 
 { #category : 'api' }
@@ -170,14 +173,15 @@ PhoneNumberFieldPresenter >> readNumber [
 	| valid |
 	valid := nil.
 	problem := nil.
-	candidate := self text trimBoth ifEmpty: [ nil ] ifNotEmpty: [ :text |
-			             plan numberFrom: text region: region ifUnreadable: [ :error |
+	self text trimBoth ifNotEmpty: [ :text |
+			| candidate |
+			candidate := plan numberFrom: text region: region ifUnreadable: [ :error |
 					             problem := error reason.
-					             nil ] ].
-	candidate ifNotNil: [
-			candidate isValid
-				ifTrue: [ valid := candidate ]
-				ifFalse: [ problem := candidate validity ] ].
+					             nil ].
+			candidate ifNotNil: [
+					candidate isValid
+						ifTrue: [ valid := candidate ]
+						ifFalse: [ problem := candidate validity ] ] ].
 	valid = number ifFalse: [ number := valid ]
 ]
 
@@ -204,7 +208,7 @@ PhoneNumberFieldPresenter >> showText [
 			textInput text: formatter text.
 			textInput adapter ifNotNil: [ textInput cursorPositionIndex: formatter cursor + 1 ] ].
 	self readNumber.
-	problemLabel label: (self canBeFinished
+	problemLabel label: ((problem isNil or: [ self canBeFinished ])
 			 ifTrue: [ '' ]
 			 ifFalse: [ self problemText ])
 ]

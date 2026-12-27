@@ -17,6 +17,28 @@ Class {
 }
 
 { #category : 'tests' }
+PhoneNumberFieldTest >> assertNoProblemWhileTyping: aString [
+	"Type the characters that a phone can dial, one after the other."
+
+	field text: ''.
+	(PhoneNumberSyntax dialledCharactersOf: aString) do: [ :each |
+			field textInput text: field text , each asString.
+			self assert: field shownProblem equals: '' ].
+	self assert: field problem equals: nil
+]
+
+{ #category : 'running' }
+PhoneNumberFieldTest >> beforeTheUserInterfaceDo: aBlock [
+	"When a person types, one process takes the keys and does the deferred work. In a test the process of the user interface could do this work between two keys, or a part of it. So it has to wait."
+
+	| process priority |
+	process := Processor activeProcess.
+	priority := process priority.
+	process priority: Processor userInterruptPriority.
+	aBlock ensure: [ process priority: priority ]
+]
+
+{ #category : 'tests' }
 PhoneNumberFieldTest >> change: aString cursor: anInteger shows: anotherString cursor: anotherInteger [
 
 	formatter change: aString cursor: anInteger.
@@ -95,13 +117,14 @@ PhoneNumberFieldTest >> testInAWindow [
 	UIManager default: MorphicUIManager new.
 	window := field open.
 	[
-		field textInput adapter widget takeKeyboardFocus.
-		'061245' do: [ :each | self type: each ].
-		self assert: field text equals: '06 12 45'.
-		field textInput cursorPositionIndex: 6.
-		self type: $3.
-		self assert: field text equals: '06 12 34 5'.
-		self assert: field textInput cursorPositionIndex equals: 8 ] ensure: [
+		self beforeTheUserInterfaceDo: [
+				field textInput adapter widget takeKeyboardFocus.
+				'061245' do: [ :each | self type: each ].
+				self assert: field text equals: '06 12 45'.
+				field textInput cursorPositionIndex: 6.
+				self type: $3.
+				self assert: field text equals: '06 12 34 5'.
+				self assert: field textInput cursorPositionIndex equals: 8 ] ] ensure: [
 			window close.
 			UIManager default: manager ]
 ]
@@ -133,6 +156,22 @@ PhoneNumberFieldTest >> testMalformedAddress [
 	self assert: field number equals: nil.
 	self assert: field problem equals: #notANumber.
 	self deny: field check
+]
+
+{ #category : 'tests' }
+PhoneNumberFieldTest >> testNoProblemIsShownBeforeTheNumberIsComplete [
+	"A national prefix, a country code or an international prefix changes how many digits are still to come."
+
+	| plan |
+	plan := PhoneNumberPlan default.
+	plan regions do: [ :region |
+			field region: region.
+			#( mobile fixedLine ) do: [ :type |
+					(plan exampleFor: region type: type) ifNotNil: [ :number |
+							self assertNoProblemWhileTyping: number national.
+							self assertNoProblemWhileTyping: number e164 ] ] ].
+	field region: 'US'.
+	self assertNoProblemWhileTyping: '011 33 6 12 34 56 78'
 ]
 
 { #category : 'tests' }
@@ -416,6 +455,17 @@ PhoneNumberFieldTest >> testTypingInTheMiddle [
 		cursor: 1
 		shows: '70612345'
 		cursor: 1
+]
+
+{ #category : 'tests' }
+PhoneNumberFieldTest >> testUnknownCountryCodeIsShownAtOnce [
+
+	field text: '+99'.
+	self assert: field shownProblem equals: ''.
+	field text: '+999'.
+	self deny: field shownProblem isEmpty.
+	field text: '+998'.
+	self assert: field shownProblem equals: ''
 ]
 
 { #category : 'tests' }
